@@ -344,24 +344,35 @@ namespace BiliBili_Lib.Service
         /// 测试请求，验证网络是否可访问
         /// </summary>
         /// <returns></returns>
+        public string LastValidationError { get; private set; }
+
         public async Task<bool> ValidateRequestAsync()
         {
             string url = Api.OTHER_ZONE;
+            LastValidationError = null;
             string response = await BiliTool.GetTextFromWebAsync(url, true);
+            if (string.IsNullOrEmpty(response))
+            {
+                LastValidationError = $"请求地址：{url}{Environment.NewLine}未收到有效响应。请检查网络连接，或稍后重试。";
+                return false;
+            }
+
             try
             {
-                if (!string.IsNullOrEmpty(response))
-                {
-                    var jobj = JObject.Parse(response);
-                    if (jobj["code"].ToString() == "0")
-                        return true;
-                }
+                var jobj = JObject.Parse(response);
+                if (jobj["code"] != null && jobj["code"].ToString() == "0")
+                    return true;
+
+                string code = jobj["code"]?.ToString() ?? "未知";
+                string message = jobj["message"]?.ToString() ?? "服务器未提供错误说明";
+                LastValidationError = $"请求地址：{url}{Environment.NewLine}API 返回错误：{code}{Environment.NewLine}错误说明：{message}{Environment.NewLine}原始响应：{response}";
             }
             catch (Exception ex)
             {
-                BiliTool._logger.Error($"测试请求失败", ex);
-                return false;
+                BiliTool._logger.Error("测试请求失败", ex);
+                LastValidationError = $"请求地址：{url}{Environment.NewLine}解析服务器响应时发生异常：{ex}{Environment.NewLine}原始响应：{response}";
             }
+
             return false;
         }
     }
