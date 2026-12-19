@@ -361,9 +361,6 @@
     <Compile Include="Pages-Desktop\Main\MiniPlayerPage.xaml.cs">
       <DependentUpon>MiniPlayerPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages-Desktop\Main\NetworkErrorPage.xaml.cs">
-      <DependentUpon>NetworkErrorPage.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Pages-Desktop\Main\RankPage.xaml.cs">
       <DependentUpon>RankPage.xaml</DependentUpon>
     </Compile>
@@ -821,10 +818,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages-Desktop\Main\MiniPlayerPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Pages-Desktop\Main\NetworkErrorPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
