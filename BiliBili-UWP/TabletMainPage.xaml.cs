@@ -11,6 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
+using Windows.ApplicationModel.DataTransfer;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
@@ -64,13 +66,22 @@ namespace BiliBili_UWP
                 return;
             }
             App.AppViewModel.CheckAppUpdate();
-            var popup = new WaitingPopup("正在初始化");
-            popup.ShowPopup();
-            bool isCanRequest = await App.BiliViewModel._client.ValidateRequestAsync();
-            if (isCanRequest)
+            await InitializeAppAsync(e);
+            base.OnNavigatedTo(e);
+        }
+
+        private async Task InitializeAppAsync(NavigationEventArgs e)
+        {
+            while (true)
             {
+                var popup = new WaitingPopup("正在初始化");
+                popup.ShowPopup();
                 try
                 {
+                    bool isCanRequest = await App.BiliViewModel._client.ValidateRequestAsync();
+                    if (!isCanRequest)
+                        throw new Exception(App.BiliViewModel._client.LastValidationError);
+
                     await App.BiliViewModel.GetRegionsAsync();
                     App.AppViewModel.FontInit();
                     Window.Current.Dispatcher.AcceleratorKeyActivated += App.AppViewModel.AccelertorKeyActivedHandle;
@@ -82,21 +93,55 @@ namespace BiliBili_UWP
                     {
                         NavigateToPage(AppMenuItemType.Recommend);
                     }
+
+                    popup.HidePopup();
+                    _isInit = true;
+                    return;
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    var rootFrame = Window.Current.Content as Frame;
-                    rootFrame.Navigate(typeof(Pages.Main.NetworkErrorPage));
+                    popup.HidePopup();
+                    if (!await ShowInitializationErrorAsync(ex.ToString()))
+                        return;
                 }
             }
-            else
+        }
+
+        private async Task<bool> ShowInitializationErrorAsync(string error)
+        {
+            while (true)
             {
-                var rootFrame = Window.Current.Content as Frame;
-                rootFrame.Navigate(typeof(Pages.Main.NetworkErrorPage));
+                var dialog = new ContentDialog
+                {
+                    Title = "初始化失败",
+                    Content = new ScrollViewer
+                    {
+                        MaxHeight = 320,
+                        Content = new TextBlock
+                        {
+                            Text = error,
+                            TextWrapping = TextWrapping.Wrap
+                        }
+                    },
+                    PrimaryButtonText = "重试",
+                    SecondaryButtonText = "复制错误信息",
+                    DefaultButton = ContentDialogButton.Primary
+                };
+
+                var result = await dialog.ShowAsync();
+                if (result == ContentDialogResult.Primary)
+                    return true;
+
+                if (result == ContentDialogResult.Secondary)
+                {
+                    var package = new DataPackage();
+                    package.SetText(error);
+                    Clipboard.SetContent(package);
+                    continue;
+                }
+
+                return false;
             }
-            popup.HidePopup();
-            _isInit = true;
-            base.OnNavigatedTo(e);
         }
         public bool IsSubPageOpen
         {
