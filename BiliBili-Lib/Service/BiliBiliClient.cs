@@ -350,10 +350,12 @@ namespace BiliBili_Lib.Service
         {
             string url = Api.OTHER_ZONE;
             LastValidationError = null;
-            string response = await BiliTool.GetTextFromWebAsync(url, true);
+            string response = await BiliTool.GetTextFromWebAsync(url, true, errorCallback: error =>
+                LastValidationError = error);
             if (string.IsNullOrEmpty(response))
             {
-                LastValidationError = $"请求地址：{url}{Environment.NewLine}未收到有效响应。请检查网络连接，或稍后重试。";
+                if (string.IsNullOrEmpty(LastValidationError))
+                    LastValidationError = $"请求地址：{url}{Environment.NewLine}未收到有效响应。请检查网络连接，或稍后重试。";
                 return false;
             }
 
