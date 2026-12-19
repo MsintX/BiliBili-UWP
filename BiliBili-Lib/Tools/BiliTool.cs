@@ -36,7 +36,7 @@ namespace BiliBili_Lib.Tools
         /// </summary>
         /// <param name="url"></param>
         /// <returns></returns>
-        public static async Task<string> GetTextFromWebAsync(string url, bool total = false, string path = "data", bool needReferer = false)
+        public static async Task<string> GetTextFromWebAsync(string url, bool total = false, string path = "data", bool needReferer = false, Action<string> errorCallback = null)
         {
             HttpBaseProtocolFilter filter = new HttpBaseProtocolFilter();
             filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.Expired);
@@ -69,17 +69,21 @@ namespace BiliBili_Lib.Tools
                     else if (response.StatusCode == Windows.Web.Http.HttpStatusCode.TemporaryRedirect || response.StatusCode == Windows.Web.Http.HttpStatusCode.MovedPermanently)
                     {
                         string tempUrl = response.Headers.Location.AbsoluteUri;
-                        return await GetTextFromWebAsync(tempUrl, total, path);
+                        return await GetTextFromWebAsync(tempUrl, total, path, needReferer, errorCallback);
                     }
                     else
                     {
-                        _logger.Warn($"请求数据异常(Text)：URL: {url}; Message: {await response.Content.ReadAsStringAsync()}");
+                        string responseText = await response.Content.ReadAsStringAsync();
+                        string error = $"HTTP {(int)response.StatusCode} ({response.StatusCode}){Environment.NewLine}请求地址：{url}{Environment.NewLine}服务器响应：{responseText}";
+                        _logger.Warn($"请求数据异常(Text)：{error}");
+                        errorCallback?.Invoke(error);
                         return null;
                     }
                 }
                 catch (Exception ex)
                 {
                     _logger.Error($"请求出现异常:{url}", ex);
+                    errorCallback?.Invoke($"请求地址：{url}{Environment.NewLine}异常详情：{ex}");
                     return null;
                 }
             }
