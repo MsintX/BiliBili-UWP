@@ -33,9 +33,9 @@
             </Grid>
             <TextBlock Text="···" Style="{StaticResource SmallTipTextStyle}" x:Name="MoreSign" Margin="5,0,0,0"
                        Visibility="Collapsed" VerticalAlignment="Center"/>
-            <Button Style="{StaticResource DefaultCircleButtonStyle}" CornerRadius="5" Margin="10,0,0,0" Content="&#xE9D0;"
+            <Button Style="{StaticResource DefaultCircleButtonStyle}" Margin="10,0,0,0" Content="&#xE9D0;"
                             x:Name="SearchChannelButton" Click="SearchChannelButton_Click"  VerticalAlignment="Center"
-                    others:PressEffect.IsEnabled="True"/>
+                    others:PressEffect.IsEnabled="True" FontFamily="{StaticResource Icon}"/>
         </StackPanel>
     </StackPanel>
 </UserControl>
