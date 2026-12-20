@@ -96,9 +96,9 @@ namespace BiliBili_Lib.Tools
         /// <typeparam name="T">类型</typeparam>
         /// <param name="url">地址</param>
         /// <returns></returns>
-        public static async Task<T> ConvertEntityFromWebAsync<T>(string url, string path = "data", bool needReferer = false) where T : class
+        public static async Task<T> ConvertEntityFromWebAsync<T>(string url, string path = "data", bool needReferer = false, string userAgent = null) where T : class
         {
-            string response = await GetTextFromWebAsync(url, path: path, needReferer: needReferer);
+            string response = await GetTextFromWebAsync(url, path: path, needReferer: needReferer, userAgent: userAgent);
             if (!string.IsNullOrEmpty(response))
             {
                 try
