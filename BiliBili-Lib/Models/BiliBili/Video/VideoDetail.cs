@@ -30,7 +30,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
         public VideoOwner owner { get; set; }
         public VideoStat stat { get; set; }
         public string dynamic { get; set; }
-        public int cid { get; set; }
+        public long cid { get; set; }
         public bool no_cache { get; set; }
         public List<VideoPart> pages { get; set; }
         public VideoSubtitle subtitle { get; set; }
@@ -56,7 +56,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
 
         public class History
         {
-            public int cid { get; set; }
+            public long cid { get; set; }
             public int progress { get; set; }
         }
 
@@ -141,7 +141,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
         public long aid { get; set; }
         public string pic { get; set; }
         public string title { get; set; }
-        public int cid { get; set; }
+        public long cid { get; set; }
         public int duration { get; set; }
         public VideoOwner owner { get; set; }
         public VideoStat stat { get; set; }
@@ -162,7 +162,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
     {
         public int node_id { get; set; }
         public string title { get; set; }
-        public int cid { get; set; }
+        public long cid { get; set; }
     }
 
 
