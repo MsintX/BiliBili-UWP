@@ -54,7 +54,7 @@ namespace BiliBili_UWP.Pages.Main
         private VideoService _videoService = App.BiliViewModel._client.Video;
         private ObservableCollection<VideoDetail> PlayBackupCollection = new ObservableCollection<VideoDetail>();
 
-        private int _currentPartId = 0;
+        private long _currentPartId = 0;
         private long videoId = 0;
         private string bvId = "";
         public static VideoPage Current;
