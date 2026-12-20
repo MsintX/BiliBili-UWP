@@ -83,9 +83,15 @@ namespace BiliBili_UWP.Pages.Main
                 PlayBackupCollection.Clear();
                 if (e.Parameter is Tuple<long, string> data)
                 {
-                    long aid = data.Item1;
+                    videoId = data.Item1;
                     _fromSign = data.Item2;
-                    videoId = aid;
+                    PlayListContainer.Visibility = Visibility.Collapsed;
+                    _isPlayList = false;
+                }
+                else if (e.Parameter is Tuple<int, string> legacyData)
+                {
+                    videoId = legacyData.Item1;
+                    _fromSign = legacyData.Item2;
                     PlayListContainer.Visibility = Visibility.Collapsed;
                     _isPlayList = false;
                 }
