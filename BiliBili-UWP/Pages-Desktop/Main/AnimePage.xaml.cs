@@ -158,19 +158,34 @@ namespace BiliBili_UWP.Pages.Main
         private async void HotContainer_RefreshButtonClick(object sender, EventArgs e)
         {
             var btn = sender as AsyncButton;
-            btn.IsLoading = true;
-            int hot_id = isJP ? 119 : 124;
-            var items = await _animeService.GetAnimeSectionExchange(1, hot_id);
-            if (items != null && items.Count > 0)
+            while (true)
             {
-                var others = items.Where(p => !HotCollection.Contains(p)).Take(6).ToList();
-                if (others.Count() > 0)
+                btn.IsLoading = true;
+                try
                 {
-                    HotCollection.Clear();
-                    RandomSortList(others).ForEach(p => HotCollection.Add(p));
+                    int hot_id = isJP ? 119 : 124;
+                    var items = await _animeService.GetAnimeSectionExchange(1, hot_id);
+                    if (items != null && items.Count > 0)
+                    {
+                        var others = items.Where(p => !HotCollection.Contains(p)).Take(6).ToList();
+                        if (others.Count() > 0)
+                        {
+                            HotCollection.Clear();
+                            RandomSortList(others).ForEach(p => HotCollection.Add(p));
+                        }
+                    }
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    if (!await LoadErrorDialog.ShowAsync("番剧推荐", ex))
+                        return;
+                }
+                finally
+                {
+                    btn.IsLoading = false;
                 }
             }
-            btn.IsLoading = false;
         }
         private List<AnimeModuleItem> RandomSortList(List<AnimeModuleItem> items)
         {
