@@ -64,22 +64,22 @@ namespace BiliBili_UWP.Components.Widgets
             try
             {
                 string error = exception == null ? "未知错误" : exception.ToString();
-                var dialog = new Microsoft.UI.Xaml.Controls.ContentDialog
+                var dialog = new Windows.UI.Xaml.Controls.ContentDialog
                 {
                     Title = pageName + "加载失败",
-                    Content = new Microsoft.UI.Xaml.Controls.ScrollViewer
+                    Content = new Windows.UI.Xaml.Controls.ScrollViewer
                     {
                         MaxHeight = 320,
-                        Content = new Microsoft.UI.Xaml.Controls.TextBlock
+                        Content = new Windows.UI.Xaml.Controls.TextBlock
                         {
                             Text = error,
-                            TextWrapping = Microsoft.UI.Xaml.TextWrapping.Wrap
+                            TextWrapping = Windows.UI.Xaml.TextWrapping.Wrap
                         }
                     },
                     PrimaryButtonText = "重试",
                     SecondaryButtonText = "复制错误信息",
                     CloseButtonText = "关闭",
-                    DefaultButton = Microsoft.UI.Xaml.Controls.ContentDialogButton.Primary
+                    DefaultButton = Windows.UI.Xaml.Controls.ContentDialogButton.Primary
                 };
 
                 dialog.SecondaryButtonClick += (sender, args) =>
@@ -96,7 +96,7 @@ namespace BiliBili_UWP.Components.Widgets
                     }
                 };
 
-                return await dialog.ShowAsync() == Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary;
+                return await dialog.ShowAsync() == Windows.UI.Xaml.Controls.ContentDialogResult.Primary;
             }
             finally
             {
