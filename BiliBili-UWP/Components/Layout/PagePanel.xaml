@@ -34,11 +34,11 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Button Style="{StaticResource DefaultCircleButtonStyle}" Foreground="{ThemeResource NormalTextColor}" Content="&#xE933;"
-                x:Name="BackButton" Margin="0,0,20,0" Visibility="Collapsed" Click="BackButton_Click" VerticalAlignment="Center"/>
+                x:Name="BackButton" Margin="0,0,20,0" Visibility="Collapsed" Click="BackButton_Click" VerticalAlignment="Center" FontFamily="{StaticResource Icon}"/>
                         <controls:AppSearchBox x:Name="BiliSearchBox" VerticalAlignment="Center" Grid.Column="1" MinWidth="300" MaxWidth="550" HorizontalAlignment="Left"
                                                TabFocusNavigation="Once" TabNavigation="Once" TabIndex="99" Background="{ThemeResource PageOverBackground}"/>
                         <Button Style="{StaticResource DefaultCircleButtonStyle}" x:Name="RefreshButton" Margin="20,0,0,0"
-                    Click="RefreshButton_Click" Grid.Column="2" VerticalAlignment="Center" Content="&#xE9CC;" TabIndex="1"/>
+                    Click="RefreshButton_Click" Grid.Column="2" VerticalAlignment="Center" Content="&#xE9CC;" TabIndex="1" FontFamily="{StaticResource Icon}"/>
                     </Grid>
                     <Grid Grid.Row="1" Height="10">
                         <muxc:ProgressBar IsIndeterminate="True" x:Name="LoadingBar" Foreground="{ThemeResource PrimaryColor}"
@@ -63,7 +63,7 @@
                 </Grid>
                 <Button Style="{StaticResource DefaultCircleButtonStyle}" Opacity="0.5" Foreground="{ThemeResource ImportantTextColor}"
                         x:Name="OpenPaneButton" Content="&#xE937;" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                        Margin="0,0,20,20" Click="OpenPaneButton_Click"/>
+                        Margin="0,0,20,20" Click="OpenPaneButton_Click" FontFamily="{StaticResource Icon}"/>
                 <Grid x:Name="MaskGrid" Background="{ThemeResource ScreenMaskColor}" Visibility="Collapsed"/>
             </Grid>
         </SplitView.Content>
