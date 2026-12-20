@@ -73,7 +73,7 @@ namespace BiliBili_UWP.Pages_Tablet.Main
             _videoBlock.Visibility = Visibility.Visible;
             await _videoBlock.Init(startId, list);
         }
-        private async Task InitVideo(long aid, int cid, string bvid)
+        private async Task InitVideo(long aid, long cid, string bvid)
         {
             if (!Container.Children.Contains(_videoBlock))
             {
