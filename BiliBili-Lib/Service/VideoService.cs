@@ -307,91 +307,67 @@ namespace BiliBili_Lib.Service
 
             if (detail.tag == null || detail.tag.Count == 0)
             {
-                supplementalTasks.Add(Task.Run(async () =>
-                {
-                    try
+                supplementalTasks.Add(TryLoadSupplementalAsync(
+                    $"补充获取视频标签失败：{detail.aid}",
+                    async () =>
                     {
                         var tags = await GetVideoTagsAsync(detail.aid, detail.bvid, detail.cid);
                         if (tags != null)
                             detail.tag = tags;
-                    }
-                    catch (Exception ex)
-                    {
-                        BiliTool._logger.Error($"补充获取视频标签失败：{detail.aid}", ex);
-                    }
-                }));
+                    }));
             }
 
             if (detail.relates == null || detail.relates.Count == 0)
             {
-                supplementalTasks.Add(Task.Run(async () =>
-                {
-                    try
+                supplementalTasks.Add(TryLoadSupplementalAsync(
+                    $"补充获取相关视频失败：{detail.aid}",
+                    async () =>
                     {
                         var related = await GetVideoRelatedAsync(detail.aid);
                         if (related != null)
                             detail.relates = related;
-                    }
-                    catch (Exception ex)
-                    {
-                        BiliTool._logger.Error($"补充获取相关视频失败：{detail.aid}", ex);
-                    }
-                }));
+                    }));
             }
 
             if (!string.IsNullOrWhiteSpace(BiliTool.mid) && BiliTool.mid != "0")
             {
-                supplementalTasks.Add(Task.Run(async () =>
-                {
-                    try
-                    {
-                        detail.req_user.like = await CheckVideoStatusAsync(detail.aid, "like") ? 1 : 0;
-                    }
-                    catch (Exception ex)
-                    {
-                        BiliTool._logger.Error($"获取视频点赞状态失败：{detail.aid}", ex);
-                    }
-                }));
-                supplementalTasks.Add(Task.Run(async () =>
-                {
-                    try
-                    {
-                        detail.req_user.coin = await CheckVideoStatusAsync(detail.aid, "coin") ? 1 : 0;
-                    }
-                    catch (Exception ex)
-                    {
-                        BiliTool._logger.Error($"获取视频投币状态失败：{detail.aid}", ex);
-                    }
-                }));
-                supplementalTasks.Add(Task.Run(async () =>
-                {
-                    try
-                    {
-                        detail.req_user.favorite = await CheckVideoStatusAsync(detail.aid, "favorite") ? 1 : 0;
-                    }
-                    catch (Exception ex)
-                    {
-                        BiliTool._logger.Error($"获取视频收藏状态失败：{detail.aid}", ex);
-                    }
-                }));
-                supplementalTasks.Add(Task.Run(async () =>
-                {
-                    try
+                supplementalTasks.Add(TryLoadSupplementalAsync(
+                    $"获取视频点赞状态失败：{detail.aid}",
+                    async () => detail.req_user.like = await CheckVideoStatusAsync(detail.aid, "like") ? 1 : 0));
+
+                supplementalTasks.Add(TryLoadSupplementalAsync(
+                    $"获取视频投币状态失败：{detail.aid}",
+                    async () => detail.req_user.coin = await CheckVideoStatusAsync(detail.aid, "coin") ? 1 : 0));
+
+                supplementalTasks.Add(TryLoadSupplementalAsync(
+                    $"获取视频收藏状态失败：{detail.aid}",
+                    async () => detail.req_user.favorite = await CheckVideoStatusAsync(detail.aid, "favorite") ? 1 : 0));
+
+                supplementalTasks.Add(TryLoadSupplementalAsync(
+                    $"获取视频作者关注状态失败：{detail.owner.mid}",
+                    async () =>
                     {
                         int attribute = await GetUserRelationAttributeAsync(detail.owner.mid);
                         detail.req_user.attention = (attribute & 2) == 2 ? 1 : 0;
-                    }
-                    catch (Exception ex)
-                    {
-                        BiliTool._logger.Error($"获取视频作者关注状态失败：{detail.owner.mid}", ex);
-                    }
-                }));
+                    }));
             }
 
             if (supplementalTasks.Count > 0)
                 await Task.WhenAll(supplementalTasks);
 
             return detail;
+        }
+
+        private static async Task TryLoadSupplementalAsync(string operation, Func<Task> action)
+        {
+            try
+            {
+                await action();
+            }
+            catch (Exception ex)
+            {
+                BiliTool._logger.Error(operation, ex);
+            }
         }
 
         /// <summary>
