@@ -26,9 +26,6 @@
         </ListViewItem>
     </DataTemplate>
     <Style x:Key="BasicFlyoutStyle" TargetType="FlyoutPresenter" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}">
-        <Setter Property="MaxHeight" Value="9999"/>
-        <Setter Property="MaxWidth" Value="9999"/>
-        <Setter Property="Padding" Value="0,10"/>
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden"/>
     </Style>
     <Style x:Key="BasicCommandBarStyle" TargetType="CommandBar" BasedOn="{StaticResource DefaultCommandBarStyle}">
@@ -39,13 +36,9 @@
         <Setter Property="IsDynamicOverflowEnabled" Value="False" />
     </Style>
     <Style x:Key="NoPaddingFlyoutStyle" TargetType="FlyoutPresenter" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}">
-        <Setter Property="Padding" Value="0"/>
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
     </Style>
     <Style x:Key="BasicMenuFlyoutStyle" TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource DefaultMenuFlyoutPresenterStyle}">
-        <Setter Property="MaxHeight" Value="9999"/>
-        <Setter Property="MaxWidth" Value="9999"/>
-        <Setter Property="Padding" Value="0,10"/>
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden"/>
     </Style>
     <Style x:Key="BasicMenuFlyoutItemStyle" TargetType="MenuFlyoutItem" BasedOn="{StaticResource DefaultMenuFlyoutItemStyle}">
@@ -55,22 +48,16 @@
         <Setter Property="Margin" Value="0"/>
     </Style>
     <Style x:Key="BasicScrollBar" TargetType="ScrollBar" BasedOn="{StaticResource DefaultScrollBarStyle}">
-        <Setter Property="MinWidth" Value="5" />
-        <Setter Property="MinHeight" Value="12" />
         <Setter Property="IsTabStop" Value="False" />
     </Style>
     <Style x:Key="BasicPersonPictureStyle" TargetType="PersonPicture">
         <Setter Property="IsTabStop" Value="False"/>
     </Style>
     <Style x:Key="BasicProgressRingStyle" TargetType="ProgressRing">
-        <Setter Property="Width" Value="45"/>
-        <Setter Property="Height" Value="45"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
     <Style x:Key="MuxcProgressRingStyle" TargetType="muxc:ProgressRing">
-        <Setter Property="Width" Value="45"/>
-        <Setter Property="Height" Value="45"/>
         <Setter Property="IsActive" Value="False" />
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -79,23 +66,18 @@
         <Setter Property="IsIndeterminate" Value="True" />
         <Setter Property="Visibility" Value="Collapsed" />
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Height" Value="3" />
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
     </Style>
     <Style x:Key="BasicCheckBoxStyle" TargetType="CheckBox" BasedOn="{StaticResource DefaultCheckBoxStyle}">
-        <Setter Property="Padding" Value="8,5,0,0"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="MinHeight" Value="0"/>
-        <Setter Property="MinWidth" Value="0"/>
     </Style>
     <Style x:Key="ComboBoxTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
 
     </Style>
     <Style x:Key="BasicComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBoxStyle}">
-        <Setter Property="Padding" Value="12,4,0,4"/>
         <Setter Property="TabNavigation" Value="Once"/>
         <Setter Property="TextBoxStyle" Value="{StaticResource ComboBoxTextBoxStyle}"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
@@ -121,7 +103,6 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="ManipulationMode" Value="System,TranslateX" />
-        <Setter Property="MinWidth" Value="0" />
     </Style>
     <SolidColorBrush x:Key="MarkdownBackgroundBrush" Color="#FFF6F8FA"/>
     <SolidColorBrush x:Key="MarkdownInlineCodeBackgroundBrush" Color="#FFDDDFE1"/>
