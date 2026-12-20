@@ -117,12 +117,14 @@ namespace BiliBili_UWP.Pages_Share.Sub.Account
                 LoadingRing.IsActive = true;
             else
                 LoadingBar.Visibility = Visibility.Visible;
+            long id = _replyCursor == null ? 0 : _replyCursor.id;
             int time = _replyCursor == null ? 0 : _replyCursor.time;
-            var replyResponse = await _accService.GetReplyMeListAsync(time);
+            var replyResponse = await _accService.GetReplyMeListAsync(id, time);
             if (replyResponse != null)
             {
                 _replyCursor = replyResponse.cursor;
-                replyResponse.items.ForEach(p => { if (!ReplyCollection.Contains(p)) ReplyCollection.Add(p); });
+                if (replyResponse.items != null)
+                    replyResponse.items.ForEach(p => { if (!ReplyCollection.Contains(p)) ReplyCollection.Add(p); });
             }
             NoDataContainer.Visibility = ReplyCollection.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
             LoadingRing.IsActive = false;
@@ -147,7 +149,8 @@ namespace BiliBili_UWP.Pages_Share.Sub.Account
             if (atResponse != null)
             {
                 _atCursor = atResponse.cursor;
-                atResponse.items.ForEach(p => { if (!AtCollection.Contains(p)) AtCollection.Add(p); });
+                if (atResponse.items != null)
+                    atResponse.items.ForEach(p => { if (!AtCollection.Contains(p)) AtCollection.Add(p); });
             }
             NoDataContainer.Visibility = AtCollection.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
             LoadingRing.IsActive = false;
