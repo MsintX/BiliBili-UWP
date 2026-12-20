@@ -514,7 +514,7 @@ namespace BiliBili_Lib.Service
         /// <param name="uid">用户ID</param>
         /// <param name="pn">页码</param>
         /// <returns></returns>
-        public async Task<List<FavoriteItem>> GetFavoritesAsync(int uid, int pn = 1)
+        public async Task<List<FavoriteItem>> GetFavoritesAsync(long uid, int pn = 1)
         {
             string url = Api._apiBase + "/x/v3/fav/folder/created/list-all?up_mid="
                 + uid.ToString() + "&type=2";
@@ -528,7 +528,7 @@ namespace BiliBili_Lib.Service
         /// <param name="uid">用户ID</param>
         /// <param name="pn">页码</param>
         /// <returns></returns>
-        public async Task<List<FavoriteItem>> GetCollectListAsync(int uid, int pn = 1)
+        public async Task<List<FavoriteItem>> GetCollectListAsync(long uid, int pn = 1)
         {
             string url = Api._apiBase + "/x/v3/fav/folder/collected/list?up_mid="
                 + uid.ToString() + "&ps=20&pn=" + pn.ToString();
@@ -573,7 +573,7 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="id">收藏夹Id</param>
         /// <returns></returns>
-        public async Task<List<FavoriteId>> GetFavoriteIdsAsync(int id)
+        public async Task<List<FavoriteId>> GetFavoriteIdsAsync(long id)
         {
             string url = Api._apiBase + "/x/v3/fav/resource/ids?media_id=" + id.ToString() + "&platform=web";
             JObject root = await GetWebApiObjectAsync(url, "获取收藏夹内容索引");
@@ -762,7 +762,7 @@ namespace BiliBili_Lib.Service
         /// <param name="videoType">视频类型</param>
         /// <param name="listId">收藏夹ID</param>
         /// <returns></returns>
-        public async Task<bool> RemoveFavoriteVideoAsync(long aid, int videoType, int listId)
+        public async Task<bool> RemoveFavoriteVideoAsync(long aid, int videoType, long listId)
         {
             var param = new Dictionary<string, string>();
             param.Add("media_id", listId.ToString());
