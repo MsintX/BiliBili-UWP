@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace BiliBili_Lib.Models.BiliBili.Favorites
 {
@@ -19,6 +21,7 @@ namespace BiliBili_Lib.Models.BiliBili.Favorites
         public int movable { get; set; }
         public int mtime { get; set; }
         public New_Ep new_ep { get; set; }
+        [JsonConverter(typeof(FavoriteAnimeProgressConverter))]
         public Progress progress { get; set; }
         public int season_id { get; set; }
         public int season_type { get; set; }
@@ -61,5 +64,35 @@ namespace BiliBili_Lib.Models.BiliBili.Favorites
         public int id { get; set; }
         public string index_show { get; set; }
         public int is_new { get; set; }
+    }
+}
+
+
+    public class FavoriteAnimeProgressConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType)
+        {
+            return objectType == typeof(FavoriteAnime.Progress);
+        }
+
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null)
+                return null;
+
+            JToken token = JToken.Load(reader);
+            if (token.Type == JTokenType.Object)
+                return token.ToObject<FavoriteAnime.Progress>(serializer);
+
+            return new FavoriteAnime.Progress
+            {
+                index_show = token.ToString()
+            };
+        }
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+        {
+            serializer.Serialize(writer, value);
+        }
     }
 }
