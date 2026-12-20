@@ -132,7 +132,7 @@ namespace BiliBili_Lib.Service
                 var owner = item["owner"];
                 int duration = item["duration"]?.Value<int>() ?? 0;
                 string durationText = duration > 0
-                    ? (duration >= 3600 ? TimeSpan.FromSeconds(duration).ToString(@"h\\:mm\\:ss") : TimeSpan.FromSeconds(duration).ToString(@"m\\:ss"))
+                    ? (duration >= 3600 ? TimeSpan.FromSeconds(duration).ToString(@"h\:mm\:ss") : TimeSpan.FromSeconds(duration).ToString(@"m\:ss"))
                     : "";
 
                 videos.Add(new WebVideo
