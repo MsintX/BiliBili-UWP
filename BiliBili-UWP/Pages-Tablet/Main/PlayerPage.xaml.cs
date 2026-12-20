@@ -40,8 +40,9 @@ namespace BiliBili_UWP.Pages_Tablet.Main
                 return;
             if (e.Parameter != null)
             {
-                if (e.Parameter is long aid)
+                if (e.Parameter is long || e.Parameter is int)
                 {
+                    long aid = Convert.ToInt64(e.Parameter);
                     await InitVideo(aid, 0, "");
                 }
                 else if (e.Parameter is Tuple<int, bool> bangumiData)
