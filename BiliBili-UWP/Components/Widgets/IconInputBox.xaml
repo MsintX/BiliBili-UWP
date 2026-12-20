@@ -41,7 +41,7 @@
         </Grid.RowDefinitions>
         <TextBlock Style="{StaticResource TipTextStyle}" HorizontalAlignment="Left" Margin="0,0,0,10" Visibility="Collapsed"
                    x:Name="HeaderBlock" Text="{x:Bind HeaderText,Mode=OneWay}"/>
-        <Grid BorderBrush="{ThemeResource LineColor}" BorderThickness="1" CornerRadius="4" x:Name="Container"
+        <Grid BorderBrush="{ThemeResource LineColor}" BorderThickness="1" x:Name="Container"
           Padding="{x:Bind InputPadding,Mode=OneWay}" Grid.Row="1" PointerEntered="Container_PointerEntered" PointerExited="Container_PointerExited">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -49,11 +49,11 @@
             </Grid.ColumnDefinitions>
             <TextBlock Style="{StaticResource BasicIconTextStyle}" VerticalAlignment="Center"
                    FontSize="15" x:Name="IconBlock" Foreground="{ThemeResource TipTextColor}" Text="{x:Bind PrefixIcon,Mode=OneWay}" Visibility="Collapsed" Margin="0,0,15,0"/>
-            <ProgressRing x:Name="LoadingRing" Width="25" Height="25" VerticalAlignment="Center" Foreground="{ThemeResource PrimaryColor}" Margin="0,0,15,0" Visibility="Collapsed"/>
+            <ProgressRing x:Name="LoadingRing" VerticalAlignment="Center" Foreground="{ThemeResource PrimaryColor}" Margin="0,0,15,0" Visibility="Collapsed"/>
             <TextBox x:Name="InputTextBox" Style="{StaticResource TransparentTextBoxStyle}" VerticalAlignment="Center" Grid.Column="1"
-                 HorizontalAlignment="Stretch" Padding="0,7,0,0" GotFocus="InputTextBox_GotFocus" LostFocus="InputPasswordBox_LostFocus" TextChanged="InputTextBox_TextChanged" PlaceholderText="{x:Bind PlaceholderText,Mode=OneWay}"/>
+                 HorizontalAlignment="Stretch" GotFocus="InputTextBox_GotFocus" LostFocus="InputPasswordBox_LostFocus" TextChanged="InputTextBox_TextChanged" PlaceholderText="{x:Bind PlaceholderText,Mode=OneWay}"/>
             <PasswordBox Style="{StaticResource TransparentPasswordBoxStyle}" x:Name="InputPasswordBox" LostFocus="InputPasswordBox_LostFocus" VerticalAlignment="Center"
-                     Grid.Column="1" HorizontalAlignment="Stretch" Padding="0,7,0,0" GotFocus="InputTextBox_GotFocus" PlaceholderText="{x:Bind PlaceholderText,Mode=OneWay}" PasswordChanged="PasswordTextBox_PasswordChanged" Visibility="Collapsed"/>
+                     Grid.Column="1" HorizontalAlignment="Stretch" GotFocus="InputTextBox_GotFocus" PlaceholderText="{x:Bind PlaceholderText,Mode=OneWay}" PasswordChanged="PasswordTextBox_PasswordChanged" Visibility="Collapsed"/>
         </Grid>
     </Grid>
 </UserControl>
