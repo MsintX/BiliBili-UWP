@@ -177,7 +177,7 @@ namespace BiliBili_UWP.Models.Core
         /// </summary>
         /// <param name="aid">AV号</param>
         /// <param name="videoList">播放列表</param>
-        public void PlayVideoList(int aid, object sender, List<VideoDetail> videoList)
+        public void PlayVideoList(long aid, object sender, List<VideoDetail> videoList)
         {
             CurrentSubPageControl.CheckSubReplyPage();
             SelectedSideMenuItem = null;
@@ -189,7 +189,7 @@ namespace BiliBili_UWP.Models.Core
             if (App._isTabletMode)
             {
                 CurrentTopPanel.SetSelectedItem(AppMenuItemType.Line);
-                TabletMainPage.Current.NavigateToPage(AppMenuItemType.VideoPlayer, new Tuple<int, List<VideoDetail>>(aid, videoList));
+                TabletMainPage.Current.NavigateToPage(AppMenuItemType.VideoPlayer, new Tuple<long, List<VideoDetail>>(aid, videoList));
             }
             else
             {
