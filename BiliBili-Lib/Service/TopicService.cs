@@ -58,10 +58,14 @@ namespace BiliBili_Lib.Service
             }
             string url = BiliTool.UrlContact(Api.DYNAMIC_NEW, param, true, useiPhone: true);
             var data = await BiliTool.ConvertEntityFromWebAsync<NewDynamicResponse>(url);
-            if (data != null && data.cards!=null)
+            if (data != null)
             {
-                data.cards.RemoveAll(p => p == null || p.card == null || p.card.Length < 10 || p.desc.status != 1);
-                AppTool.WriteLocalSetting(Enums.Settings.LastSeemDynamicId, data.max_dynamic_id);
+                if (data.cards == null)
+                    data.cards = new List<Topic>();
+
+                data.cards.RemoveAll(p => p == null || p.desc == null || p.card == null || p.card.Length < 10 || p.desc.status != 1);
+                if (!string.IsNullOrEmpty(data.max_dynamic_id))
+                    AppTool.WriteLocalSetting(Enums.Settings.LastSeemDynamicId, data.max_dynamic_id);
             }
             return data;
         }
@@ -87,7 +91,9 @@ namespace BiliBili_Lib.Service
                     var jobj = JObject.Parse(data);
                     string nextOffset = jobj["next_offset"].ToString();
                     var topics = JsonConvert.DeserializeObject<List<Topic>>(jobj["cards"].ToString());
-                    topics.RemoveAll(p => p == null || p.card == null || p.card.Length < 10 || p.desc.status != 1);
+                    if (topics == null)
+                        topics = new List<Topic>();
+                    topics.RemoveAll(p => p == null || p.desc == null || p.card == null || p.card.Length < 10 || p.desc.status != 1);
                     return new Tuple<string, List<Topic>>(nextOffset, topics);
                 }
                 catch (Exception)
