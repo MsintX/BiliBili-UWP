@@ -414,7 +414,7 @@ namespace BiliBili_Lib.Service
         /// <summary>
         /// 获取视频标签（新 view 接口不一定包含标签列表）
         /// </summary>
-        public async Task<List<VideoTag>> GetVideoTagsAsync(long aid, string bvId = "", int cid = 0)
+        public async Task<List<VideoTag>> GetVideoTagsAsync(long aid, string bvId = "", long cid = 0)
         {
             string query;
             if (aid > 0)
@@ -489,7 +489,7 @@ namespace BiliBili_Lib.Service
         /// <param name="cid">视频分Pid</param>
         /// <param name="qn">分辨率ID</param>
         /// <returns></returns>
-        public async Task<VideoPlayBase> GetVideoPlayAsync(long aid, int cid, int qn = 64)
+        public async Task<VideoPlayBase> GetVideoPlayAsync(long aid, long cid, int qn = 64)
         {
             var param = new Dictionary<string, string>();
             param.Add("avid", aid.ToString());
@@ -721,7 +721,7 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="aid">视频ID</param>
         /// <returns></returns>
-        public async Task AddVideoHistoryAsync(long aid, int cid, int seconds = 0)
+        public async Task AddVideoHistoryAsync(long aid, long cid, int seconds = 0)
         {
             var param = new Dictionary<string, string>();
             param.Add("aid", aid.ToString());
@@ -761,7 +761,7 @@ namespace BiliBili_Lib.Service
         /// <param name="fontSize">文本大小</param>
         /// <param name="mode">模式</param>
         /// <returns></returns>
-        public async Task<bool> SendDanmakuAsync(string message,long aid, int cid, double progress,string color,string fontSize,string mode)
+        public async Task<bool> SendDanmakuAsync(string message,long aid, long cid, double progress,string color,string fontSize,string mode)
         {
             var param = new Dictionary<string, string>();
             param.Add("aid", aid.ToString());
@@ -820,7 +820,7 @@ namespace BiliBili_Lib.Service
         /// <param name="aid">视频ID</param>
         /// <param name="cid">分PID</param>
         /// <returns></returns>
-        public async Task<List<SubtitleIndexItem>> GetVideoSubtitleIndexAsync(long aid,int cid)
+        public async Task<List<SubtitleIndexItem>> GetVideoSubtitleIndexAsync(long aid,long cid)
         {
             var param = new Dictionary<string, string>();
             param.Add("id", $"cid:{cid}");
