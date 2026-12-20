@@ -127,21 +127,37 @@ namespace BiliBili_UWP.Pages.Main
         }
         public async Task Refresh()
         {
-            Reset();
-            var tip = new WaitingPopup("加载视频中...");
-            tip.ShowPopup();
-            var detail = await _animeService.GetBangumiDetailAsync(bangumiId, isEp);
-            if (detail != null && detail.season_id > 0)
+            while (true)
             {
-                _detail = detail;
-                CheckCoin();
-                if (await InitDetail())
+                Reset();
+                var tip = new WaitingPopup("加载视频中...");
+                tip.ShowPopup();
+                try
                 {
-                    await VideoPlayer.Init(_detail, _currentPart);
+                    var detail = await _animeService.GetBangumiDetailAsync(bangumiId, isEp);
+                    if (detail == null || detail.season_id <= 0)
+                        throw new Exception("番剧详情接口未返回有效数据");
+
+                    _detail = detail;
+                    await CheckCoin();
+                    if (await InitDetail())
+                    {
+                        await VideoPlayer.Init(_detail, _currentPart);
+                    }
+
+                    App.AppViewModel.CurrentPagePanel.PageScrollViewer.ChangeView(0, 0, 1);
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    if (!await LoadErrorDialog.ShowAsync("番剧详情", ex))
+                        return;
+                }
+                finally
+                {
+                    tip.HidePopup();
                 }
             }
-            tip.HidePopup();
-            App.AppViewModel.CurrentPagePanel.PageScrollViewer.ChangeView(0, 0, 1);
         }
 
         private async Task<bool> InitDetail()
@@ -298,7 +314,7 @@ namespace BiliBili_UWP.Pages.Main
             }
         }
 
-        private async void CheckCoin()
+        private async Task CheckCoin()
         {
             if (_currentPart != null)
             {
