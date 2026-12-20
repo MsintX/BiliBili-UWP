@@ -144,14 +144,15 @@ namespace BiliBili_Lib.Service
             long timestampValue = ReadInt64(author["pub_ts"]);
             int timestamp = timestampValue > int.MaxValue ? int.MaxValue : (int)timestampValue;
             string dynamicId = item["id_str"]?.Value<string>() ?? item["id"]?.ToString() ?? "";
-            string description = dynamic["desc"]?["text"]?.Value<string>() ?? "";
-            string dynamicType = item["type"]?.Value<string>() ?? "";
-            var major = dynamic["major"] as JObject;
-            var stats = modules["module_stat"] as JObject;
-            int like = ReadInt32(stats?["like"]?["count"]);
-            int reply = ReadInt32(stats?["comment"]?["count"]);
-            int repost = ReadInt32(stats?["forward"]?["count"]);
-            int view = ReadInt32(major?["archive"]?["stat"]?["play"]);
+            JToken descriptionToken = GetChild(dynamic["desc"], "text") ?? dynamic["desc"];
+            string description = descriptionToken == null ? "" : descriptionToken.ToString();
+            string dynamicType = itemObject["type"]?.Value<string>() ?? "";
+            var major = GetChild(dynamic, "major") as JObject;
+            var stats = GetChild(modules, "module_stat") as JObject;
+            int like = ReadInt32(GetChild(GetChild(stats, "like"), "count"));
+            int reply = ReadInt32(GetChild(GetChild(stats, "comment"), "count"));
+            int repost = ReadInt32(GetChild(GetChild(stats, "forward"), "count"));
+            int view = ReadInt32(GetChild(GetChild(GetChild(major, "archive"), "stat"), "play"));
             int type = 4;
             string card;
 
@@ -162,36 +163,36 @@ namespace BiliBili_Lib.Service
                 ["face"] = face
             };
 
-            if (dynamicType == "DYNAMIC_TYPE_AV" || major?["archive"] != null)
+            if (dynamicType == "DYNAMIC_TYPE_AV" || GetChild(major, "archive") != null)
             {
                 type = 8;
-                var archive = major?["archive"];
+                var archive = GetChild(major, "archive");
                 var video = new JObject
                 {
-                    ["aid"] = archive?["aid"]?.DeepClone() ?? new JValue(0),
-                    ["bvid"] = archive?["bvid"]?.DeepClone() ?? new JValue(""),
-                    ["cid"] = archive?["cid"]?.DeepClone() ?? new JValue(0),
-                    ["title"] = archive?["title"]?.DeepClone() ?? new JValue(""),
-                    ["pic"] = archive?["cover"]?.DeepClone() ?? new JValue(""),
-                    ["desc"] = archive?["desc"]?.DeepClone() ?? new JValue(""),
+                    ["aid"] = GetChild(archive, "aid")?.DeepClone() ?? new JValue(0),
+                    ["bvid"] = GetChild(archive, "bvid")?.DeepClone() ?? new JValue(""),
+                    ["cid"] = GetChild(archive, "cid")?.DeepClone() ?? new JValue(0),
+                    ["title"] = GetChild(archive, "title")?.DeepClone() ?? new JValue(""),
+                    ["pic"] = GetChild(archive, "cover")?.DeepClone() ?? new JValue(""),
+                    ["desc"] = GetChild(archive, "desc")?.DeepClone() ?? new JValue(""),
                     ["dynamic"] = description,
-                    ["duration"] = ParseDuration(archive?["duration"] ?? archive?["duration_text"]),
+                    ["duration"] = ParseDuration(GetChild(archive, "duration") ?? GetChild(archive, "duration_text")),
                     ["owner"] = owner,
                     ["stat"] = new JObject { ["reply"] = reply, ["view"] = view }
                 };
                 card = video.ToString(Formatting.None);
             }
-            else if (dynamicType == "DYNAMIC_TYPE_DRAW" || major?["draw"] != null)
+            else if (dynamicType == "DYNAMIC_TYPE_DRAW" || GetChild(major, "draw") != null)
             {
                 type = 2;
                 var pictures = new JArray();
-                foreach (var picture in major?["draw"]?["items"] ?? new JArray())
+                foreach (var picture in GetChild(GetChild(major, "draw"), "items") as JArray ?? new JArray())
                 {
                     pictures.Add(new JObject
                     {
-                        ["img_src"] = picture["src"]?.DeepClone() ?? new JValue(""),
-                        ["img_width"] = picture["width"]?.DeepClone() ?? new JValue(0),
-                        ["img_height"] = picture["height"]?.DeepClone() ?? new JValue(0)
+                        ["img_src"] = GetChild(picture, "src")?.DeepClone() ?? new JValue(""),
+                        ["img_width"] = GetChild(picture, "width")?.DeepClone() ?? new JValue(0),
+                        ["img_height"] = GetChild(picture, "height")?.DeepClone() ?? new JValue(0)
                     });
                 }
 
@@ -206,22 +207,22 @@ namespace BiliBili_Lib.Service
                     }
                 }.ToString(Formatting.None);
             }
-            else if (dynamicType == "DYNAMIC_TYPE_PGC" || major?["pgc"] != null)
+            else if (dynamicType == "DYNAMIC_TYPE_PGC" || GetChild(major, "pgc") != null)
             {
                 type = 512;
-                var pgc = major?["pgc"];
-                long episodeId = ReadInt64(pgc?["epid"] ?? pgc?["episode_id"] ?? pgc?["ep_id"]);
-                long seasonId = ReadInt64(pgc?["season_id"]);
-                string pgcTitle = pgc?["title"]?.Value<string>() ?? "";
-                string pgcCover = pgc?["cover"]?.Value<string>() ?? "";
+                var pgc = GetChild(major, "pgc");
+                long episodeId = ReadInt64(GetChild(pgc, "epid") ?? GetChild(pgc, "episode_id") ?? GetChild(pgc, "ep_id"));
+                long seasonId = ReadInt64(GetChild(pgc, "season_id"));
+                string pgcTitle = GetChild(pgc, "title")?.Value<string>() ?? "";
+                string pgcCover = GetChild(pgc, "cover")?.Value<string>() ?? "";
                 card = new JObject
                 {
-                    ["aid"] = pgc?["aid"]?.DeepClone() ?? new JValue(0),
-                    ["cid"] = pgc?["cid"]?.DeepClone() ?? new JValue(0),
+                    ["aid"] = GetChild(pgc, "aid")?.DeepClone() ?? new JValue(0),
+                    ["cid"] = GetChild(pgc, "cid")?.DeepClone() ?? new JValue(0),
                     ["cover"] = pgcCover,
                     ["episode_id"] = episodeId,
-                    ["index_title"] = pgc?["index"]?.Value<string>() ?? pgc?["title"]?.Value<string>() ?? "",
-                    ["show_title"] = pgc?["index"]?.Value<string>() ?? pgcTitle,
+                    ["index_title"] = GetChild(pgc, "index")?.Value<string>() ?? GetChild(pgc, "title")?.Value<string>() ?? "",
+                    ["show_title"] = GetChild(pgc, "index")?.Value<string>() ?? pgcTitle,
                     ["url"] = episodeId > 0
                         ? "https://www.bilibili.com/bangumi/play/ep" + episodeId.ToString()
                         : "https://www.bilibili.com/bangumi/play/ss" + seasonId.ToString(),
@@ -235,38 +236,39 @@ namespace BiliBili_Lib.Service
                     ["stat"] = new JObject { ["reply"] = reply }
                 }.ToString(Formatting.None);
             }
-            else if (dynamicType == "DYNAMIC_TYPE_FORWARD" || item["orig"] is JObject)
+            else if (dynamicType == "DYNAMIC_TYPE_FORWARD" || itemObject["orig"] is JObject)
             {
                 type = 1;
-                var origin = item["orig"] as JObject;
+                var origin = itemObject["orig"] as JObject;
                 var originTopic = origin == null ? null : ConvertWebDynamicToTopic(origin);
                 int originType = originTopic?.desc?.type ?? 4;
                 string originCard = originTopic?.card;
-                var originAuthor = origin?["modules"]?["module_author"];
+                var originAuthor = GetChild(GetChild(origin, "modules"), "module_author");
 
                 if (string.IsNullOrWhiteSpace(originCard))
                 {
-                    string originText = origin?["modules"]?["module_dynamic"]?["desc"]?["text"]?.Value<string>() ?? "";
+                    var originDynamic = GetChild(GetChild(GetChild(origin, "modules"), "module_dynamic"), "desc");
+                    string originText = (GetChild(originDynamic, "text") ?? originDynamic)?.ToString() ?? "";
                     originCard = new JObject
                     {
                         ["item"] = new JObject
                         {
-                            ["uid"] = ReadInt32(originAuthor?["mid"]),
+                            ["uid"] = ReadInt32(GetChild(originAuthor, "mid")),
                             ["content"] = originText,
-                            ["timestamp"] = ReadInt32(originAuthor?["pub_ts"]),
+                            ["timestamp"] = ReadInt32(GetChild(originAuthor, "pub_ts")),
                             ["reply"] = 0
                         }
                     }.ToString(Formatting.None);
                 }
 
-                long originUid = ReadInt64(originAuthor?["mid"]);
+                long originUid = ReadInt64(GetChild(originAuthor, "mid"));
                 var originUser = new JObject
                 {
                     ["info"] = new JObject
                     {
                         ["uid"] = originUid,
-                        ["uname"] = originAuthor?["name"]?.Value<string>() ?? "",
-                        ["face"] = originAuthor?["face"]?.Value<string>() ?? ""
+                        ["uname"] = GetChild(originAuthor, "name")?.Value<string>() ?? "",
+                        ["face"] = GetChild(originAuthor, "face")?.Value<string>() ?? ""
                     }
                 };
 
@@ -306,7 +308,7 @@ namespace BiliBili_Lib.Service
                 {
                     uid = uid,
                     type = type,
-                    rid = item["basic"]?["rid_str"]?.Value<string>() ?? item["basic"]?["comment_id_str"]?.Value<string>() ?? dynamicId,
+                    rid = GetChild(GetChild(itemObject, "basic"), "rid_str")?.Value<string>() ?? GetChild(GetChild(itemObject, "basic"), "comment_id_str")?.Value<string>() ?? dynamicId,
                     view = view,
                     repost = repost,
                     like = like,
@@ -318,18 +320,24 @@ namespace BiliBili_Lib.Service
                         info = new SlimUserInfo { uid = uid, uname = name, face = face }
                     },
                     status = 1,
-                    rid_str = item["basic"]?["rid_str"]?.Value<string>() ?? ""
+                    rid_str = GetChild(GetChild(itemObject, "basic"), "rid_str")?.Value<string>() ?? ""
                 },
                 card = card,
                 display = new TopicDisplay
                 {
-                    usr_action_txt = author["pub_action"]?.Value<string>() ?? "",
+                    usr_action_txt = GetChild(author, "pub_action")?.Value<string>() ?? "",
                     relation = new Relation()
                 }
             };
 
             return topic;
         }
+        private static JToken GetChild(JToken token, string propertyName)
+        {
+            var obj = token as JObject;
+            return obj == null ? null : obj[propertyName];
+        }
+
         private static long ReadInt64(JToken token)
         {
             if (token == null)
