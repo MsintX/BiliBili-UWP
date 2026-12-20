@@ -326,6 +326,9 @@ namespace BiliBili_Lib.Service
             if (detail.pages != null)
                 detail.pages = detail.pages.Where(p => p != null && p.cid > 0).ToList();
 
+            if (detail.cid <= 0 && detail.pages != null && detail.pages.Count > 0)
+                detail.cid = detail.pages[0].cid;
+
             string partsLoadError = null;
             if (string.IsNullOrWhiteSpace(detail.redirect_url) && (detail.pages == null || detail.pages.Count == 0))
             {
