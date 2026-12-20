@@ -227,7 +227,7 @@ namespace BiliBili_Lib.Service
                     review = ReadRankingCount(stat?["reply"]),
                     video_review = ReadRankingCount(stat?["danmaku"]),
                     favorites = ReadRankingCount(stat?["favorite"]),
-                    mid = owner?["mid"]?.Value<int>() ?? 0,
+                    mid = owner?["mid"]?.Value<long>() ?? 0,
                     author = owner?["name"]?.Value<string>() ?? "",
                     description = item["desc"]?.Value<string>() ?? "",
                     create = item["pubdate"]?.ToString() ?? "",
