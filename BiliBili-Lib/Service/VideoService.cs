@@ -481,10 +481,10 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="aid">视频avid</param>
         /// <returns></returns>
-        public async Task<List<VideoDetail>> GetVideoRelatedAsync(long aid)
+        public async Task<List<VideoRelated>> GetVideoRelatedAsync(long aid)
         {
             string url = Api.VIDEO_RELATED + "?aid=" + aid.ToString();
-            var data = await BiliTool.ConvertEntityFromWebAsync<List<VideoDetail>>(
+            var data = await BiliTool.ConvertEntityFromWebAsync<List<VideoRelated>>(
                 url,
                 needReferer: true,
                 userAgent: WebUserAgent);
