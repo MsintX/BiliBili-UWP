@@ -159,7 +159,7 @@ namespace BiliBili_UWP.Pages.Main
             bool result = await _account.DeleteHistoryAsync(Convert.ToInt64(aid));
             if (result)
             {
-                HistoryCollection.Remove(HistoryCollection.Where(p=>p.aid==Convert.ToInt32(aid)).FirstOrDefault());
+                HistoryCollection.Remove(HistoryCollection.Where(p=>p.aid==Convert.ToInt64(aid)).FirstOrDefault());
                 HolderText.Visibility = HistoryCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             }
             else
