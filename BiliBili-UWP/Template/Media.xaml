@@ -36,15 +36,17 @@
                                 <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource PrimaryColor}" />
                             </Style>
                             <!-- New AppBarToggle button style 48x48 pixels in size -->
-                            <Style x:Key="AppBarToggleButtonStyle" TargetType="AppBarToggleButton" BasedOn="{StaticResource DefaultAppBarToggleButtonStyle}">
-        <Setter Property="Width" Value="{ThemeResource MTCMediaButtonWidth}" />
-        <Setter Property="Height" Value="{ThemeResource MTCMediaButtonHeight}" />
-        <Setter Property="IsTabStop" Value="False" />
-    </Style>
+                            <Style x:Key="AppBarToggleButtonStyle" TargetType="AppBarToggleButton" BasedOn="{StaticResource AppBarToggleButtonRevealStyle}">
+                                <Setter Property="Width" Value="{ThemeResource MTCMediaButtonWidth}" />
+                                <Setter Property="Height" Value="{ThemeResource MTCMediaButtonHeight}" />
+                                <Setter Property="AllowFocusOnInteraction" Value="True" />
+                                <Setter Property="IsTabStop" Value="False" />
+                            </Style>
                             <!-- New CommandBar Style -->
-                            <Style x:Key="CommandBarStyle" TargetType="CommandBar" BasedOn="{StaticResource DefaultCommandBarStyle}">
-        <Setter Property="Height" Value="40" />
-    </Style>
+                            <Style x:Key="CommandBarStyle" TargetType="CommandBar">
+                                <Setter Property="Height" Value="40" />
+                                <Setter Property="Background" Value="Transparent" />
+                            </Style>
                             <!-- Style for Error Message text -->
                             <Style x:Key="MediaTextBlockStyle" TargetType="TextBlock">
                                 <Setter Property="VerticalAlignment" Value="Center" />
@@ -55,16 +57,50 @@
                                 <Setter Property="IsTextScaleFactorEnabled" Value="False" />
                             </Style>
                             <!-- Style for Position slider used in Media Transport Controls -->
-                            <Style x:Key="MediaSliderStyle" TargetType="Slider" BasedOn="{StaticResource DefaultSliderStyle}">
-        <Setter Property="ManipulationMode" Value="None" />
-        <Setter Property="IsFocusEngagementEnabled" Value="True" />
-        <Setter Property="IsTabStop" Value="False" />
-    </Style>
-                                                    <Style x:Key="MediaSliderProgressBarStyle" TargetType="muxc:ProgressBar" BasedOn="{StaticResource DefaultProgressBarStyle}">
-        <Setter Property="Height" Value="{ThemeResource SliderTrackThemeHeight}" />
-        <Setter Property="Minimum" Value="0" />
-        <Setter Property="Maximum" Value="100" />
-    </Style>
+                            <Style x:Key="MediaSliderStyle" TargetType="Slider">
+                                <Setter Property="Background" Value="{ThemeResource ProgressColor}" />
+                                <Setter Property="BorderThickness" Value="{ThemeResource SliderBorderThemeThickness}" />
+                                <Setter Property="Foreground" Value="{ThemeResource PrimaryColor}" />
+                                <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+                                <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+                                <Setter Property="ManipulationMode" Value="None" />
+                                <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+                                <Setter Property="FocusVisualMargin" Value="-7,0,-7,0" />
+                                <Setter Property="IsFocusEngagementEnabled" Value="True" />
+                                <Setter Property="IsTabStop" Value="False" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Slider">
+                                            <Grid Margin="{TemplateBinding Padding}">
+                                                <Grid.Resources>
+                                                    <Style TargetType="Thumb" x:Key="SliderThumbStyle">
+                                                        <Setter Property="BorderThickness" Value="0" />
+                                                        <Setter Property="Background" Value="{ThemeResource CardBackground}" />
+                                                        <Setter Property="Foreground" Value="{ThemeResource ImportantTextColor}" />
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="Thumb">
+                                                                    <Grid>
+                                                                        <Ellipse x:Name="ellipse"
+                                                                             Fill="{TemplateBinding Background}" />
+                                                                        <TextBlock Text="&#xE901;" FontFamily="{StaticResource Icon}"
+                                                                                   Foreground="{TemplateBinding Foreground}" FontSize="10"
+                                                                                   VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                                                   Margin="0,-2,0,0"/>
+                                                                    </Grid>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                    <Style TargetType="muxc:ProgressBar" x:Key="MediaSliderProgressBarStyle">
+                                                        <Setter Property="Height" Value="{ThemeResource SliderTrackThemeHeight}" />
+                                                        <Setter Property="Minimum" Value="0" />
+                                                        <Setter Property="Maximum" Value="100" />
+                                                        <Setter Property="Foreground" Value="{ThemeResource ProgressColor}" />
+                                                        <Setter Property="Background" Value="Transparent" />
+                                                        <Setter Property="BorderBrush" Value="Transparent" />
+                                                        <Setter Property="BorderThickness" Value="1" />
+                                                    </Style>
                                                 </Grid.Resources>
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="Auto" />
@@ -338,9 +374,10 @@
                                 </Setter>
                             </Style>
                             <!-- Style for Volume Flyout used in Media Transport Controls -->
-                            <Style x:Key="FlyoutStyle" TargetType="FlyoutPresenter" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}">
-        <Setter Property="Padding" Value="0" />
-    </Style>
+                            <Style x:Key="FlyoutStyle" TargetType="FlyoutPresenter">
+                                <Setter Property="Background" Value="{ThemeResource MediaTransportControlsFlyoutBackground}" />
+                                <Setter Property="Padding" Value="0" />
+                            </Style>
                         </Grid.Resources>
 
                         <VisualStateManager.VisualStateGroups>
