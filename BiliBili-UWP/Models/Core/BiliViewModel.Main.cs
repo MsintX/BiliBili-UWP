@@ -68,7 +68,11 @@ namespace BiliBili_UWP.Models.Core
             var regions = await _client.GetRegionIndexAsync();
             if (regions != null)
             {
-                await IOTool.SetLocalDataAsync("region.json", JsonConvert.SerializeObject(regions.Where(p => p.children != null).ToList()));
+                var regionSettings = new JsonSerializerSettings
+                {
+                    ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                };
+                await IOTool.SetLocalDataAsync("region.json", JsonConvert.SerializeObject(regions.Where(p => p.children != null).ToList(), regionSettings));
             }
             else
             {
