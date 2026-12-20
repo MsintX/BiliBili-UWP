@@ -116,7 +116,7 @@
                                                 Grid.Row="1"
                                             />
                 </ScrollViewer>
-                <Button Style="{StaticResource PrimaryCircleButtonStyle}" Margin="0,20,40,0" Grid.Row="3" Content="&#xE92F;" Name="CloseButton" Click="CloseButton_Click" HorizontalAlignment="Center" Width="40" Height="40"/>
+                <Button Style="{StaticResource PrimaryCircleButtonStyle}" Margin="0,20,40,0" Grid.Row="3" Content="&#xE92F;" Name="CloseButton" Click="CloseButton_Click" HorizontalAlignment="Center" FontFamily="{StaticResource Icon}"/>
             </Grid>
         </controls:DropShadowPanel>
         
