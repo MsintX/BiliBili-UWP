@@ -178,7 +178,7 @@ namespace BiliBili_UWP.Pages.Main
         {
             var item = e.ClickedItem as WebVideo;
             var container = VideoGridView.ContainerFromItem(item);
-            App.AppViewModel.PlayVideo(Convert.ToInt32(item.aid), container, "");
+            App.AppViewModel.PlayVideo(item.aid, container, "");
         }
 
         private void VideoGridView_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
