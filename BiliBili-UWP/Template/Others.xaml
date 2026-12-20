@@ -51,7 +51,7 @@
     <Style x:Key="BasicMenuFlyoutItemStyle" TargetType="MenuFlyoutItem" BasedOn="{StaticResource DefaultMenuFlyoutItemStyle}">
 
     </Style>
-    <Style TargetType="GridViewHeaderItem" BasedOn="{StaticResource {x:Type GridViewHeaderItem}}">
+    <Style TargetType="GridViewHeaderItem">
         <Setter Property="Margin" Value="0"/>
     </Style>
     <Style x:Key="BasicScrollBar" TargetType="ScrollBar" BasedOn="{StaticResource DefaultScrollBarStyle}">
@@ -59,23 +59,23 @@
         <Setter Property="MinHeight" Value="12" />
         <Setter Property="IsTabStop" Value="False" />
     </Style>
-    <Style x:Key="BasicPersonPictureStyle" TargetType="PersonPicture" BasedOn="{StaticResource {x:Type PersonPicture}}">
+    <Style x:Key="BasicPersonPictureStyle" TargetType="PersonPicture">
         <Setter Property="IsTabStop" Value="False"/>
     </Style>
-    <Style x:Key="BasicProgressRingStyle" TargetType="ProgressRing" BasedOn="{StaticResource {x:Type ProgressRing}}">
+    <Style x:Key="BasicProgressRingStyle" TargetType="ProgressRing">
         <Setter Property="Width" Value="45"/>
         <Setter Property="Height" Value="45"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
-    <Style x:Key="MuxcProgressRingStyle" TargetType="muxc:ProgressRing" BasedOn="{StaticResource {x:Type muxc:ProgressRing}}">
+    <Style x:Key="MuxcProgressRingStyle" TargetType="muxc:ProgressRing">
         <Setter Property="Width" Value="45"/>
         <Setter Property="Height" Value="45"/>
         <Setter Property="IsActive" Value="False" />
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
-    <Style x:Key="MuxcProgressBarStyle" TargetType="muxc:ProgressBar" BasedOn="{StaticResource {x:Type muxc:ProgressBar}}">
+    <Style x:Key="MuxcProgressBarStyle" TargetType="muxc:ProgressBar">
         <Setter Property="IsIndeterminate" Value="True" />
         <Setter Property="Visibility" Value="Collapsed" />
         <Setter Property="VerticalAlignment" Value="Center"/>
