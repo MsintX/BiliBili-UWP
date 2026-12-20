@@ -66,7 +66,7 @@ namespace BiliBili_UWP.Pages_Share.Main
         private async void ToBiliButton_Click(object sender, RoutedEventArgs e)
         {
             ToBiliButton.IsLoading = true;
-            await Launcher.LaunchUriAsync(new Uri("https://space.bilibili.com/5992670"));
+            await Launcher.LaunchUriAsync(new Uri("https://space.bilibili.com/1809704460"));
             ToBiliButton.IsLoading = false;
         }
 
