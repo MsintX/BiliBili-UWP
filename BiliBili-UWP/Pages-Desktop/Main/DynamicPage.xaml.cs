@@ -89,21 +89,35 @@ namespace BiliBili_UWP.Pages.Main
         }
         public async Task Refresh()
         {
-            _isInit = false;
-            Reset();
-            if (App.BiliViewModel.IsLogin)
+            while (true)
             {
-                LoadingRing.IsActive = true;
-                await LoadDynamic();
-                if (DynamicCollection.Count < 10)
-                    await LoadDynamic();
-                LoadingRing.IsActive = false;
+                _isInit = false;
+                Reset();
+                try
+                {
+                    if (App.BiliViewModel.IsLogin)
+                    {
+                        LoadingRing.IsActive = true;
+                        await LoadDynamic();
+                        if (DynamicCollection.Count < 10)
+                            await LoadDynamic();
+                    }
+                    else
+                    {
+                        HolderText.Visibility = Visibility.Visible;
+                    }
+                    _isInit = true;
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("加载动态失败", ex);
+                    LoadingRing.IsActive = false;
+                    _isInit = true;
+                    if (!await LoadErrorDialog.ShowAsync("动态", ex))
+                        return;
+                }
             }
-            else
-            {
-                HolderText.Visibility = Visibility.Visible;
-            }
-            _isInit = true;
         }
 
         private async Task LoadDynamic()
@@ -111,27 +125,33 @@ namespace BiliBili_UWP.Pages.Main
             if (_isDynamicRequesting)
                 return;
             _isDynamicRequesting = true;
-            Tuple<string, List<Topic>> data = null;
-            if (!LoadingRing.IsActive)
-                DynamicLoadingBar.Visibility = Visibility.Visible;
-            if (string.IsNullOrEmpty(offset))
+            try
             {
-                string lastSeemId = AppTool.GetLocalSetting(BiliBili_Lib.Enums.Settings.LastSeemDynamicId, "0");
-                var temp = await _topicService.GetNewDynamicAsync(lastSeemId);
-                if (temp != null)
-                    data = new Tuple<string, List<Topic>>(temp.history_offset, temp.cards);
+                Tuple<string, List<Topic>> data = null;
+                if (!LoadingRing.IsActive)
+                    DynamicLoadingBar.Visibility = Visibility.Visible;
+                if (string.IsNullOrEmpty(offset))
+                {
+                    string lastSeemId = AppTool.GetLocalSetting(BiliBili_Lib.Enums.Settings.LastSeemDynamicId, "0");
+                    var temp = await _topicService.GetNewDynamicAsync(lastSeemId);
+                    if (temp != null)
+                        data = new Tuple<string, List<Topic>>(temp.history_offset, temp.cards);
+                }
+                else
+                    data = await _topicService.GetHistoryDynamicAsync(offset);
+                if (data != null)
+                {
+                    offset = data.Item1;
+                    data.Item2.ForEach(p => TotalList.Add(p));
+                    DynamicCollectionInit();
+                }
+                HolderText.Visibility = DynamicCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             }
-            else
-                data = await _topicService.GetHistoryDynamicAsync(offset);
-            if (data != null)
+            finally
             {
-                offset = data.Item1;
-                data.Item2.ForEach(p => TotalList.Add(p));
-                DynamicCollectionInit();
+                DynamicLoadingBar.Visibility = Visibility.Collapsed;
+                _isDynamicRequesting = false;
             }
-            DynamicLoadingBar.Visibility = Visibility.Collapsed;
-            HolderText.Visibility = DynamicCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            _isDynamicRequesting = false;
         }
 
         private void DynamicCollectionInit()
@@ -156,7 +176,20 @@ namespace BiliBili_UWP.Pages.Main
 
         private async void ScrollViewerBottomHandle()
         {
-            await LoadDynamic();
+            while (true)
+            {
+                try
+                {
+                    await LoadDynamic();
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("加载更多动态失败", ex);
+                    if (!await LoadErrorDialog.ShowAsync("动态", ex))
+                        return;
+                }
+            }
         }
         private void ScrollViewerChanged()
         {
