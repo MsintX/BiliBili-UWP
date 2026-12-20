@@ -423,7 +423,7 @@ namespace BiliBili_Lib.Service
 
                 var owner = new VideoOwner
                 {
-                    mid = entry["author_mid"]?.Value<int>() ?? 0,
+                    mid = entry["author_mid"]?.Value<long>() ?? 0,
                     name = entry["author_name"]?.Value<string>() ?? "",
                     face = entry["author_face"]?.Value<string>() ?? ""
                 };
