@@ -100,45 +100,77 @@ namespace BiliBili_UWP.Pages.Main
 
         public async Task Refresh()
         {
-            if (PageContainer.Visibility == Visibility.Collapsed)
-                PageContainer.Visibility = Visibility.Visible;
-            Reset();
-            await LoadRegionRankVideo();
-            VideoGridView.EnableAnimation = false;
+            while (true)
+            {
+                if (PageContainer.Visibility == Visibility.Collapsed)
+                    PageContainer.Visibility = Visibility.Visible;
+                Reset();
+                try
+                {
+                    await LoadRegionRankVideo();
+                    VideoGridView.EnableAnimation = false;
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("加载排行榜失败", ex);
+                    if (!await LoadErrorDialog.ShowAsync("排行榜", ex))
+                        return;
+                }
+            }
         }
 
         private async Task LoadRegionRankVideo()
         {
             LoadingRing.IsActive = true;
             NoDataContainer.Visibility = Visibility.Collapsed;
-            var source = RankDetailList.Where(p => p.Item1 == _selectRegion).FirstOrDefault();
-            if (source != null)
+            try
             {
-                DisplayCollection.Clear();
-                if (source.Item2.Count == 0)
+                var source = RankDetailList.Where(p => p.Item1 == _selectRegion).FirstOrDefault();
+                if (source != null)
                 {
-                    var videos = await App.BiliViewModel._client.Video.GetRegionRankAsync(_selectRegion);
-                    if (videos!=null && videos.Count > 0)
+                    DisplayCollection.Clear();
+                    if (source.Item2.Count == 0)
                     {
-                        for (int i = 0; i < videos.Count; i++)
+                        var videos = await App.BiliViewModel._client.Video.GetRegionRankAsync(_selectRegion);
+                        if (videos != null && videos.Count > 0)
                         {
-                            var item = videos[i];
-                            if (i < 3)
-                                item.render_sign = $"ms-appx:///Assets/Rank/ic_live_rank_{i + 1}.png";
-                            source.Item2.Add(item);
+                            for (int i = 0; i < videos.Count; i++)
+                            {
+                                var item = videos[i];
+                                if (i < 3)
+                                    item.render_sign = $"ms-appx:///Assets/Rank/ic_live_rank_{i + 1}.png";
+                                source.Item2.Add(item);
+                            }
                         }
                     }
+                    source.Item2.ForEach(p => DisplayCollection.Add(p));
+                    NoDataContainer.Visibility = source.Item2.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
                 }
-                source.Item2.ForEach(p => DisplayCollection.Add(p));
             }
-            NoDataContainer.Visibility = source.Item2.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            LoadingRing.IsActive = false;
+            finally
+            {
+                LoadingRing.IsActive = false;
+            }
         }
         private async void RegionListView_ItemClick(object sender, ItemClickEventArgs e)
         {
             var item = e.ClickedItem as RegionContainer;
             _selectRegion = item.tid;
-            await LoadRegionRankVideo();
+            while (true)
+            {
+                try
+                {
+                    await LoadRegionRankVideo();
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("加载分区排行榜失败", ex);
+                    if (!await LoadErrorDialog.ShowAsync("排行榜", ex))
+                        return;
+                }
+            }
         }
 
         private void VideoGridView_ItemClick(object sender, ItemClickEventArgs e)
