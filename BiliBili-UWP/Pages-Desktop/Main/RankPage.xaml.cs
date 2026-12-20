@@ -115,10 +115,27 @@ namespace BiliBili_UWP.Pages.Main
                 catch (Exception ex)
                 {
                     BiliTool._logger.Error("加载排行榜失败", ex);
-                    if (!await LoadErrorDialog.ShowAsync("排行榜", ex))
+                    if (!await ShowRankErrorDialogAsync(ex))
                         return;
                 }
             }
+        }
+
+        private async Task<bool> ShowRankErrorDialogAsync(Exception ex)
+        {
+            if (ex != null && ex.Message != null && ex.Message.Contains("-352"))
+            {
+                var dialog = new ContentDialog()
+                {
+                    Title = "排行榜",
+                    Content = "请求遭到风控，请稍后再试(error code -352)",
+                    PrimaryButtonText = "重试",
+                    CloseButtonText = "取消"
+                };
+                return await dialog.ShowAsync() == ContentDialogResult.Primary;
+            }
+
+            return await LoadErrorDialog.ShowAsync("排行榜", ex);
         }
 
         private async Task LoadRegionRankVideo()
