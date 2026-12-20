@@ -33,6 +33,80 @@ namespace BiliBili_Lib.Service
     public class VideoService
     {
         private const string WebUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+        private string _wbiMixinKey = "";
+        private DateTime _wbiKeyUpdatedAt = DateTime.MinValue;
+
+        private async Task<string> GetWbiMixinKeyAsync()
+        {
+            if (!string.IsNullOrWhiteSpace(_wbiMixinKey)
+                && DateTime.UtcNow - _wbiKeyUpdatedAt < TimeSpan.FromHours(6))
+                return _wbiMixinKey;
+
+            string response = await BiliTool.GetTextFromWebAsync(
+                Api._apiBase + "/x/web-interface/nav",
+                total: true,
+                needReferer: true,
+                userAgent: WebUserAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+                throw new InvalidOperationException("获取排行榜 WBI 密钥失败：nav 接口没有返回数据。");
+
+            var root = JObject.Parse(response);
+            if (root["code"]?.Value<int>() != 0)
+                throw new InvalidOperationException("获取排行榜 WBI 密钥失败：" + (root["message"]?.Value<string>() ?? "未知接口错误"));
+
+            string imgUrl = root["data"]?["wbi_img"]?["img_url"]?.Value<string>() ?? "";
+            string subUrl = root["data"]?["wbi_img"]?["sub_url"]?.Value<string>() ?? "";
+            string imgKey = GetWbiFileKey(imgUrl);
+            string subKey = GetWbiFileKey(subUrl);
+            string rawKey = imgKey + subKey;
+
+            int[] mixinKeyEncTab =
+            {
+                46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35,
+                27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39, 12, 38, 41, 13,
+                37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4,
+                22, 25, 54, 21, 56, 59, 6, 63, 57, 62, 11, 36, 20, 34, 44, 52
+            };
+
+            if (rawKey.Length < 64)
+                throw new InvalidOperationException("获取排行榜 WBI 密钥失败：密钥长度无效。");
+
+            var mixinKey = new StringBuilder(32);
+            foreach (int index in mixinKeyEncTab)
+                mixinKey.Append(rawKey[index]);
+
+            _wbiMixinKey = mixinKey.ToString(0, 32);
+            _wbiKeyUpdatedAt = DateTime.UtcNow;
+            return _wbiMixinKey;
+        }
+
+        private static string GetWbiFileKey(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url))
+                return "";
+
+            int slashIndex = url.LastIndexOf('/');
+            string fileName = slashIndex >= 0 ? url.Substring(slashIndex + 1) : url;
+            int dotIndex = fileName.LastIndexOf('.');
+            return dotIndex > 0 ? fileName.Substring(0, dotIndex) : fileName;
+        }
+
+        private async Task<string> BuildWbiQueryAsync(Dictionary<string, string> parameters)
+        {
+            string mixinKey = await GetWbiMixinKeyAsync();
+            parameters["wts"] = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
+
+            string query = string.Join("&", parameters
+                .OrderBy(p => p.Key, StringComparer.Ordinal)
+                .Select(p =>
+                {
+                    string value = Regex.Replace(p.Value ?? "", @"[!'()*]", "");
+                    return Uri.EscapeDataString(p.Key) + "=" + Uri.EscapeDataString(value);
+                }));
+
+            return query + "&w_rid=" + MD5Tool.GetMd5String(query + mixinKey);
+        }
 
         public VideoService()
         {
@@ -103,7 +177,14 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<WebVideo>> GetRegionRankAsync(int rid)
         {
-            string url = Api._apiBase + "/x/web-interface/ranking/v2?rid=" + rid.ToString() + "&type=all";
+            var parameters = new Dictionary<string, string>
+            {
+                ["rid"] = rid.ToString(),
+                ["type"] = "all",
+                ["web_location"] = "333.934"
+            };
+            string query = await BuildWbiQueryAsync(parameters);
+            string url = Api._apiBase + "/x/web-interface/ranking/v2?" + query;
             string response = await BiliTool.GetTextFromWebAsync(
                 url,
                 total: true,
