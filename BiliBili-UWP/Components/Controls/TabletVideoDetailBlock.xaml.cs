@@ -34,6 +34,7 @@ namespace BiliBili_UWP.Components.Controls
         private long _currentPartId = 0;
         private long videoId = 0;
         private string bvId = "";
+        private string _lastLoadErrorDetails = "";
         private List<FavoriteItem> _tempFavorites = new List<FavoriteItem>();
         public VideoPlayer VideoPlayer;
         public TabletVideoDetailBlock()
@@ -88,15 +89,75 @@ namespace BiliBili_UWP.Components.Controls
 
         public async Task Init(long aid, long partId = 0, string bvId = "")
         {
+            videoId = aid;
+            this.bvId = bvId ?? "";
+            _currentPartId = partId;
+            LoadErrorContainer.Visibility = Visibility.Collapsed;
             LoadingRing.IsActive = true;
             MyVideoPlayer.Close();
             DetailContainer.Visibility = Visibility.Collapsed;
-            var detail = await _videoService.GetVideoDetailAsync(aid, bvId: bvId);
-            LoadingRing.IsActive = false;
-            DetailContainer.Visibility = Visibility.Visible;
-            if (detail != null)
+
+            try
             {
+                var detail = await _videoService.GetVideoDetailAsync(aid, bvId: bvId);
+                if (detail == null || detail.aid <= 0)
+                    throw new VideoDetailLoadException(
+                        "没有获取到有效的视频信息，请检查视频地址后重试。",
+                        $"VideoService.GetVideoDetailAsync 返回空数据。aid={aid}; bvid={bvId}");
+
                 await Init(detail, partId);
+                DetailContainer.Visibility = Visibility.Visible;
+            }
+            catch (InvalidDataException)
+            {
+                // 播放器用此异常通知上层：当前稿件实际重定向到了番剧。
+                throw;
+            }
+            catch (Exception ex)
+            {
+                string friendlyMessage = ex is VideoDetailLoadException loadException
+                    ? loadException.FriendlyMessage
+                    : (string.IsNullOrWhiteSpace(ex.Message) ? "发生未知错误，请稍后重试。" : ex.Message);
+
+                _lastLoadErrorDetails =
+                    $"获取视频信息失败{Environment.NewLine}" +
+                    $"视频 aid：{aid}{Environment.NewLine}" +
+                    $"视频 bvid：{bvId}{Environment.NewLine}" +
+                    $"分P cid：{partId}{Environment.NewLine}{Environment.NewLine}" +
+                    (ex is VideoDetailLoadException detailException
+                        ? detailException.DetailedError
+                        : ex.ToString());
+
+                BiliTool._logger.Error("平板内置播放器获取视频信息失败", ex);
+                LoadErrorMessageBlock.Text = friendlyMessage;
+                DetailContainer.Visibility = Visibility.Collapsed;
+                LoadErrorContainer.Visibility = Visibility.Visible;
+            }
+            finally
+            {
+                LoadingRing.IsActive = false;
+            }
+        }
+
+        private async void RetryLoadButton_Click(object sender, RoutedEventArgs e)
+        {
+            await Init(videoId, _currentPartId, bvId);
+        }
+
+        private void CopyLoadErrorButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var package = new DataPackage();
+                package.SetText(_lastLoadErrorDetails);
+                Clipboard.SetContent(package);
+                Clipboard.Flush();
+                new TipPopup("已复制详细错误信息").ShowMessage();
+            }
+            catch (Exception ex)
+            {
+                BiliTool._logger.Error("复制平板视频加载错误信息失败", ex);
+                new TipPopup("复制错误信息失败").ShowError();
             }
         }
 
