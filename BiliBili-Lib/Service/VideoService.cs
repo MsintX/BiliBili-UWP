@@ -308,6 +308,9 @@ namespace BiliBili_Lib.Service
                     $"请求地址：{url}{Environment.NewLine}解析结果为空或 aid 无效。{Environment.NewLine}服务器完整响应：{response}");
             }
 
+            if (!string.IsNullOrWhiteSpace(detail.redirect_url))
+                return detail;
+
             if (detail.owner == null)
             {
                 throw new VideoDetailLoadException(
@@ -319,6 +322,9 @@ namespace BiliBili_Lib.Service
                 detail.stat = new VideoStat();
             if (detail.req_user == null)
                 detail.req_user = new ReqestUser();
+
+            if (detail.pages != null)
+                detail.pages = detail.pages.Where(p => p != null && p.cid > 0).ToList();
 
             string partsLoadError = null;
             if (string.IsNullOrWhiteSpace(detail.redirect_url) && (detail.pages == null || detail.pages.Count == 0))
