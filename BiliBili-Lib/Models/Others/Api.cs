@@ -44,6 +44,14 @@ namespace BiliBili_Lib.Models.Others
         /// 获取验证码
         /// </summary>
         public const string PASSPORT_CAPTCHA = _passBase + "/captcha";
+        /// <summary>
+        /// TV端扫码登录：申请二维码
+        /// </summary>
+        public const string PASSPORT_TV_QRCODE_AUTH_CODE = _passBase + "/x/passport-tv-login/qrcode/auth_code";
+        /// <summary>
+        /// TV端扫码登录：轮询状态
+        /// </summary>
+        public const string PASSPORT_TV_QRCODE_POLL = _passBase + "/x/passport-tv-login/qrcode/poll";
         #endregion
 
         #region 分区 Region
