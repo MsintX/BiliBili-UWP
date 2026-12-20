@@ -8,7 +8,7 @@
     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     xmlns:local="using:BiliBili_UWP.Template"
     xmlns:widgets="using:BiliBili_UWP.Components.Widgets">
-    <Style x:Key="BasicMediaStyle" TargetType="MediaPlayerElement" BasedOn="{StaticResource DefaultMediaPlayerElementStyle}">
+    <Style x:Key="BasicMediaStyle" TargetType="MediaPlayerElement" BasedOn="{StaticResource {x:Type MediaPlayerElement}}">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="IsTabStop" Value="False" />
