@@ -145,7 +145,7 @@ namespace BiliBili_UWP.Pages.Main
         {
             var video = e.ClickedItem as RegionVideo;
             var ele = RecommendVideoView.ContainerFromItem(video);
-            App.AppViewModel.PlayVideo(Convert.ToInt32(video.param),ele);
+            App.AppViewModel.PlayVideo(Convert.ToInt64(video.param), ele);
         }
 
         private void RankContainer_ItemClick(object sender, ItemClickEventArgs e)
@@ -153,7 +153,7 @@ namespace BiliBili_UWP.Pages.Main
             var video = e.ClickedItem as WebVideo;
             var view = sender as ListView;
             var ele = view.ContainerFromItem(video);
-            App.AppViewModel.PlayVideo(Convert.ToInt32(video.aid),ele);
+            App.AppViewModel.PlayVideo(video.aid, ele);
         }
         private void ScrollViewerChanged()
         {
