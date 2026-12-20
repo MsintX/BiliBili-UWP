@@ -63,7 +63,11 @@ namespace BiliBili_UWP.Components.Widgets
             await DialogLock.WaitAsync();
             try
             {
-                string error = exception == null ? "未知错误" : exception.ToString();
+                string error = exception == null
+                    ? "未知错误"
+                    : (exception.Message != null && exception.Message.Contains("-352")
+                        ? "请求遭到风控，请稍后再试(error code -352)"
+                        : exception.ToString());
                 var dialog = new Windows.UI.Xaml.Controls.ContentDialog
                 {
                     Title = pageName + "加载失败",
