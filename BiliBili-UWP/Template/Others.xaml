@@ -59,7 +59,7 @@
         <Setter Property="MinHeight" Value="12" />
         <Setter Property="IsTabStop" Value="False" />
     </Style>
-    <Style x:Key="BasicPersonPictureStyle" TargetType="PersonPicture" BasedOn="{StaticResource DefaultPersonPictureStyle}">
+    <Style x:Key="BasicPersonPictureStyle" TargetType="PersonPicture">
         <Setter Property="IsTabStop" Value="False"/>
     </Style>
     <Style x:Key="BasicProgressRingStyle" TargetType="ProgressRing" BasedOn="{StaticResource DefaultProgressRingStyle}">
