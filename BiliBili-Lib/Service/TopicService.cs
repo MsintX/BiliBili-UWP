@@ -172,7 +172,7 @@ namespace BiliBili_Lib.Service
                     ["pic"] = archive?["cover"]?.DeepClone() ?? new JValue(""),
                     ["desc"] = archive?["desc"]?.DeepClone() ?? new JValue(""),
                     ["dynamic"] = description,
-                    ["duration"] = ParseDuration(archive?["duration"]),
+                    ["duration"] = ParseDuration(archive?["duration"] ?? archive?["duration_text"]),
                     ["owner"] = owner,
                     ["stat"] = new JObject { ["reply"] = reply, ["view"] = view }
                 };
@@ -232,13 +232,15 @@ namespace BiliBili_Lib.Service
                     ["stat"] = new JObject { ["reply"] = reply }
                 }.ToString(Formatting.None);
             }
-            else if (dynamicType == "DYNAMIC_TYPE_FORWARD" || item["orig"] != null)
+            else if (dynamicType == "DYNAMIC_TYPE_FORWARD" || item["orig"] is JObject)
             {
                 type = 1;
-                var origin = item["orig"];
-                var originTopic = ConvertWebDynamicToTopic(origin);
+                var origin = item["orig"] as JObject;
+                var originTopic = origin == null ? null : ConvertWebDynamicToTopic(origin);
                 int originType = originTopic?.desc?.type ?? 4;
                 string originCard = originTopic?.card;
+                var originAuthor = origin?["modules"]?["module_author"];
+
                 if (string.IsNullOrWhiteSpace(originCard))
                 {
                     string originText = origin?["modules"]?["module_dynamic"]?["desc"]?["text"]?.Value<string>() ?? "";
@@ -246,15 +248,14 @@ namespace BiliBili_Lib.Service
                     {
                         ["item"] = new JObject
                         {
-                            ["uid"] = ReadInt32(origin?["modules"]?["module_author"]?["mid"]),
+                            ["uid"] = ReadInt32(originAuthor?["mid"]),
                             ["content"] = originText,
-                            ["timestamp"] = ReadInt32(origin?["modules"]?["module_author"]?["pub_ts"]),
+                            ["timestamp"] = ReadInt32(originAuthor?["pub_ts"]),
                             ["reply"] = 0
                         }
                     }.ToString(Formatting.None);
                 }
 
-                var originAuthor = origin?["modules"]?["module_author"];
                 int originUid = ReadInt32(originAuthor?["mid"]);
                 var originUser = new JObject
                 {
@@ -278,11 +279,10 @@ namespace BiliBili_Lib.Service
                         ["reply"] = reply,
                         ["orig_type"] = originType
                     },
-                    ["origin"] = originCard,
+                    ["origin"] = originCard ?? new JObject().ToString(Formatting.None),
                     ["origin_user"] = originUser
                 }.ToString(Formatting.None);
-            }
-            else
+            }            else
             {
                 card = new JObject
                 {
