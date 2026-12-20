@@ -74,7 +74,7 @@ namespace BiliBili_UWP.Components.Controls
         private bool _isMediaElementLoaded = false;
 
         private long _videoId = 0;
-        private int _partId = 0;
+        private long _partId = 0;
         private Episode _bangumiPart = null;
         private VideoDetail _videoDetail = null;
         private BangumiDetail _bangumiDetail = null;
@@ -155,7 +155,7 @@ namespace BiliBili_UWP.Components.Controls
         }
 
         #region 加载
-        public async Task Init(VideoDetail detail, int cid = 0)
+        public async Task Init(VideoDetail detail, long cid = 0)
         {
             _videoDetail = detail;
             _videoId = detail.aid;
@@ -449,7 +449,7 @@ namespace BiliBili_UWP.Components.Controls
         #endregion
 
         #region 播放及刷新
-        public async Task RefreshVideoSource(int partId, int progress = 0, bool needRefresh = false)
+        public async Task RefreshVideoSource(long partId, int progress = 0, bool needRefresh = false)
         {
             LoadingBar.Visibility = Visibility.Visible;
             if (needRefresh)
@@ -619,7 +619,7 @@ namespace BiliBili_UWP.Components.Controls
             SetFocus();
             LoadingBar.Visibility = Visibility.Collapsed;
         }
-        private async Task InitInteraction(int cid, int edgeId)
+        private async Task InitInteraction(long cid, int edgeId)
         {
             if (_isChoiceHandling)
                 return;
