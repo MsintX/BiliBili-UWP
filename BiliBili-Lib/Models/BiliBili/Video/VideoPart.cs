@@ -14,6 +14,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
         public string from { get; set; }
         public string part { get; set; }
         public int duration { get; set; }
+        public VideoDimensionInfo dimension { get; set; }
         public string vid { get; set; }
         public string weblink { get; set; }
 
