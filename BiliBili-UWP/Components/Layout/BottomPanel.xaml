@@ -26,8 +26,10 @@
                                    IconForeground="{ThemeResource NormalTextColor}" TextForeground="{ThemeResource ImportantTextColor}"/>
             <TextBlock Style="{StaticResource TipTextStyle}" Foreground="{ThemeResource ImportantTextColor}" x:Name="NetworkStatusBlock"
                        FontFamily="{StaticResource Icon}" Margin="15,0,0,0" VerticalAlignment="Center"/>
-            <Button Style="{StaticResource DefaultCircleButtonStyle}" Content="&#xE937;" VerticalAlignment="Center"
-                    x:Name="OpenSideButton" Click="OpenSideButton_Click" Margin="15,0,0,0" Visibility="{x:Bind OpenSideButtonVisibility,Mode=OneWay}" FontFamily="{StaticResource Icon}"/>
+            <Button Style="{StaticResource DefaultCircleButtonStyle}" VerticalAlignment="Center"
+                    x:Name="OpenSideButton" Click="OpenSideButton_Click" Margin="15,0,0,0" Visibility="{x:Bind OpenSideButtonVisibility,Mode=OneWay}">
+                <SymbolIcon Symbol="GlobalNavigationButton"/>
+            </Button>
         </StackPanel>
     </Grid>
 </UserControl>
