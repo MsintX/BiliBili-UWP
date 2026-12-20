@@ -157,7 +157,7 @@ namespace BiliBili_Lib.Service
 
             JObject owner = new JObject
             {
-                ["mid"] = uidValue,
+                ["mid"] = uid,
                 ["name"] = name,
                 ["face"] = face
             };
