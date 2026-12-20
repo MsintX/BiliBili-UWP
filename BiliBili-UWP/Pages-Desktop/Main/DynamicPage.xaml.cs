@@ -136,14 +136,21 @@ namespace BiliBili_UWP.Pages.Main
                     string lastSeemId = AppTool.GetLocalSetting(BiliBili_Lib.Enums.Settings.LastSeemDynamicId, "0");
                     var temp = await _topicService.GetNewDynamicAsync(lastSeemId);
                     if (temp != null)
-                        data = new Tuple<string, List<Topic>>(temp.history_offset, temp.cards);
+                        data = new Tuple<string, List<Topic>>(temp.history_offset, temp.cards ?? new List<Topic>());
                 }
                 else
                     data = await _topicService.GetHistoryDynamicAsync(offset);
                 if (data != null)
                 {
-                    offset = data.Item1;
-                    data.Item2.ForEach(p => TotalList.Add(p));
+                    offset = data.Item1 ?? "";
+                    if (data.Item2 != null)
+                    {
+                        foreach (var item in data.Item2)
+                        {
+                            if (item != null && item.desc != null)
+                                TotalList.Add(item);
+                        }
+                    }
                     DynamicCollectionInit();
                 }
                 HolderText.Visibility = DynamicCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -161,7 +168,9 @@ namespace BiliBili_UWP.Pages.Main
             {
                 if (!DynamicCollection.Contains(item))
                 {
-                    var temp = DynamicCollection.Where(p => p.desc.timestamp < item.desc.timestamp).FirstOrDefault();
+                    if (item == null || item.desc == null)
+                    continue;
+                var temp = DynamicCollection.Where(p => p != null && p.desc != null && p.desc.timestamp < item.desc.timestamp).FirstOrDefault();
                     int index = 0;
                     if (temp != null)
                         index = DynamicCollection.IndexOf(temp);
