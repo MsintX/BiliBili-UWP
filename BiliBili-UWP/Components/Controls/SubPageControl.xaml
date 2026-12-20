@@ -24,11 +24,11 @@
             <TextBlock Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" Text="{x:Bind SubPageTitle,Mode=OneWay}"
                                VerticalAlignment="Center" Foreground="{ThemeResource ImportantTextColor}"/>
             <Button Style="{StaticResource DefaultCircleButtonStyle}" x:Name="SubBackButton" Margin="20,0"
-                            Click="SubBackButton_Click"  Grid.Column="1" VerticalAlignment="Center" Visibility="Collapsed" Content="&#xE933;"/>
+                            Click="SubBackButton_Click"  Grid.Column="1" VerticalAlignment="Center" Visibility="Collapsed" Content="&#xE933;" FontFamily="{StaticResource Icon}"/>
             <Button Style="{StaticResource DefaultCircleButtonStyle}" x:Name="SubRefreshButton" Margin="0,0,20,0"
-                            Click="SubRefreshButton_Click"  Grid.Column="2" VerticalAlignment="Center" Content="&#xE9CC;"/>
+                            Click="SubRefreshButton_Click"  Grid.Column="2" VerticalAlignment="Center" Content="&#xE9CC;" FontFamily="{StaticResource Icon}"/>
             <Button Style="{StaticResource DefaultCircleButtonStyle}" Content="&#xEA15;" Grid.Column="3" x:Name="ClosePaneButton"
-                            Click="ClosePaneButton_Click" VerticalAlignment="Center" Foreground="{ThemeResource ImportantTextColor}"/>
+                            Click="ClosePaneButton_Click" VerticalAlignment="Center" Foreground="{ThemeResource ImportantTextColor}" FontFamily="{StaticResource Icon}"/>
         </Grid>
         <Grid Grid.Row="1" Margin="0,20,0,0">
             <Frame x:Name="SubPageFrame" Visibility="{x:Bind FrameVisibility,Mode=OneWay}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" x:FieldModifier="Public"/>
