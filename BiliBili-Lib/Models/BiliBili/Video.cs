@@ -100,7 +100,7 @@ namespace BiliBili_Lib.Models.BiliBili
         public int review { get; set; }
         public int video_review { get; set; }
         public int favorites { get; set; }
-        public int mid { get; set; }
+        public long mid { get; set; }
         public string author { get; set; }
         public string description { get; set; }
         public string create { get; set; }
