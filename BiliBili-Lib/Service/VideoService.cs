@@ -291,7 +291,7 @@ namespace BiliBili_Lib.Service
                 }
                 catch (Exception ex)
                 {
-                    BiliTool._logger.Warn("补充获取视频分P信息失败", ex);
+                    BiliTool._logger.Error("补充获取视频分P信息失败", ex);
                 }
             }
 
@@ -317,7 +317,7 @@ namespace BiliBili_Lib.Service
                     }
                     catch (Exception ex)
                     {
-                        BiliTool._logger.Warn($"补充获取视频标签失败：{detail.aid}", ex);
+                        BiliTool._logger.Error($"补充获取视频标签失败：{detail.aid}", ex);
                     }
                 }));
             }
@@ -334,7 +334,7 @@ namespace BiliBili_Lib.Service
                     }
                     catch (Exception ex)
                     {
-                        BiliTool._logger.Warn($"补充获取相关视频失败：{detail.aid}", ex);
+                        BiliTool._logger.Error($"补充获取相关视频失败：{detail.aid}", ex);
                     }
                 }));
             }
@@ -349,7 +349,7 @@ namespace BiliBili_Lib.Service
                     }
                     catch (Exception ex)
                     {
-                        BiliTool._logger.Warn($"获取视频点赞状态失败：{detail.aid}", ex);
+                        BiliTool._logger.Error($"获取视频点赞状态失败：{detail.aid}", ex);
                     }
                 }));
                 supplementalTasks.Add(Task.Run(async () =>
@@ -360,7 +360,7 @@ namespace BiliBili_Lib.Service
                     }
                     catch (Exception ex)
                     {
-                        BiliTool._logger.Warn($"获取视频投币状态失败：{detail.aid}", ex);
+                        BiliTool._logger.Error($"获取视频投币状态失败：{detail.aid}", ex);
                     }
                 }));
                 supplementalTasks.Add(Task.Run(async () =>
@@ -371,7 +371,7 @@ namespace BiliBili_Lib.Service
                     }
                     catch (Exception ex)
                     {
-                        BiliTool._logger.Warn($"获取视频收藏状态失败：{detail.aid}", ex);
+                        BiliTool._logger.Error($"获取视频收藏状态失败：{detail.aid}", ex);
                     }
                 }));
                 supplementalTasks.Add(Task.Run(async () =>
@@ -383,7 +383,7 @@ namespace BiliBili_Lib.Service
                     }
                     catch (Exception ex)
                     {
-                        BiliTool._logger.Warn($"获取视频作者关注状态失败：{detail.owner.mid}", ex);
+                        BiliTool._logger.Error($"获取视频作者关注状态失败：{detail.owner.mid}", ex);
                     }
                 }));
             }
