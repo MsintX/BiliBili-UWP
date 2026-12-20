@@ -164,9 +164,7 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<VideoPart>> GetVideoPartsAsync(long aid)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("aid", aid.ToString());
-            string url = BiliTool.UrlContact(Api.VIDEO_PART, param, true);
+            string url = Api.VIDEO_PART + "?aid=" + aid.ToString();
             var parts = await BiliTool.ConvertEntityFromWebAsync<List<VideoPart>>(url);
             return parts;
         }
@@ -180,15 +178,14 @@ namespace BiliBili_Lib.Service
             if (aid <= 0 && string.IsNullOrWhiteSpace(bvId))
                 throw new VideoDetailLoadException("视频编号无效，无法获取视频信息。", "获取视频详情失败：aid 和 bvid 均为空。");
 
-            var param = new Dictionary<string, string>();
-            if (aid > 0)
-                param.Add("aid", aid.ToString());
-            else
-                param.Add("bvid", bvId);
+            string query = aid > 0
+                ? "aid=" + aid.ToString()
+                : "bvid=" + Uri.EscapeDataString(bvId);
             if (!string.IsNullOrWhiteSpace(fromSign))
-                param.Add("from_spmid", fromSign);
+                query += "&from_spmid=" + Uri.EscapeDataString(fromSign);
 
-            string url = BiliTool.UrlContact(Api.VIDEO_DETAIL_INFO, param, true);
+            // x/web-interface/view 是网页端接口，不应附带旧移动端 appkey/sign 参数。
+            string url = Api.VIDEO_DETAIL_INFO + "?" + query;
             string requestError = null;
             const string userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
             string response = await BiliTool.GetTextFromWebAsync(
@@ -375,18 +372,19 @@ namespace BiliBili_Lib.Service
         /// </summary>
         public async Task<List<VideoTag>> GetVideoTagsAsync(long aid, string bvId = "", int cid = 0)
         {
-            var param = new Dictionary<string, string>();
+            string query;
             if (aid > 0)
-                param.Add("aid", aid.ToString());
+                query = "aid=" + aid.ToString();
             else if (!string.IsNullOrWhiteSpace(bvId))
-                param.Add("bvid", bvId);
+                query = "bvid=" + Uri.EscapeDataString(bvId);
             else
                 return new List<VideoTag>();
 
             if (cid > 0)
-                param.Add("cid", cid.ToString());
+                query += "&cid=" + cid.ToString();
 
-            string url = BiliTool.UrlContact(Api.VIDEO_TAG, param, true);
+            // 标签接口需要 aid/bvid，可选 cid；避免拼入旧移动端签名参数。
+            string url = Api.VIDEO_TAG + "?" + query;
             string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true);
             if (string.IsNullOrWhiteSpace(response))
                 return new List<VideoTag>();
@@ -404,11 +402,7 @@ namespace BiliBili_Lib.Service
             if (userId <= 0)
                 return 0;
 
-            var param = new Dictionary<string, string>
-            {
-                { "fid", userId.ToString() }
-            };
-            string url = BiliTool.UrlContact(Api.ACCOUNT_USER_RELATION, param, true);
+            string url = Api.ACCOUNT_USER_RELATION + "?fid=" + userId.ToString();
             string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true);
             if (string.IsNullOrWhiteSpace(response))
                 return 0;
@@ -439,9 +433,7 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<VideoDetail>> GetVideoRelatedAsync(long aid)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("aid", aid.ToString());
-            string url = BiliTool.UrlContact(Api.VIDEO_RELATED, param, true);
+            string url = Api.VIDEO_RELATED + "?aid=" + aid.ToString();
             var data = await BiliTool.ConvertEntityFromWebAsync<List<VideoDetail>>(url);
             return data;
         }
