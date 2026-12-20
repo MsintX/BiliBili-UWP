@@ -75,9 +75,9 @@
         <Flyout FlyoutPresenterStyle="{StaticResource BasicFlyoutStyle}" x:Name="CoinFlyout">
             <StackPanel Padding="10">
                 <StackPanel Orientation="Horizontal">
-                    <Button Style="{StaticResource DefaultCircleButtonStyle}" Width="50" Height="50" CornerRadius="4" Tag="1"
+                    <Button Style="{StaticResource DefaultCircleButtonStyle}" Tag="1"
                         Content="1" FontFamily="{CustomResource Basic}" FontWeight="Bold" FontSize="{CustomResource LargeFontSize}" Click="CoinCountButton_Click"/>
-                    <Button Style="{StaticResource DefaultCircleButtonStyle}" Width="50" Height="50" CornerRadius="4" Tag="2"
+                    <Button Style="{StaticResource DefaultCircleButtonStyle}" Tag="2"
                         Content="2" FontFamily="{CustomResource Basic}" FontWeight="Bold" FontSize="{CustomResource LargeFontSize}" Margin="15,0,0,0" Click="CoinCountButton_Click"/>
                 </StackPanel>
                 <CheckBox Style="{StaticResource BasicCheckBoxStyle}" Content="同时点赞内容" IsChecked="True" x:Name="SelectLikeCheckBox"
@@ -202,9 +202,9 @@
                 </Grid>
                 <StackPanel Grid.Row="1" HorizontalAlignment="Stretch" x:Name="PartContainer">
                     <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,10">
-                        <ToggleButton Style="{StaticResource BasicToggleButton}" CornerRadius="2,0,0,2" FontFamily="{StaticResource Icon}"
+                        <ToggleButton Style="{StaticResource BasicToggleButton}" FontFamily="{StaticResource Icon}"
                                   Content="&#xE9A8;" x:Name="SingleRowButton" IsChecked="True" Click="PartDsplayButton_Click" Tag="row"/>
-                        <ToggleButton Style="{StaticResource BasicToggleButton}" CornerRadius="0,2,2,0" FontFamily="{StaticResource Icon}"
+                        <ToggleButton Style="{StaticResource BasicToggleButton}" FontFamily="{StaticResource Icon}"
                                   Content="&#xE97D;" x:Name="GridViewButton" Click="PartDsplayButton_Click" Tag="grid"/>
                     </StackPanel>
                     <ListView ItemTemplate="{StaticResource PartListItemTemplate}" ItemsSource="{x:Bind VideoPartCollection}"
