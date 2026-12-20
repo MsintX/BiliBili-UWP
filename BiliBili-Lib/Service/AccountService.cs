@@ -574,7 +574,7 @@ namespace BiliBili_Lib.Service
         {
             string uid = string.IsNullOrWhiteSpace(_userId) ? BiliTool.mid : _userId;
             string url = Api._apiBase + "/x/space/bangumi/follow/list?vmid="
-                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=1";
+                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=1&follow_status=0";
             JObject root = await GetWebApiObjectAsync(url, "获取我的追番");
             var data = root["data"];
             var list = data?["list"]?.ToObject<List<FavoriteAnime>>() ?? new List<FavoriteAnime>();
@@ -590,7 +590,7 @@ namespace BiliBili_Lib.Service
         {
             string uid = string.IsNullOrWhiteSpace(_userId) ? BiliTool.mid : _userId;
             string url = Api._apiBase + "/x/space/bangumi/follow/list?vmid="
-                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=2";
+                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=2&follow_status=0";
             JObject root = await GetWebApiObjectAsync(url, "获取我的追剧");
             var data = root["data"];
             var list = data?["list"]?.ToObject<List<FavoriteAnime>>() ?? new List<FavoriteAnime>();
