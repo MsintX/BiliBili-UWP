@@ -558,7 +558,7 @@ namespace BiliBili_UWP.Components.Controls
             if (_playData == null || _bangumiPart.id != part.id)
             {
                 _bangumiPart = part;
-                var data = await _animeService.GetBangumiPlayAsync(_bangumiDetail.type, part.cid, _currentQn);
+                var data = await _animeService.GetBangumiPlayAsync(_bangumiDetail.type, part.cid, part.id, _currentQn);
                 if (data != null)
                 {
                     _playData = data;
