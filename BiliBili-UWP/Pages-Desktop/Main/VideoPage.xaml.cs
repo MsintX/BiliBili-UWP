@@ -77,11 +77,11 @@ namespace BiliBili_UWP.Pages.Main
 
         protected async override void OnNavigatedTo(NavigationEventArgs e)
         {
+            _loadAttemptedForCurrentVideo = false;
             App._watch.Start();
             PageContainer.Visibility = Visibility.Collapsed;
             if (e.Parameter != null)
             {
-                _loadAttemptedForCurrentVideo = false;
                 App.AppViewModel.CurrentVideoPlayer = VideoPlayer;
                 App.AppViewModel.CurrentPlayerType = Models.Enums.PlayerType.Video;
                 PlayBackupCollection.Clear();
@@ -742,9 +742,9 @@ namespace BiliBili_UWP.Pages.Main
                 {
                     anim.Completed -= ConnectAnimation_Completed;
                     anim.Completed += ConnectAnimation_Completed;
-                    anim.TryStart(VideoHolder);
                 }
-                else
+
+                if (anim == null || !anim.TryStart(VideoHolder))
                 {
                     await Refresh();
                     App.AppViewModel.IsVideoPageInit = true;
