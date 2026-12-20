@@ -370,6 +370,9 @@
     <Compile Include="Pages-Desktop\Main\VideoPage.xaml.cs">
       <DependentUpon>VideoPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages-Desktop\Main\WebPlayerPage.xaml.cs">
+      <DependentUpon>WebPlayerPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages-Desktop\Main\RegionPage.xaml.cs">
       <DependentUpon>RegionPage.xaml</DependentUpon>
     </Compile>
@@ -833,6 +836,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages-Desktop\Main\WebPlayerPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages-Desktop\Main\RegionPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1009,7 +1016,7 @@
       <Version>6.0.0</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.UI.Xaml">
-      <Version>2.4.2</Version>
+      <Version>2.8.7</Version>
     </PackageReference>
     <PackageReference Include="NSDanmaku">
       <Version>1.5.1</Version>
