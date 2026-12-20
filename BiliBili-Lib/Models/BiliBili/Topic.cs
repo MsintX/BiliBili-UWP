@@ -35,7 +35,7 @@ namespace BiliBili_Lib.Models.BiliBili
 
     public class TopicOrigin
     {
-        public int uid { get; set; }
+        public long uid { get; set; }
         public int type { get; set; }
         public long rid { get; set; }
         public int acl { get; set; }
