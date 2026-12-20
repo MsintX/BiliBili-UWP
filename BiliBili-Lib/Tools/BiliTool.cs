@@ -50,7 +50,7 @@ namespace BiliBili_Lib.Tools
                     //client.DefaultRequestHeaders.Add("user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.19041");
                     client.DefaultRequestHeaders.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
                     if (!string.IsNullOrWhiteSpace(userAgent))
-                        client.DefaultRequestHeaders.TryAddWithoutValidation("user-agent", userAgent);
+                        client.DefaultRequestHeaders.TryAppendWithoutValidation("user-agent", userAgent);
                     var uri = new Uri(url);
                     if (needReferer)
                         client.DefaultRequestHeaders.Referer = new Uri(uri.Scheme + "://" + uri.Host);
