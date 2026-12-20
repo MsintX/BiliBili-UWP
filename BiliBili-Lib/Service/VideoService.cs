@@ -167,8 +167,47 @@ namespace BiliBili_Lib.Service
         public async Task<List<VideoPart>> GetVideoPartsAsync(long aid)
         {
             string url = Api.VIDEO_PART + "?aid=" + aid.ToString();
-            var parts = await BiliTool.ConvertEntityFromWebAsync<List<VideoPart>>(url);
-            return parts;
+            string requestError = null;
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                errorCallback: error => requestError = error,
+                userAgent: WebUserAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+            {
+                string details = string.IsNullOrWhiteSpace(requestError)
+                    ? $"请求地址：{url}{Environment.NewLine}服务器没有返回响应内容。"
+                    : requestError;
+                throw new VideoDetailLoadException("没有获取到视频分P信息。", details);
+            }
+
+            try
+            {
+                var root = JObject.Parse(response);
+                int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+                if (code != 0)
+                {
+                    string message = root["message"]?.Value<string>() ?? root["msg"]?.Value<string>() ?? "未知接口错误";
+                    throw new VideoDetailLoadException(
+                        "视频分P信息获取失败。",
+                        $"请求地址：{url}{Environment.NewLine}Bilibili API 错误码：{code}{Environment.NewLine}接口消息：{message}{Environment.NewLine}服务器完整响应：{response}");
+                }
+
+                return root["data"]?.ToObject<List<VideoPart>>() ?? new List<VideoPart>();
+            }
+            catch (VideoDetailLoadException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new VideoDetailLoadException(
+                    "视频分P信息解析失败。",
+                    $"请求地址：{url}{Environment.NewLine}反序列化异常：{ex}{Environment.NewLine}服务器完整响应：{response}",
+                    ex);
+            }
         }
         /// <summary>
         /// 获取视频详细信息（包括分P）
@@ -281,6 +320,7 @@ namespace BiliBili_Lib.Service
             if (detail.req_user == null)
                 detail.req_user = new ReqestUser();
 
+            string partsLoadError = null;
             if (string.IsNullOrWhiteSpace(detail.redirect_url) && (detail.pages == null || detail.pages.Count == 0))
             {
                 try
@@ -289,6 +329,9 @@ namespace BiliBili_Lib.Service
                 }
                 catch (Exception ex)
                 {
+                    partsLoadError = ex is VideoDetailLoadException partException
+                        ? partException.DetailedError
+                        : ex.ToString();
                     BiliTool._logger.Error("补充获取视频分P信息失败", ex);
                 }
             }
@@ -297,7 +340,7 @@ namespace BiliBili_Lib.Service
             {
                 throw new VideoDetailLoadException(
                     "没有获取到视频分P信息，请稍后重试。",
-                    $"请求地址：{url}{Environment.NewLine}详情接口已返回视频基本信息，但 pages 为空，且 /x/player/pagelist 未能提供分P数据。{Environment.NewLine}服务器完整响应：{response}");
+                    $"视频详情请求地址：{url}{Environment.NewLine}分P接口详细错误：{partsLoadError ?? "未返回分P数据"}{Environment.NewLine}视频详情接口完整响应：{response}");
             }
 
             // 新版 view 接口不再保证把标签、相关视频和用户操作状态一并返回，按需补齐。
