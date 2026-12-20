@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.ApplicationModel;
+using Windows.ApplicationModel.DataTransfer;
 using Windows.ApplicationModel.Activation;
 using Windows.ApplicationModel.Background;
 using Windows.Foundation;
@@ -81,7 +82,7 @@ namespace BiliBili_UWP
         private async void OnUnhandleException(object sender, Windows.UI.Xaml.UnhandledExceptionEventArgs e)
         {
             e.Handled = true;
-            string msg = e.Message;
+            string msg = e.Exception?.ToString() ?? e.Message;
             _logger.Error(msg, e.Exception);
             await ShowApplicationErrorDialogAsync("应用程序错误", msg);
         }
@@ -91,12 +92,24 @@ namespace BiliBili_UWP
             var dialog = new ContentDialog
             {
                 Title = title,
-                Content = new TextBlock
+                Content = new ScrollViewer
                 {
-                    Text = message,
-                    TextWrapping = TextWrapping.Wrap
+                    MaxHeight = 320,
+                    Content = new TextBlock
+                    {
+                        Text = message,
+                        TextWrapping = TextWrapping.Wrap
+                    }
                 },
-                CloseButtonText = "关闭"
+                PrimaryButtonText = "复制错误信息",
+                CloseButtonText = "关闭",
+                DefaultButton = ContentDialogButton.Primary
+            };
+            dialog.PrimaryButtonClick += (sender, args) =>
+            {
+                var package = new DataPackage();
+                package.SetText(message);
+                Clipboard.SetContent(package);
             };
             await dialog.ShowAsync();
         }
