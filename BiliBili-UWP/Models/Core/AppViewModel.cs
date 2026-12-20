@@ -87,7 +87,7 @@ namespace BiliBili_UWP.Models.Core
                     args.TryGetValue("cid", out string videoCid);
                     var videoArgs = new VideoActiveArgs();
                     if (!string.IsNullOrEmpty(videoAid))
-                        videoArgs.aid = Convert.ToInt32(videoAid);
+                        videoArgs.aid = Convert.ToInt64(videoAid);
                     if (!string.IsNullOrEmpty(videoBvId))
                         videoArgs.bvid = videoBvId;
                     if (!string.IsNullOrEmpty(videoCid))
@@ -130,7 +130,7 @@ namespace BiliBili_UWP.Models.Core
         /// <param name="aid">AV号</param>
         /// <param name="sender">触发控件（用于查找封面以实现连接动画）</param>
         /// <param name="fromSign">来源参数</param>
-        public void PlayVideo(int aid, object sender = null, string fromSign = "")
+        public void PlayVideo(long aid, object sender = null, string fromSign = "")
         {
             //App._watch.Start();
             CurrentSubPageControl.CheckSubReplyPage();
@@ -152,7 +152,7 @@ namespace BiliBili_UWP.Models.Core
             else
             {
                 CurrentSidePanel.SetSelectedItem(AppMenuItemType.Line);
-                CurrentPagePanel.NavigateToPage(AppMenuItemType.VideoPlayer, new Tuple<int, string>(aid, fromSign));
+                CurrentPagePanel.NavigateToPage(AppMenuItemType.VideoPlayer, new Tuple<long, string>(aid, fromSign));
             }
             
             //App._watch.Stop();
@@ -526,7 +526,7 @@ namespace BiliBili_UWP.Models.Core
             if (result.Type.ToString().Contains("Video"))
             {
                 if (result.Type == UriType.VideoA)
-                    PlayVideo(Convert.ToInt32(result.Param));
+                    PlayVideo(Convert.ToInt64(result.Param));
                 else
                 {
                     var args = new VideoActiveArgs() { bvid = result.Param };
