@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
 
 namespace BiliBili_Lib.Models.BiliBili.Anime
 {
@@ -62,7 +63,7 @@ namespace BiliBili_Lib.Models.BiliBili.Anime
         public string share_url { get; set; }
         public string short_link { get; set; }
         public string square_cover { get; set; }
-        public Actor staff { get; set; }
+        public JToken staff { get; set; }
         public Stat stat { get; set; }
         public int status { get; set; }
         public List<BangumiStyle> styles { get; set; }
