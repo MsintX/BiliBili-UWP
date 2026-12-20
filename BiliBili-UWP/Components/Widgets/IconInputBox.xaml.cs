@@ -136,7 +136,7 @@ namespace BiliBili_UWP.Components.Widgets
 
         // Using a DependencyProperty as the backing store for InputPadding.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty InputPaddingProperty =
-            DependencyProperty.Register("InputPadding", typeof(Thickness), typeof(IconInputBox), new PropertyMetadata(new Thickness(18, 10, 18, 10)));
+            DependencyProperty.Register("InputPadding", typeof(Thickness), typeof(IconInputBox), new PropertyMetadata(new Thickness(0)));
 
 
 
