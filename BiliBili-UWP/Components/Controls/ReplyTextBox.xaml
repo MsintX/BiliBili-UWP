@@ -16,13 +16,13 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Grid Background="{ThemeResource CardBackground}" CornerRadius="4" Padding="10,5,10,0">
+        <Grid Background="{ThemeResource CardBackground}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="1*" />
             </Grid.ColumnDefinitions>
-            <Button Style="{StaticResource DefaultCircleButtonStyle}" Width="30" Height="30" FontSize="{CustomResource SmallFontSize}"
-                    Content="&#xE9E2;" x:Name="EmojiButton" VerticalAlignment="Top">
+            <Button Style="{StaticResource DefaultCircleButtonStyle}" FontSize="{CustomResource SmallFontSize}"
+                    Content="&#xE9E2;" FontFamily="{StaticResource Icon}" x:Name="EmojiButton" VerticalAlignment="Top">
                 <Button.Flyout>
                     <Flyout FlyoutPresenterStyle="{StaticResource NoPaddingFlyoutStyle}" x:Name="EmojiFlyout">
                         <widgets:EmojiPanel x:Name="EmojiPanel" EmojiSelected="EmojiPanel_EmojiSelected"/>
@@ -32,7 +32,7 @@
             <TextBox x:Name="ReplyBox" Style="{StaticResource TransparentTextBoxStyle}" HorizontalAlignment="Stretch" FontFamily="{CustomResource Basic}"
                      VerticalAlignment="Stretch" MaxHeight="100" FontSize="{CustomResource SmallFontSize}" PlaceholderText="{x:Bind PlaceholderText,Mode=OneWay}" Grid.Column="1" Margin="10,5,0,0"/>
         </Grid>
-        <widgets:AsyncButton FontSize="{CustomResource SmallFontSize}" Style="{StaticResource DefaultAsyncButtonStyle}" Padding="5,4"
+        <widgets:AsyncButton FontSize="{CustomResource SmallFontSize}" Style="{StaticResource DefaultAsyncButtonStyle}"
                              x:Name="SendButton" Click="SendButton_Click" Grid.Column="1" VerticalAlignment="Top"
                              Margin="10,0,0,0" Text="发送" Icon="&#xE9D1;"/>
     </Grid>
