@@ -34,7 +34,7 @@ namespace BiliBili_UWP.Pages_Share.Sub.Account
         private ObservableCollection<FavoriteVideo> VideoCollection = new ObservableCollection<FavoriteVideo>();
         private List<FavoriteId> IdList = new List<FavoriteId>();
         private AccountService _accountService = App.BiliViewModel._client.Account;
-        private int _favoriteId = 0;
+        private long _favoriteId = 0;
         private int index = 0;
         private bool isRequesting = false;
         public FavoriteDetailPage()
