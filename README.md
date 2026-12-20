@@ -48,8 +48,8 @@
 | 项目类型 | UWP 应用 |
 | 目标 SDK | Windows 10 SDK 10.0.18362.0 |
 | 最低系统版本 | Windows 10 版本 1809（Build 17763） |
-| 推荐 IDE | Visual Studio 2019 或 Visual Studio 2022 |
-| 必需组件 | 通用 Windows 平台开发工作负载 |
+| 推荐 IDE | Visual Studio 2022 或 Visual Studio 2026 |
+| 必需组件 | 通用 Windows 平台开发工作负载（若无此工作负载，请在 WinUI应用程序开发 工作负载中勾选 通用Windows平台工具 |
 
 请使用支持该项目格式的 Visual Studio，并安装对应的 Windows 10 SDK。仓库中的项目配置可能需要根据本机 SDK 和证书环境调整。
 
@@ -98,7 +98,7 @@
 
 排名不分先后：
 
-- [云之幻 / Richasy](https://github.com/Richasy) — 原项目作者
+- [云之幻](https://github.com/Richasy) — 原项目作者
 - [蓝火火](https://github.com/cnbluefire)
 - [Dino Chen](https://github.com/DinoChan)
 - [逍遥橙子](https://github.com/xiaoyaocz)
