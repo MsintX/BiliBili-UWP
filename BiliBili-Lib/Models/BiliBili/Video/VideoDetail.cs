@@ -10,7 +10,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
     public class VideoDetail
     {
         public string bvid { get; set; }
-        public int aid { get; set; }
+        public long aid { get; set; }
         public int videos { get; set; }
         public long tid { get; set; }
         public string tname { get; set; }
