@@ -44,30 +44,241 @@ namespace BiliBili_Lib.Service
         /// 获取新动态
         /// </summary>
         /// <returns>动态响应</returns>
-        public async Task<NewDynamicResponse> GetNewDynamicAsync(string lastSeemId="0")
-        {
-            var param = new Dictionary<string, string>();
-            param.Add("cold_start", "1");
-            param.Add("qn", "32");
-            param.Add("rsp_type", "2");
-            param.Add("type_list", "268435455");
-            param.Add("uid", BiliTool.mid);
-            if (!string.IsNullOrEmpty(lastSeemId)&& lastSeemId!="0")
-            {
-                param.Add("update_num_dy_id", lastSeemId);
-            }
-            string url = BiliTool.UrlContact(Api.DYNAMIC_NEW, param, true, useiPhone: true);
-            var data = await BiliTool.ConvertEntityFromWebAsync<NewDynamicResponse>(url);
-            if (data != null)
-            {
-                if (data.cards == null)
-                    data.cards = new List<Topic>();
+        private string _dynamicUpdateBaseline = "";
 
-                data.cards.RemoveAll(p => p == null || p.desc == null || p.card == null || p.card.Length < 10 || p.desc.status != 1);
-                if (!string.IsNullOrEmpty(data.max_dynamic_id))
-                    AppTool.WriteLocalSetting(Enums.Settings.LastSeemDynamicId, data.max_dynamic_id);
+        public async Task<NewDynamicResponse> GetNewDynamicAsync(string lastSeemId = "0")
+        {
+            var parameters = new List<string> { "type=all", "platform=web", "timezone_offset=-480" };
+            if (!string.IsNullOrWhiteSpace(lastSeemId) && lastSeemId != "0")
+                parameters.Add("update_baseline=" + Uri.EscapeDataString(lastSeemId));
+
+            string url = Api._apiBase + "/x/polymer/web-dynamic/v1/feed/all?" + string.Join("&", parameters);
+            var response = await GetWebDynamicFeedAsync(url);
+            if (response != null && !string.IsNullOrWhiteSpace(response.max_dynamic_id))
+                AppTool.WriteLocalSetting(Enums.Settings.LastSeemDynamicId, response.max_dynamic_id);
+            return response;
+        }
+
+        private async Task<NewDynamicResponse> GetWebDynamicFeedAsync(string url)
+        {
+            string requestError = null;
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                errorCallback: error => requestError = error,
+                userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
+
+            if (string.IsNullOrWhiteSpace(response))
+                throw new InvalidOperationException("获取动态失败。" + (requestError ?? "服务器没有返回响应内容。"));
+
+            JObject root;
+            try
+            {
+                root = JObject.Parse(response);
             }
-            return data;
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("动态接口返回了无法识别的数据。" + Environment.NewLine + response, ex);
+            }
+
+            int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+            if (code != 0)
+            {
+                string message = root["message"]?.Value<string>() ?? "未知接口错误";
+                throw new InvalidOperationException("获取动态失败（" + code.ToString() + "）：" + message
+                    + Environment.NewLine + "服务器响应：" + response);
+            }
+
+            var data = root["data"];
+            if (data == null)
+                throw new InvalidOperationException("动态接口响应缺少 data 字段。" + Environment.NewLine + response);
+
+            _dynamicUpdateBaseline = data["update_baseline"]?.Value<string>() ?? _dynamicUpdateBaseline;
+            var cards = new List<Topic>();
+            var items = data["items"] as JArray;
+            if (items != null)
+            {
+                foreach (var item in items)
+                {
+                    var topic = ConvertWebDynamicToTopic(item);
+                    if (topic != null)
+                        cards.Add(topic);
+                }
+            }
+
+            return new NewDynamicResponse
+            {
+                cards = cards,
+                history_offset = data["offset"]?.Value<string>() ?? "",
+                max_dynamic_id = _dynamicUpdateBaseline,
+                new_num = data["update_num"]?.Value<int>() ?? 0
+            };
+        }
+
+        private Topic ConvertWebDynamicToTopic(JToken item)
+        {
+            if (item == null)
+                return null;
+
+            var modules = item["modules"];
+            var author = modules?["module_author"];
+            var dynamic = modules?["module_dynamic"];
+            if (author == null || dynamic == null)
+                return null;
+
+            long uidValue = author["mid"]?.Value<long>() ?? 0;
+            int uid = uidValue > int.MaxValue ? int.MaxValue : uidValue < 0 ? 0 : (int)uidValue;
+            string name = author["name"]?.Value<string>() ?? "";
+            string face = author["face"]?.Value<string>() ?? "";
+            long timestampValue = author["pub_ts"]?.Value<long>() ?? 0;
+            int timestamp = timestampValue > int.MaxValue ? int.MaxValue : (int)timestampValue;
+            string dynamicId = item["id_str"]?.Value<string>() ?? item["id"]?.ToString() ?? "";
+            string description = dynamic["desc"]?["text"]?.Value<string>() ?? "";
+            string dynamicType = item["type"]?.Value<string>() ?? "";
+            var major = dynamic["major"];
+            var stats = modules?["module_stat"];
+            int like = stats?["like"]?["count"]?.Value<int>() ?? 0;
+            int reply = stats?["comment"]?["count"]?.Value<int>() ?? 0;
+            int repost = stats?["forward"]?["count"]?.Value<int>() ?? 0;
+            int view = major?["archive"]?["stat"]?["play"]?.Value<int>() ?? 0;
+            int type = 4;
+            string card;
+
+            JObject owner = new JObject
+            {
+                ["mid"] = uidValue,
+                ["name"] = name,
+                ["face"] = face
+            };
+
+            if (dynamicType == "DYNAMIC_TYPE_AV" || major?["archive"] != null)
+            {
+                type = 8;
+                var archive = major?["archive"];
+                var video = new JObject
+                {
+                    ["aid"] = archive?["aid"]?.DeepClone() ?? new JValue(0),
+                    ["bvid"] = archive?["bvid"]?.DeepClone() ?? new JValue(""),
+                    ["cid"] = archive?["cid"]?.DeepClone() ?? new JValue(0),
+                    ["title"] = archive?["title"]?.DeepClone() ?? new JValue(""),
+                    ["pic"] = archive?["cover"]?.DeepClone() ?? new JValue(""),
+                    ["desc"] = archive?["desc"]?.DeepClone() ?? new JValue(""),
+                    ["dynamic"] = description,
+                    ["duration"] = archive?["duration"]?.Value<int>() ?? 0,
+                    ["owner"] = owner,
+                    ["stat"] = new JObject { ["reply"] = reply, ["view"] = view }
+                };
+                card = video.ToString(Formatting.None);
+            }
+            else if (dynamicType == "DYNAMIC_TYPE_DRAW" || major?["draw"] != null)
+            {
+                type = 2;
+                var pictures = new JArray();
+                foreach (var picture in major?["draw"]?["items"] ?? new JArray())
+                {
+                    pictures.Add(new JObject
+                    {
+                        ["img_src"] = picture["src"]?.DeepClone() ?? new JValue(""),
+                        ["img_width"] = picture["width"]?.DeepClone() ?? new JValue(0),
+                        ["img_height"] = picture["height"]?.DeepClone() ?? new JValue(0)
+                    });
+                }
+
+                card = new JObject
+                {
+                    ["item"] = new JObject
+                    {
+                        ["description"] = description,
+                        ["pictures"] = pictures,
+                        ["pictures_count"] = pictures.Count,
+                        ["reply"] = reply
+                    }
+                }.ToString(Formatting.None);
+            }
+            else if (dynamicType == "DYNAMIC_TYPE_PGC" || major?["pgc"] != null)
+            {
+                type = 512;
+                var pgc = major?["pgc"];
+                card = new JObject
+                {
+                    ["aid"] = pgc?["aid"]?.DeepClone() ?? new JValue(0),
+                    ["cid"] = pgc?["cid"]?.DeepClone() ?? new JValue(0),
+                    ["cover"] = pgc?["cover"]?.DeepClone() ?? new JValue(""),
+                    ["episode_id"] = pgc?["epid"]?.DeepClone() ?? new JValue(0),
+                    ["index_title"] = pgc?["index"]?.DeepClone() ?? new JValue(""),
+                    ["season"] = new JObject
+                    {
+                        ["cover"] = pgc?["cover"]?.DeepClone() ?? new JValue(""),
+                        ["square_cover"] = pgc?["cover"]?.DeepClone() ?? new JValue(""),
+                        ["season_id"] = pgc?["season_id"]?.DeepClone() ?? new JValue(0),
+                        ["title"] = pgc?["title"]?.DeepClone() ?? new JValue("")
+                    },
+                    ["stat"] = new JObject { ["reply"] = reply }
+                }.ToString(Formatting.None);
+            }
+            else if (dynamicType == "DYNAMIC_TYPE_FORWARD" || item["orig"] != null)
+            {
+                type = 1;
+                var origin = item["orig"];
+                var originText = origin?["modules"]?["module_dynamic"]?["desc"]?["text"]?.Value<string>() ?? "";
+                card = new JObject
+                {
+                    ["user"] = owner,
+                    ["item"] = new JObject
+                    {
+                        ["rp_id"] = dynamicId,
+                        ["uid"] = uid,
+                        ["content"] = description,
+                        ["timestamp"] = timestamp,
+                        ["reply"] = reply
+                    },
+                    ["origin"] = originText
+                }.ToString(Formatting.None);
+            }
+            else
+            {
+                card = new JObject
+                {
+                    ["item"] = new JObject
+                    {
+                        ["uid"] = uid,
+                        ["content"] = description,
+                        ["timestamp"] = timestamp,
+                        ["reply"] = reply
+                    }
+                }.ToString(Formatting.None);
+            }
+
+            var topic = new Topic
+            {
+                desc = new TopicDescription
+                {
+                    uid = uid,
+                    type = type,
+                    rid = item["basic"]?["rid_str"]?.Value<string>() ?? item["basic"]?["comment_id_str"]?.Value<string>() ?? dynamicId,
+                    view = view,
+                    repost = repost,
+                    like = like,
+                    comment = reply,
+                    dynamic_id = dynamicId,
+                    timestamp = timestamp,
+                    user_profile = new UserProfile
+                    {
+                        info = new SlimUserInfo { uid = uid, uname = name, face = face }
+                    },
+                    status = 1,
+                    rid_str = item["basic"]?["rid_str"]?.Value<string>() ?? ""
+                },
+                card = card,
+                display = new TopicDisplay
+                {
+                    usr_action_txt = author["pub_action"]?.Value<string>() ?? "",
+                    relation = new Relation()
+                }
+            };
+
+            return topic;
         }
         /// <summary>
         /// 获取历史动态
@@ -76,31 +287,21 @@ namespace BiliBili_Lib.Service
         /// <returns>Item1:下次偏移值;Item2:动态列表</returns>
         public async Task<Tuple<string, List<Topic>>> GetHistoryDynamicAsync(string offset)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("qn", "32");
-            param.Add("uid", BiliTool.mid);
-            param.Add("offset_dynamic_id", offset);
-            param.Add("rsp_type", "2");
-            param.Add("type_list", "268435455");
-            string url = BiliTool.UrlContact(Api.DYNAMIC_HISTORY, param, true);
-            var data = await BiliTool.GetTextFromWebAsync(url);
-            if (!string.IsNullOrEmpty(data))
+            var parameters = new List<string>
             {
-                try
-                {
-                    var jobj = JObject.Parse(data);
-                    string nextOffset = jobj["next_offset"].ToString();
-                    var topics = JsonConvert.DeserializeObject<List<Topic>>(jobj["cards"].ToString());
-                    if (topics == null)
-                        topics = new List<Topic>();
-                    topics.RemoveAll(p => p == null || p.desc == null || p.card == null || p.card.Length < 10 || p.desc.status != 1);
-                    return new Tuple<string, List<Topic>>(nextOffset, topics);
-                }
-                catch (Exception)
-                {
-                }
-            }
-            return null;
+                "type=all",
+                "platform=web",
+                "timezone_offset=-480",
+                "offset=" + Uri.EscapeDataString(offset ?? "")
+            };
+            if (!string.IsNullOrWhiteSpace(_dynamicUpdateBaseline))
+                parameters.Add("update_baseline=" + Uri.EscapeDataString(_dynamicUpdateBaseline));
+
+            string url = Api._apiBase + "/x/polymer/web-dynamic/v1/feed/all?" + string.Join("&", parameters);
+            var data = await GetWebDynamicFeedAsync(url);
+            if (data == null)
+                return null;
+            return new Tuple<string, List<Topic>>(data.history_offset, data.cards ?? new List<Topic>());
         }
         /// <summary>
         /// 设置动态点赞状态
