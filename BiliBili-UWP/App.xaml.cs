@@ -86,7 +86,7 @@ namespace BiliBili_UWP
             await ShowApplicationErrorDialogAsync("应用程序错误", msg);
         }
 
-        private async Task ShowApplicationErrorDialogAsync(string title, string message)
+        public static async Task ShowApplicationErrorDialogAsync(string title, string message)
         {
             var dialog = new ContentDialog
             {
