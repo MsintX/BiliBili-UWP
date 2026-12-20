@@ -125,12 +125,16 @@ namespace BiliBili_Lib.Service
 
         private Topic ConvertWebDynamicToTopic(JToken item)
         {
-            if (!(item is JObject))
+            var itemObject = item as JObject;
+            if (itemObject == null)
                 return null;
 
-            var modules = item["modules"];
-            var author = modules?["module_author"];
-            var dynamic = modules?["module_dynamic"];
+            var modules = itemObject["modules"] as JObject;
+            if (modules == null)
+                return null;
+
+            var author = modules["module_author"] as JObject;
+            var dynamic = modules["module_dynamic"] as JObject;
             if (author == null || dynamic == null)
                 return null;
 
