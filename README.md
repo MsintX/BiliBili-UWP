@@ -6,7 +6,7 @@
 
 # 哔哩
 
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Richasy/BiliBili-UWP)](https://github.com/Richasy/BiliBili-UWP/releases) ![GitHub Release Date](https://img.shields.io/github/release-date/Richasy/BiliBili-UWP) ![GitHub All Releases](https://img.shields.io/github/downloads/Richasy/BiliBili-UWP/total) ![GitHub stars](https://img.shields.io/github/stars/Richasy/BiliBili-UWP?style=flat) ![GitHub forks](https://img.shields.io/github/forks/Richasy/BiliBili-UWP)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Richasy/BiliBili-UWP)](https://github.com/MsintX/BiliBili-UWP/releases) ![GitHub Release Date](https://img.shields.io/github/release-date/Richasy/BiliBili-UWP) ![GitHub All Releases](https://img.shields.io/github/downloads/MsintX/BiliBili-UWP/total) ![GitHub stars](https://img.shields.io/github/stars/Richasy/BiliBili-UWP?style=flat) ![GitHub forks](https://img.shields.io/github/forks/Richasy/BiliBili-UWP)
 
 `哔哩`是一款设计精美的第三方UWP应用
 
@@ -14,7 +14,7 @@
 
 <div align="center">
   
-**该版本目前停止支持，新版正在准备**
+**从[云之幻](https://github.com/Richasy)大佬那边把停止维护的[哔哩](https://github.com/Richasy/BiliBili-UWP)fork出来**
   
 </div>
 
@@ -50,9 +50,9 @@
 
 |||
 |-|-|
-|开发工具|Visual Studio 2019|
+|开发工具|Visual Studio 2026|
 |最低版本|Windows10 1809|
-|目标版本|Windows10 2004|
+|目标版本|Windows10 24H2|
 
 ## 常见问题
 
@@ -61,13 +61,13 @@
 ## 如何使用及安装
 
 1. 克隆项目到本地
-2. 使用 Visual Studio 2019 打开项目
+2. 使用 Visual Studio 2024 打开项目
 3. 在 `package.appxmanifest` 中的 `Package` 选项卡下，重新生成一个测试证书
 4. 重新生成项目并部署
 
 ---
 
-如果你要安装，请在旁边[Release](https://github.com/Richasy/BiliBili-UWP/releases)中下载对应你系统的压缩包，解压后右键`install.ps1`，根据提示进行安装。
+如果你要安装，请在旁边[Release](https://github.com/MsintX/BiliBili-UWP/releases)中下载对应你系统的压缩包，解压后右键`install.ps1`，根据提示进行安装。
 
 *如果出现需要手动安装证书的情况，请双击包内的证书，将其导入到本地计算机->受信任的根证书目录中，然后再走一遍应用安装流程即可。*
 
@@ -104,7 +104,7 @@ BiliBili是以移动应用为主的，在尝试将BiliBili移植到桌面端或�
 
 ## API 定义
 
-[Api.cs](https://github.com/Richasy/BiliBili-UWP/blob/master/BiliBili-Lib/Models/Others/Api.cs)
+[Api.cs](https://github.com/MsintX/BiliBili-UWP/blob/master/BiliBili-Lib/Models/Others/Api.cs)
 
 ## 鸣谢
 
