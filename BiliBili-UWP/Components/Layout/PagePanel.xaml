@@ -62,8 +62,10 @@
 
                 </Grid>
                 <Button Style="{StaticResource DefaultCircleButtonStyle}" Opacity="0.5" Foreground="{ThemeResource ImportantTextColor}"
-                        x:Name="OpenPaneButton" Content="&#xE937;" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                        Margin="0,0,20,20" Click="OpenPaneButton_Click" FontFamily="{StaticResource Icon}"/>
+                        x:Name="OpenPaneButton" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                        Margin="0,0,20,20" Click="OpenPaneButton_Click">
+                    <SymbolIcon Symbol="GlobalNavigationButton"/>
+                </Button>
                 <Grid x:Name="MaskGrid" Background="{ThemeResource ScreenMaskColor}" Visibility="Collapsed"/>
             </Grid>
         </SplitView.Content>
