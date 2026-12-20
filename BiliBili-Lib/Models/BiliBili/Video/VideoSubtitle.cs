@@ -30,6 +30,8 @@ namespace BiliBili_Lib.Models.BiliBili.Video
     }
     public class VideoSubtitle
     {
+        public bool allow_submit { get; set; }
+        public List<SubtitleIndexItem> list { get; set; }
         public double font_size { get; set; }
         public string font_color { get; set; }
         public double background_alpha { get; set; }
