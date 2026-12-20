@@ -447,7 +447,7 @@ namespace BiliBili_Lib.Service
                 return 0;
 
             string url = Api.ACCOUNT_USER_RELATION + "?fid=" + userId.ToString();
-            string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true);
+            string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true, userAgent: WebUserAgent);
             if (string.IsNullOrWhiteSpace(response))
                 return 0;
 
@@ -478,7 +478,10 @@ namespace BiliBili_Lib.Service
         public async Task<List<VideoDetail>> GetVideoRelatedAsync(long aid)
         {
             string url = Api.VIDEO_RELATED + "?aid=" + aid.ToString();
-            var data = await BiliTool.ConvertEntityFromWebAsync<List<VideoDetail>>(url);
+            var data = await BiliTool.ConvertEntityFromWebAsync<List<VideoDetail>>(
+                url,
+                needReferer: true,
+                userAgent: WebUserAgent);
             return data;
         }
 
