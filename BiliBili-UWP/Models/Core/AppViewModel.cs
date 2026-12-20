@@ -468,7 +468,7 @@ namespace BiliBili_UWP.Models.Core
             }
             else
             {
-                new TipPopup("需要开启后台通知").ShowError();
+                await App.ShowApplicationErrorDialogAsync("后台通知不可用", "需要允许应用运行后台任务，才能接收后台通知。");
                 return false;
             }
         }
