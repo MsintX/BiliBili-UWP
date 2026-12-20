@@ -53,14 +53,18 @@ namespace BiliBili_UWP.Pages_Tablet.Main
                 {
                     await InitVideo(args.aid, args.cid, args.bvid);
                 }
-                else if(e.Parameter is Tuple<int,List<VideoDetail>> listData)
+                else if(e.Parameter is Tuple<long,List<VideoDetail>> listData)
                 {
                     await InitPlayList(listData.Item1, listData.Item2);
+                }
+                else if(e.Parameter is Tuple<int,List<VideoDetail>> legacyListData)
+                {
+                    await InitPlayList(legacyListData.Item1, legacyListData.Item2);
                 }
             }
             base.OnNavigatedTo(e);
         }
-        private async Task InitPlayList(int startId, List<VideoDetail> list)
+        private async Task InitPlayList(long startId, List<VideoDetail> list)
         {
             if (!Container.Children.Contains(_videoBlock))
             {
