@@ -198,6 +198,9 @@ namespace BiliBili_Lib.Service
             int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
             if (code != 0)
             {
+                if (code == -352)
+                    throw new InvalidOperationException("请求遭到风控，请稍后再试");
+
                 string message = root["message"]?.Value<string>() ?? "未知接口错误";
                 throw new InvalidOperationException($"排行榜接口错误（{code}）：{message}");
             }
