@@ -73,7 +73,7 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <Button Style="{StaticResource TransparentButtonStyle}" Padding="0" Visibility="Collapsed" x:Name="MoreReplyButton" Margin="0,5,0,0"
+                <Button Style="{StaticResource TransparentButtonStyle}" Visibility="Collapsed" x:Name="MoreReplyButton" Margin="0,5,0,0"
                         Click="MoreReplyButton_Click">
                     <TextBlock Style="{StaticResource SmallTipTextStyle}" FontSize="{CustomResource SmallFontSize}" Foreground="{ThemeResource SecondaryColor}"
                                >
