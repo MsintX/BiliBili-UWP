@@ -268,7 +268,7 @@ namespace BiliBili_Lib.Tools
                 param += $"{item.Key}={item.Value}&";
             }
             param = param.TrimEnd('&');
-            string sign = useWeb ? GetSign(param, WebVideoKey) : GetSign(param);
+            string sign = useWeb ? GetSign(param, WebVideoKey) : GetSign(param, useiPhone ? IosKey : AndroidKey);
             param += $"&sign={sign}";
             return !string.IsNullOrEmpty(_baseUrl) ? _baseUrl + $"?{param}" : param;
         }
