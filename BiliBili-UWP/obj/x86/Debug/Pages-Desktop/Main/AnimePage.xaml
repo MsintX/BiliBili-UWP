@@ -1,0 +1,104 @@
+﻿<Page x:ConnectionId='1'
+    x:Class="BiliBili_UWP.Pages.Main.AnimePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BiliBili_UWP.Pages.Main"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:widgets="using:BiliBili_UWP.Components.Widgets"
+    xmlns:controls="using:BiliBili_UWP.Components.Controls"
+    xmlns:bilibili="using:BiliBili_Lib.Models.BiliBili"
+    xmlns:others="using:BiliBili_UWP.Models.UI.Others"
+    xmlns:controls1="using:Microsoft.Toolkit.Uwp.UI.Controls" xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <DataTemplate                                       x:Key="BannerItemTemplate">
+            <Grid x:ConnectionId='11'>
+                <controls1:ImageEx x:ConnectionId='12'                                                                                                    
+                                   Height="130" Stretch="UniformToFill" PlaceholderStretch="Uniform" CornerRadius="4"
+                                   IsCacheEnabled="True" PlaceholderSource="ms-appx:///Assets/img_holder.png"
+                                   x:Name="VideoCover"/>
+                <Border Background="{ThemeResource MaskAcrylicBackground}" CornerRadius="3" Padding="8,4" HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom" Margin="5,0,0,5">
+                    <TextBlock x:ConnectionId='13'                       Style="{StaticResource SmallTipTextStyle}" Foreground="{ThemeResource ImportantTextColor}"
+                               MaxWidth="270"/>
+                </Border>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate                                       x:Key="VideoCardItemTemplate">
+            <controls:DefaultVideoCard x:ConnectionId='9'                       
+                                                                    
+                                                          
+                                                             
+                                       DecodePixelWidth="200"
+                                       Width="200"
+                                       ExtraButtonVisbility="Collapsed"
+                                                                             
+                                       SectionVisibility="Collapsed"
+                                       />
+        </DataTemplate>
+        <DataTemplate                                       x:Key="RankItemTemplate">
+            <Grid x:ConnectionId='3' Background="{ThemeResource CardBackground}" CornerRadius="4" Padding="10,12,10,5"
+                  Width="300">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="1*" />
+                </Grid.RowDefinitions>
+                <TextBlock x:ConnectionId='4' Style="{StaticResource SmallTipTextStyle}" FontSize="13" Margin="0,0,0,10"
+                                                 FontWeight="Bold"/>
+                <ItemsControl x:ConnectionId='5' Grid.Row="1"                             
+                              ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate                           >
+                            <controls:DefaultVideoPanel x:ConnectionId='7'                       
+                                                                              
+                                                                            
+                                                        Background="{ThemeResource CardBackground}"
+                                                                                 
+                                                        SectionVisibility="Collapsed"
+                                                                                            
+                                                        Margin="0,0,0,8"                          />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:ConnectionId='18' Style="{StaticResource HeaderTextStyle}" x:Name="TitleBlock" Text="--" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" Grid.Column="1">
+                <widgets:AsyncButton x:ConnectionId='19' Style="{StaticResource PrimaryAsyncButtonStyle}" Icon="&#xE926;" Text="索引" Margin="10,0,0,0"
+                                     x:Name="IndexButton"                           Padding="10,3,10,6"/>
+                <widgets:AsyncButton x:ConnectionId='20' Style="{StaticResource SecondaryAsyncButtonStyle}" Icon="&#xEA3B;" Text="我的追番" Margin="10,0,0,0"
+                                     x:Name="MyFavoriteButton"                               />
+                <widgets:AsyncButton x:ConnectionId='21' Style="{StaticResource DefaultAsyncButtonStyle}" Icon="&#xEA3B;" Text="时间表" Margin="10,0,0,0"
+                                     x:Name="TimelineButton"                             />
+                <widgets:AsyncButton x:ConnectionId='22' Style="{StaticResource DefaultAsyncButtonStyle}" Icon="&#xE963;" Text="查看子区" Margin="10,0,0,0"
+                                     x:Name="SubRegionButton"                              />
+            </StackPanel>
+        </Grid>
+        <controls:HorizontalScrollSectionPanel x:ConnectionId='14' Title="事件" HoldText="事件暂无数据" x:Name="BannerContainer"                                        
+                                                                                 ItemTemplate="{StaticResource BannerItemTemplate}"
+                                            Grid.Row="1" Margin="0,20,0,0"/>
+        <controls:HorizontalScrollSectionPanel x:ConnectionId='15' Title="热播" HoldText="暂无热播" x:Name="HotContainer"                                     
+                                                                                      ItemTemplate="{StaticResource VideoCardItemTemplate}"
+                                                   Grid.Row="2" Margin="0,20,0,0" RefreshButtonVisibility="Visible"                                                     />
+        <controls:HorizontalScrollSectionPanel x:ConnectionId='16' Title="榜单" HoldText="获取榜单数据失败" x:Name="RankContainer"                                      
+                                            ItemTemplate="{StaticResource RankItemTemplate}" IsItemClickEnabled="False"
+                                            Grid.Row="3" Margin="0,20,0,0"/>
+        <muxc:ProgressBar x:ConnectionId='17' x:Name="LoadingBar" VerticalAlignment="Top" Style="{StaticResource MuxcProgressBarStyle}"
+                     Grid.Row="1"/>
+    </Grid>
+</Page>
+

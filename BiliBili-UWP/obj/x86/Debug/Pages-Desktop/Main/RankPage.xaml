@@ -1,0 +1,64 @@
+﻿<Page x:ConnectionId='1'
+    x:Class="BiliBili_UWP.Pages.Main.RankPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BiliBili_UWP.Pages.Main"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:bilibili="using:BiliBili_Lib.Models.BiliBili"
+    xmlns:controls="using:BiliBili_UWP.Components.Controls"
+    xmlns:widgets="using:BiliBili_UWP.Components.Widgets"
+    xmlns:ext="using:BiliBili_Controls.Extensions"
+    xmlns:adaptivegridview="using:BiliBili_Controls.AdaptiveGridView"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:controls1="using:Microsoft.Toolkit.Uwp.UI.Controls"
+                        
+    mc:Ignorable="d">
+    <Page.Resources>
+        <DataTemplate                                x:Key="RankItemTemplate">
+            <controls:DefaultVideoCard x:ConnectionId='3'                     
+                                                                   
+                                                                           
+                                                             
+                                                                                   
+                                                                                                                         
+                                       SecondSectionIcon="&#xEA35;"
+                                                                                                                                  
+                                       />
+        </DataTemplate>
+    </Page.Resources>
+    <Grid x:ConnectionId='4' x:Name="PageContainer">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:ConnectionId='5' Style="{StaticResource HeaderTextStyle}" x:Name="TitleBlock" Text="排行榜" VerticalAlignment="Center"/>
+        <ListView x:ConnectionId='6' Grid.Row="1" Margin="0,20,0,10" ItemTemplate="{StaticResource RegionItemTemplate}"
+                  Style="{StaticResource BasicListView}"                                        
+                  ItemsPanel="{StaticResource HorizontalListViewItemsPanel}" Padding="-10,0,0,10"
+                  IsItemClickEnabled="True" x:Name="RegionListView"                                     
+                  ext:IndicatorService.Name="ItemSign" ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                  ext:IndicatorService.IsScaleEnabled="True" ScrollViewer.VerticalScrollMode="Disabled"/>
+        <Grid Grid.Row="2">
+            <adaptivegridview:AdaptiveGridView x:ConnectionId='7' x:Name="VideoGridView"
+                                        ItemTemplate="{StaticResource RankItemTemplate}"
+                                        IsItemClickEnabled="True"
+                                        DesiredWidth="220"
+                                                                           
+                                        Style="{StaticResource NoScrollGridView}"
+                                        ItemContainerStyle="{StaticResource TransparentGridViewItemContainerStyle}"
+                                        StretchContentForSingleRow="False"
+                                                                                
+                                                                                                         
+                                        />
+            <muxc:ProgressRing x:ConnectionId='8' Style="{StaticResource MuxcProgressRingStyle}" x:Name="LoadingRing"/>
+            <StackPanel x:ConnectionId='9' HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="NoDataContainer" Visibility="Collapsed">
+                <Image Source="ms-appx:///Assets/null.png" Width="100" HorizontalAlignment="Center"/>
+                <TextBlock Text="暂时无法获取到数据" Margin="0,10,0,0" HorizontalAlignment="Center" TextAlignment="Center"
+                           Style="{StaticResource SmallTipTextStyle}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
+

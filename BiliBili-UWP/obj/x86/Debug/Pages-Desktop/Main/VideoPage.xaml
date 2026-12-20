@@ -1,0 +1,290 @@
+﻿<Page x:ConnectionId='1'
+    x:Class="BiliBili_UWP.Pages.Main.VideoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BiliBili_UWP.Pages.Main"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:c="using:BiliBili_UWP.Models.UI.Others"
+    xmlns:widgets="using:BiliBili_UWP.Components.Widgets"
+    xmlns:controls="using:BiliBili_UWP.Components.Controls"
+    xmlns:video="using:BiliBili_Lib.Models.BiliBili.Video"
+    xmlns:controls1="using:Microsoft.Toolkit.Uwp.UI.Controls"
+    xmlns:bilibili="using:BiliBili_Lib.Models.BiliBili"
+                        
+    xmlns:adaptivegridview="using:BiliBili_Controls.AdaptiveGridView"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <DataTemplate                                 x:Key="RelatedVideoItemTemplate">
+            <controls:DefaultVideoCard x:ConnectionId='36'                     
+                                                             
+                                                                                                                
+                                                                
+                                                                                                                              
+                                                                                                                                  
+                                       Width="190"                       
+                                       />
+        </DataTemplate>
+        <DataTemplate                              x:Key="PartListItemTemplate">
+            <ListViewItem x:ConnectionId='33' x:Name="Container">
+                <Grid Background="{Binding ElementName=Container,Path=IsSelected,Converter={StaticResource SelectedColorConverter}}" CornerRadius="4" Padding="10">
+                    <TextBlock x:ConnectionId='34'                      Style="{StaticResource SmallTipTextStyle}" MaxLines="1"
+                               Foreground="{Binding ElementName=Container,Path=IsSelected,Converter={StaticResource SelectedColorConverter},ConverterParameter='Foreground'}"/>
+                </Grid>
+            </ListViewItem>
+        </DataTemplate>
+        <DataTemplate                              x:Key="PartGridItemTemplate">
+            <GridViewItem x:ConnectionId='30' x:Name="Container">
+                <Grid Background="{Binding ElementName=Container,Path=IsSelected,Converter={StaticResource SelectedColorConverter}}" CornerRadius="4" Padding="10"
+                      Width="180">
+                    <TextBlock x:ConnectionId='31'                      Style="{StaticResource SmallTipTextStyle}" MaxLines="1"                                       
+                               Foreground="{Binding ElementName=Container,Path=IsSelected,Converter={StaticResource SelectedColorConverter},ConverterParameter='Foreground'}"/>
+                </Grid>
+            </GridViewItem>
+        </DataTemplate>
+        <DataTemplate                             x:Key="TagItemTemplate">
+            <Border x:ConnectionId='27' Background="{ThemeResource SecondaryColorOpacity}" BorderBrush="{ThemeResource SecondaryColor}" Padding="8,5"
+                    CornerRadius="3">
+                <TextBlock x:ConnectionId='28'                          Style="{StaticResource SmallTipTextStyle}" FontSize="{CustomResource MiniFontSize}" Foreground="{ThemeResource SecondaryColorOver}"/>
+            </Border>
+        </DataTemplate>
+        <DataTemplate                          x:Key="StaffItemTemplate">
+            <Grid x:ConnectionId='22' Margin="10,10,10,0">
+                <StackPanel>
+                    <PersonPicture x:ConnectionId='24' Width="35" Height="35"                                Style="{StaticResource BasicPersonPictureStyle}"/>
+                    <TextBlock x:ConnectionId='25' Style="{StaticResource SmallTipTextStyle}" Foreground="{ThemeResource NormalTextColor}" FontSize="{CustomResource MiniFontSize}"
+                               HorizontalAlignment="Center" TextAlignment="Center" Margin="0,5,0,0"                     />
+                </StackPanel>
+                <Border BorderBrush="{ThemeResource PrimaryColor}" Background="{ThemeResource CardBackground}" BorderThickness="1"
+                            CornerRadius="2" Padding="5,3" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="15,-5,-20,0">
+                    <TextBlock x:ConnectionId='23'                       Style="{StaticResource SmallTipTextStyle}" Foreground="{ThemeResource PrimaryColor}"
+                                   FontSize="{CustomResource MiniFontSize}"/>
+                </Border>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate                                x:Key="PlayListItemTemplate">
+            <ListViewItem x:ConnectionId='19' x:Name="Container">
+                <Grid BorderBrush="{Binding ElementName=Container,Path=IsSelected,Converter={StaticResource SelectedColorConverter}}" CornerRadius="4"
+                      BorderThickness="2" Background="{ThemeResource CardBackground}" Padding="5">
+                    <controls:DefaultVideoPanel x:ConnectionId='20'                                            
+                                                                               SectionVisibility="Collapsed"
+                                                Width="280"                                                                          />
+                </Grid>
+            </ListViewItem>
+        </DataTemplate>
+        <Flyout x:ConnectionId='2' FlyoutPresenterStyle="{StaticResource BasicFlyoutStyle}" x:Name="CoinFlyout">
+            <StackPanel Padding="10">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:ConnectionId='16' Style="{StaticResource DefaultCircleButtonStyle}" Tag="1"
+                        Content="1" FontFamily="{CustomResource Basic}" FontWeight="Bold" FontSize="{CustomResource LargeFontSize}"                              />
+                    <Button x:ConnectionId='17' Style="{StaticResource DefaultCircleButtonStyle}" Tag="2"
+                        Content="2" FontFamily="{CustomResource Basic}" FontWeight="Bold" FontSize="{CustomResource LargeFontSize}" Margin="15,0,0,0"                              />
+                </StackPanel>
+                <CheckBox x:ConnectionId='15' Style="{StaticResource BasicCheckBoxStyle}" Content="同时点赞内容" IsChecked="True" x:Name="SelectLikeCheckBox"
+                          HorizontalAlignment="Left" Margin="0,5,0,0" FontSize="{CustomResource SmallFontSize}"/>
+            </StackPanel>
+        </Flyout>
+        <Flyout x:ConnectionId='3' FlyoutPresenterStyle="{StaticResource NoPaddingFlyoutStyle}" x:Name="FavoriteFlyout">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SmallTipTextStyle}" Text="选择收藏夹" Margin="10" FontSize="{CustomResource SmallFontSize}" FontWeight="Bold"/>
+                <ProgressBar x:ConnectionId='7' HorizontalAlignment="Stretch" Foreground="{ThemeResource PrimaryColor}"
+                             IsIndeterminate="True" x:Name="FavoriteProgressBar" Visibility="Collapsed"/>
+                <StackPanel x:ConnectionId='8' x:Name="FavoriteContainer">
+                    <ListView x:ConnectionId='9' Style="{StaticResource BasicListView}" ItemContainerStyle="{StaticResource BasicListViewContainerStyle}"
+                          SelectionMode="Multiple" IsItemClickEnabled="True" x:Name="FavoriteListView" MaxHeight="300" Width="300">
+                        <ListView.ItemTemplate>
+                            <DataTemplate                                   >
+                                <ListViewItem x:ConnectionId='12'                                                                            >
+                                    <StackPanel Padding="5,8" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource LineColor}">
+                                        <TextBlock x:ConnectionId='13'                       Style="{StaticResource CaptionTextStyle}" FontSize="{CustomResource SmallFontSize}" FontWeight="Bold"/>
+                                        <TextBlock Style="{StaticResource SmallTipTextStyle}" FontSize="{CustomResource MiniFontSize}" Margin="0,5,0,0">
+                                        <Run x:ConnectionId='14'                            />
+                                        <Run Text="个内容"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </ListViewItem>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <widgets:AsyncButton x:ConnectionId='10' HorizontalAlignment="Stretch" Margin="5" Style="{StaticResource PrimaryAsyncButtonStyle}"
+                                     Icon="&#xE930;" Text="确认" x:Name="FavoriteSureButton"                                 />
+                </StackPanel>
+            </StackPanel>
+        </Flyout>
+        <Flyout x:ConnectionId='4' FlyoutPresenterStyle="{StaticResource NoPaddingFlyoutStyle}" x:Name="ShareFlyout" Placement="Top">
+            <StackPanel Orientation="Horizontal" Padding="10">
+                <Button x:ConnectionId='5' Style="{StaticResource TransparentButtonStyle}" HorizontalAlignment="Stretch"
+                        x:Name="ShareDynamicButton" VerticalAlignment="Center"                                 >
+                    <StackPanel>
+                        <TextBlock Text="&#xEA30;" FontSize="{CustomResource SubFontSize}"
+                                   FontFamily="{StaticResource Icon}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="动态" Margin="0,10,0,0" HorizontalAlignment="Center" TextAlignment="Center"
+                                   Style="{StaticResource SmallTipTextStyle}"/>
+                    </StackPanel>
+                </Button>
+                <Button x:ConnectionId='6' Style="{StaticResource TransparentButtonStyle}" HorizontalAlignment="Stretch" Margin="10,0,0,0"
+                        x:Name="ShareDataButton" Grid.Column="1" VerticalAlignment="Center"                              >
+                    <StackPanel>
+                        <TextBlock Text="&#xE9D5;" FontSize="{CustomResource SubFontSize}"
+                                   FontFamily="{StaticResource Icon}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="分享" Margin="0,10,0,0" HorizontalAlignment="Center" TextAlignment="Center"
+                                   Style="{StaticResource SmallTipTextStyle}"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Flyout>
+    </Page.Resources>
+    <Grid>
+        <Grid x:ConnectionId='37' Height="400" HorizontalAlignment="Stretch" Background="{ThemeResource PageBackground}"
+              x:Name="VideoHolder"/>
+        <Grid x:ConnectionId='38' x:Name="PageContainer" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid x:ConnectionId='43' MaxHeight="500" x:Name="VideoContainer">
+                <controls:VideoPlayer x:ConnectionId='71' x:Name="VideoPlayer"                                                  
+                                  CinemaButtonVisibility="Visible"                                          
+                                                                                           
+                                                                                       
+                                                                                                             
+                                                                                                                                             />
+            </Grid>
+            <Grid Grid.Row="1" Padding="0,10,20,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Margin="0,10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock x:ConnectionId='65' Style="{StaticResource TitleTextStyle}" x:Name="TitleBlock" FontSize="20" Foreground="{ThemeResource ImportantTextColor}"
+                               MaxLines="2" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                        <TextBlock x:ConnectionId='66' Style="{StaticResource SmallTipTextStyle}" FontSize="{CustomResource MiniFontSize}" x:Name="DateBlock"
+                                Margin="0,10,0,0" Grid.Row="1"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0" Grid.Row="2">
+                            <widgets:IconTextBlock x:ConnectionId='67' Icon="&#xEA32;" GutterWidth="5" FontSize="{CustomResource SmallFontSize}" IconForeground="{ThemeResource TipTextColor}" x:Name="PlayCountBlock"/>
+                            <widgets:IconTextBlock x:ConnectionId='68' Icon="&#xEA35;" GutterWidth="5" Margin="15,0,0,0" FontSize="{CustomResource SmallFontSize}" IconForeground="{ThemeResource TipTextColor}" x:Name="DanmukuCountBlock"/>
+                            <widgets:IconTextBlock x:ConnectionId='69' Icon="bv" IsTextSelectionEnabled="True" GutterWidth="5" Margin="15,0,0,0" FontSize="{CustomResource SmallFontSize}" IconForeground="{ThemeResource TipTextColor}" x:Name="BVBlock"/>
+                            <widgets:IconTextBlock x:ConnectionId='70' Icon="av" IsTextSelectionEnabled="True" GutterWidth="5" Margin="15,0,0,0" FontSize="{CustomResource SmallFontSize}" IconForeground="{ThemeResource TipTextColor}" x:Name="AVBlock"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                        <StackPanel Orientation="Horizontal">
+                            <widgets:CheckButton x:ConnectionId='61' Icon="&#xE9F0;" x:Name="LikeButton"                                                />
+                            <widgets:CheckButton x:ConnectionId='62' Margin="15,0,0,0" Icon="&#xEA45;" x:Name="CoinButton"                          FlyoutBase.AttachedFlyout="{StaticResource CoinFlyout}"/>
+                            <widgets:CheckButton x:ConnectionId='63' Margin="15,0,0,0" Icon="&#xE9E5;" x:Name="FavoriteButton"                              FlyoutBase.AttachedFlyout="{StaticResource FavoriteFlyout}"/>
+                            <widgets:CheckButton x:ConnectionId='64' Margin="15,0,0,0" Icon="&#xEA44;" x:Name="RepostButton" FlyoutBase.AttachedFlyout="{StaticResource ShareFlyout}"                           />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right">
+                            <ToggleSwitch x:ConnectionId='59' x:Name="AutoLoopSwitch" Style="{StaticResource BasicToggleSwitchStyle}" VerticalAlignment="Center"
+                                      OnContent="洗脑循环" OffContent="洗脑循环"                                  FontSize="{CustomResource SmallFontSize}"/>
+                            <widgets:AsyncButton x:ConnectionId='60' Icon="&#xE99E;" Style="{StaticResource SecondaryAsyncButtonStyle}" x:Name="CommentButton" ToolTipService.ToolTip="评论"                            
+                                          />
+                        </StackPanel>
+
+                    </StackPanel>
+                </Grid>
+                <StackPanel x:ConnectionId='44' Grid.Row="1" HorizontalAlignment="Stretch" x:Name="PartContainer">
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,10">
+                        <ToggleButton x:ConnectionId='57' Style="{StaticResource BasicToggleButton}" FontFamily="{StaticResource Icon}"
+                                  Content="&#xE9A8;" x:Name="SingleRowButton" IsChecked="True"                                Tag="row"/>
+                        <ToggleButton x:ConnectionId='58' Style="{StaticResource BasicToggleButton}" FontFamily="{StaticResource Icon}"
+                                  Content="&#xE97D;" x:Name="GridViewButton"                                Tag="grid"/>
+                    </StackPanel>
+                    <ListView x:ConnectionId='55' ItemTemplate="{StaticResource PartListItemTemplate}"                                           
+                      IsItemClickEnabled="True" ItemsPanel="{StaticResource HorizontalListViewItemsPanel}"
+                      Padding="0,0,0,5" Style="{StaticResource BasicListView}" ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      x:Name="PartListView"                                    ScrollViewer.VerticalScrollMode="Disabled"/>
+                    <GridView x:ConnectionId='56' ItemTemplate="{StaticResource PartGridItemTemplate}"                                            
+                          ItemContainerStyle="{StaticResource TransparentGridViewItemContainerStyle}"
+                          Style="{StaticResource BasicGridView}" Visibility="Collapsed" MaxHeight="400"
+                          IsItemClickEnabled="True"                                    HorizontalAlignment="Left"
+                          x:Name="PartGridView" ScrollViewer.HorizontalScrollMode="Disabled"/>
+                </StackPanel>
+                <Grid Grid.Row="2" Margin="0,10,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <widgets:TrimTextBlock x:ConnectionId='53' x:Name="DescriptionBlock" FontSize="{CustomResource SmallFontSize}" Foreground="{ThemeResource TipTextColor}"
+                                       />
+                    <ListView x:ConnectionId='54' ItemTemplate="{StaticResource TagItemTemplate}"                                      Height="30"
+                      IsItemClickEnabled="True" ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource BasicListView}" Padding="0,0,0,5" Margin="0,5,0,0" ItemsPanel="{StaticResource HorizontalListViewItemsPanel}"
+                      x:Name="TagListView"                                    Grid.Row="1" ScrollViewer.VerticalScrollMode="Disabled"/>
+                </Grid>
+                <Grid Grid.Row="3" Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel x:ConnectionId='47' Orientation="Horizontal" x:Name="SingleUserContainer"                                    >
+                        <PersonPicture x:ConnectionId='51' x:Name="UPAvatar" Width="35" Height="35" VerticalAlignment="Center" Style="{StaticResource BasicPersonPictureStyle}"/>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="15,0,0,0">
+                            <TextBlock x:ConnectionId='52' x:Name="UPNameBlock" Style="{StaticResource SmallTipTextStyle}" Foreground="{ThemeResource ImportantTextColor}"/>
+                            <TextBlock FontFamily="{StaticResource Icon}" Text="&#xEA31;" Foreground="{ThemeResource TipTextColor}" FontSize="{CustomResource SmallFontSize}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Grid x:ConnectionId='48' x:Name="StaffContainer" Visibility="Collapsed">
+                        <ListView x:ConnectionId='50' ItemTemplate="{StaticResource StaffItemTemplate}"                                       
+                      IsItemClickEnabled="True" ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource BasicListView}" Padding="0,0,0,5" ItemsPanel="{StaticResource HorizontalListViewItemsPanel}"
+                      x:Name="StaffListView"                                    />
+                    </Grid>
+                    <widgets:AsyncButton x:ConnectionId='49' x:Name="FollowButton" Style="{StaticResource PrimaryAsyncButtonStyle}" Text="关注" Grid.Column="1" Margin="10,0,0,0"
+                                     VerticalAlignment="Center"                           />
+                </Grid>
+                <Grid Grid.Row="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel BorderBrush="{ThemeResource LineColor}" BorderThickness="0,1,0,0" Margin="0,25"/>
+                    <controls:HorizontalScrollSectionPanel x:ConnectionId='45' Title="播放列表"                                             x:Name="PlayListContainer"
+                                                       ItemTemplate="{StaticResource PlayListItemTemplate}"                                        
+                                                       HoldText="播放列表内木有视频" Grid.Row="1" Margin="0,0,0,20"/>
+                    <controls:HorizontalScrollSectionPanel x:ConnectionId='46' Title="相关视频"                                          x:Name="RelateVideoContainer"
+                                                       ItemTemplate="{StaticResource RelatedVideoItemTemplate}"                                           
+                                                       HoldText="查询不到相关视频" Grid.Row="2"/>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Grid x:ConnectionId='39' x:Name="LoadErrorContainer" Visibility="Collapsed" Background="{ThemeResource PageBackground}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" Margin="20">
+                <Image Source="ms-appx:///Assets/null.png" Width="100" HorizontalAlignment="Center"/>
+                <TextBlock Text="获取视频信息失败" Style="{StaticResource HeaderTextStyle}"
+                           HorizontalAlignment="Center" TextAlignment="Center" Margin="0,12,0,0"/>
+                <TextBlock x:ConnectionId='40' x:Name="LoadErrorMessageBlock" Style="{StaticResource TipWrapTextStyle}"
+                           TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
+                           Margin="0,10,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+                    <Button x:ConnectionId='41' Style="{StaticResource DefaultButtonStyle}" Content="重试"
+                                                         />
+                    <Button x:ConnectionId='42' Style="{StaticResource DefaultButtonStyle}" Content="复制错误信息"
+                            Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                            Foreground="White" BorderBrush="{ThemeResource SystemControlBackgroundAccentBrush}"
+                            Margin="12,0,0,0"                                  />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+
+</Page>
+

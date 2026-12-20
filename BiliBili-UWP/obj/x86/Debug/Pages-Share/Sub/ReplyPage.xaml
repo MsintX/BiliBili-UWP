@@ -1,0 +1,58 @@
+﻿<Page x:ConnectionId='1'
+    x:Class="BiliBili_UWP.Pages_Share.Sub.ReplyPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BiliBili_UWP.Pages_Share.Sub"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:BiliBili_UWP.Models.UI"
+    xmlns:widgets="using:BiliBili_UWP.Components.Widgets"
+    xmlns:bilibili="using:BiliBili_Lib.Models.BiliBili"
+    xmlns:controls="using:BiliBili_UWP.Components.Controls" xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <DataTemplate                          x:Key="SortItemTemplate">
+            <widgets:IconTextBlock x:ConnectionId='6'                                           IconForeground="{ThemeResource PrimaryColor}"
+                                   FontSize="{CustomResource SmallFontSize}"/>
+        </DataTemplate>
+        <DataTemplate                             x:Key="ReplyItemTemplate">
+            <Grid Padding="10" BorderBrush="{ThemeResource LineColor}" BorderThickness="0,0,0,1">
+                <controls:ReplyMainBlock x:ConnectionId='4' Data="{Binding}"                                                       />
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="1*" />
+        </Grid.RowDefinitions>
+        <controls:ReplyTextBox x:ConnectionId='7'                                    x:Name="ReplyTextBox"/>
+        <ComboBox x:ConnectionId='8' Style="{StaticResource BasicComboBoxStyle}" ItemContainerStyle="{StaticResource BasicComboBoxItemContainerStyle}"
+                  HorizontalAlignment="Stretch" ItemTemplate="{StaticResource SortItemTemplate}" Margin="0,10,0,0" Grid.Row="1"
+                                                          x:Name="SortComboBox"                                                 />
+        <ScrollViewer x:ConnectionId='9' Style="{StaticResource BasicScrollViewer}" Grid.Row="2" Margin="0,15,0,0"
+                                                            >
+            <StackPanel>
+                <Grid x:ConnectionId='11' Padding="10" BorderBrush="{ThemeResource LineColor}" BorderThickness="0,0,0,1"
+                       Visibility="Collapsed" x:Name="TopReplyContainer">
+                    <controls:ReplyMainBlock x:ConnectionId='15' x:Name="TopReplyControl" TopBadgeVisibility="Visible"/>
+                </Grid>
+                <Grid>
+                    <ListView x:ConnectionId='12' ItemTemplate="{StaticResource ReplyItemTemplate}"
+                                                            
+                      SelectionMode="None"
+                      ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource NoScrollListView}"
+                      x:Name="ReplyListView"/>
+                    <TextBlock x:ConnectionId='13' Style="{StaticResource TipTextStyle}" Text="暂无评论" FontWeight="Bold"
+                           x:Name="HolderText" Visibility="Collapsed" VerticalAlignment="Top"/>
+                    <ProgressBar x:ConnectionId='14' VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Foreground="{ThemeResource PrimaryColor}"
+                             IsIndeterminate="True" Visibility="Collapsed" x:Name="LoadingBar"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        <muxc:ProgressRing x:ConnectionId='10' x:Name="LoadingRing" Style="{StaticResource MuxcProgressRingStyle}" Grid.Row="2"/>
+    </Grid>
+</Page>
+

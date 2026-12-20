@@ -1,0 +1,72 @@
+﻿<Page x:ConnectionId='1'
+    x:Class="BiliBili_UWP.Pages.Main.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BiliBili_UWP.Pages.Main"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:widgets="using:BiliBili_UWP.Components.Widgets"
+    xmlns:ada="using:BiliBili_Controls.AdaptiveGridView"
+    xmlns:bilibili="using:BiliBili_Lib.Models.BiliBili.Video"
+    xmlns:controls="using:BiliBili_UWP.Components.Controls" xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+                        
+    mc:Ignorable="d">
+    <Page.Resources>
+        <DataTemplate                                   x:Key="VideoItemTemplate">
+            <controls:DefaultVideoCard x:ConnectionId='3'                     
+                                                                                    
+                                                                                                                
+                                                                
+                                                                                                                              
+                                                                                                                                  
+                                       >
+                <controls:DefaultVideoCard.ExtraFlyout>
+                    <CommandBarFlyout>
+                        <CommandBarFlyout.SecondaryCommands>
+                            <AppBarButton x:ConnectionId='4' Label="删除该记录"                                            >
+                                <AppBarButton.Icon>
+                                    <FontIcon FontFamily="{StaticResource Icon}" Glyph="&#xE9F5;"/>
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                        </CommandBarFlyout.SecondaryCommands>
+                    </CommandBarFlyout>
+                </controls:DefaultVideoCard.ExtraFlyout>
+            </controls:DefaultVideoCard>
+        </DataTemplate>
+    </Page.Resources>
+    <Grid x:ConnectionId='5' x:Name="PageContainer" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource HeaderTextStyle}" Text="历史记录" VerticalAlignment="Center"/>
+            <widgets:AsyncButton x:ConnectionId='9' Icon="&#xE9F5;" Text="清空记录" x:Name="ClearButton" FontSize="{CustomResource SmallFontSize}" BorderThickness="1"
+                                 Style="{StaticResource DefaultAsyncButtonStyle}" BorderBrush="{ThemeResource LineColor}" Grid.Column="1"
+                                                            Margin="20,0,0,0"/>
+        </Grid>
+        <Grid Grid.Row="1">
+            <ada:AdaptiveGridView x:ConnectionId='7' x:Name="HistoryVideoView"
+                          DesiredWidth="215"
+                          StretchContentForSingleRow="False"
+                          ItemTemplate="{StaticResource VideoItemTemplate}"
+                          ItemContainerStyle="{StaticResource TransparentGridViewItemContainerStyle}"
+                          Style="{StaticResource NoScrollGridView}"
+                          SelectionMode="None" IsItemClickEnabled="True"
+                                                                
+                                                                  
+                                                                                              
+                          />
+            <TextBlock x:ConnectionId='8' Style="{StaticResource TipTextStyle}" Text="暂无视频观看历史记录" FontWeight="Bold" VerticalAlignment="Center"
+                           x:Name="HolderText" Visibility="Collapsed"/>
+        </Grid>
+
+        <muxc:ProgressBar x:ConnectionId='6' Style="{StaticResource MuxcProgressBarStyle}" Grid.Row="2"
+                             x:Name="VideoLoadingBar" VerticalAlignment="Bottom"/>
+    </Grid>
+</Page>
+

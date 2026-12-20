@@ -1,0 +1,1364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Machine>DESKTOP-850VA8S</Machine>
+    <WindowsUser>MsintX</WindowsUser>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetOsVersion>10.0</TargetOsVersion>
+    <TargetOsDescription>Windows 10.0</TargetOsDescription>
+    <SolutionConfiguration>Debug|x86</SolutionConfiguration>
+    <PackageArchitecture>x86</PackageArchitecture>
+    <PackageIdentityName>f3e42c1a-303e-47c7-8e3d-d37473c0ec73</PackageIdentityName>
+    <PackageIdentityPublisher>CN=初见区MsintX</PackageIdentityPublisher>
+    <IntermediateOutputPath>E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\obj\x86\Debug\</IntermediateOutputPath>
+    <RemoteDeploymentType></RemoteDeploymentType>
+    <PackageRegistrationPath></PackageRegistrationPath>
+    <RemoveNonLayoutFiles>true</RemoveNonLayoutFiles>
+    <DeployOptionalPackages>false</DeployOptionalPackages>
+    <WindowsSdkPath>C:\Program Files %28x86%29\Windows Kits\10\</WindowsSdkPath>
+    <LayoutDir>E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\AppX</LayoutDir>
+    <RegisteredManifestChecksum>AD04680B2FD18EDC712454A7911D854CBD8F71BED2199D397C07A1E2B621B7FE</RegisteredManifestChecksum>
+    <RegisteredPackageMoniker>60520B029E250.4264454043325_1.4.0.0_x86__yxyj0cdww7kpj</RegisteredPackageMoniker>
+    <RegisteredUserModeAppID>60520B029E250.4264454043325_yxyj0cdww7kpj!App</RegisteredUserModeAppID>
+    <RegisteredPackageID>60520B029E250.4264454043325</RegisteredPackageID>
+    <RegisteredPackagePublisher>CN=初见区MsintX</RegisteredPackagePublisher>
+    <RegisteredVersion>1.4.0.0</RegisteredVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AppXManifest Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Core\AppxManifest.xml">
+      <PackagePath>AppxManifest.xml</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-20T05:46:07.602</Modified>
+    </AppXManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\BiliBili-UWP.exe">
+      <PackagePath>entrypoint\BiliBili-UWP.exe</PackagePath>
+      <Modified>2026-12-20T05:46:06.854</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.web.webview2\1.0.2849.39\build\..\runtimes\win-x86\native_uap\Microsoft.Web.WebView2.Core.dll">
+      <PackagePath>Microsoft.Web.WebView2.Core.dll</PackagePath>
+      <Modified>2024-10-14T09:01:38.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\colorcode.core\2.0.6\lib\netstandard1.4\ColorCode.Core.dll">
+      <PackagePath>ColorCode.Core.dll</PackagePath>
+      <Modified>2018-10-05T23:30:08.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\colorcode.uwp\2.0.6\lib\uap10.0\ColorCode.UWP.dll">
+      <PackagePath>ColorCode.UWP.dll</PackagePath>
+      <Modified>2018-10-05T23:30:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\hn.controls.imageex.core\1.0.29\lib\netstandard2.0\HN.Controls.ImageEx.Core.dll">
+      <PackagePath>HN.Controls.ImageEx.Core.dll</PackagePath>
+      <Modified>2020-04-26T02:07:22.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\hn.controls.imageex.uwp\1.0.29\lib\uap10.0.17763\HN.Controls.ImageEx.Uwp.dll">
+      <PackagePath>HN.Controls.ImageEx.Uwp.dll</PackagePath>
+      <Modified>2020-04-26T02:07:42.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\htmlagilitypack\1.11.24\lib\uap10.0\HtmlAgilityPack.dll">
+      <PackagePath>HtmlAgilityPack.dll</PackagePath>
+      <Modified>2020-05-30T18:58:14.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\metrolog\1.0.1\lib\win81\MetroLog.dll">
+      <PackagePath>MetroLog.dll</PackagePath>
+      <Modified>2016-02-03T14:02:10.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.bcl.asyncinterfaces\1.1.0\lib\netstandard2.0\Microsoft.Bcl.AsyncInterfaces.dll">
+      <PackagePath>Microsoft.Bcl.AsyncInterfaces.dll</PackagePath>
+      <Modified>2019-11-15T08:36:44.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.configuration\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Configuration.dll">
+      <PackagePath>Microsoft.Extensions.Configuration.dll</PackagePath>
+      <Modified>2020-02-28T23:29:52.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.configuration.abstractions\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll">
+      <PackagePath>Microsoft.Extensions.Configuration.Abstractions.dll</PackagePath>
+      <Modified>2020-02-28T23:29:22.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.configuration.binder\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Configuration.Binder.dll">
+      <PackagePath>Microsoft.Extensions.Configuration.Binder.dll</PackagePath>
+      <Modified>2020-02-28T23:29:48.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.dependencyinjection\3.1.3\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.dll">
+      <PackagePath>Microsoft.Extensions.DependencyInjection.dll</PackagePath>
+      <Modified>2020-02-28T23:31:42.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.dependencyinjection.abstractions\3.1.3\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll">
+      <PackagePath>Microsoft.Extensions.DependencyInjection.Abstractions.dll</PackagePath>
+      <Modified>2020-02-28T23:29:30.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.http\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Http.dll">
+      <PackagePath>Microsoft.Extensions.Http.dll</PackagePath>
+      <Modified>2020-02-28T23:31:52.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.logging\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Logging.dll">
+      <PackagePath>Microsoft.Extensions.Logging.dll</PackagePath>
+      <Modified>2020-02-28T23:30:02.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.logging.abstractions\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Logging.Abstractions.dll">
+      <PackagePath>Microsoft.Extensions.Logging.Abstractions.dll</PackagePath>
+      <Modified>2020-02-28T23:30:04.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.options\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Options.dll">
+      <PackagePath>Microsoft.Extensions.Options.dll</PackagePath>
+      <Modified>2020-02-28T23:29:24.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.extensions.primitives\3.1.3\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll">
+      <PackagePath>Microsoft.Extensions.Primitives.dll</PackagePath>
+      <Modified>2020-02-28T23:29:32.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit\6.1.0\lib\netstandard2.0\Microsoft.Toolkit.dll">
+      <PackagePath>Microsoft.Toolkit.dll</PackagePath>
+      <Modified>2020-06-13T07:11:12.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.parsers\6.0.0\lib\netstandard2.0\Microsoft.Toolkit.Parsers.dll">
+      <PackagePath>Microsoft.Toolkit.Parsers.dll</PackagePath>
+      <Modified>2019-11-13T02:36:02.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.uwp\6.1.0\lib\uap10.0.16299\Microsoft.Toolkit.Uwp.dll">
+      <PackagePath>Microsoft.Toolkit.Uwp.dll</PackagePath>
+      <Modified>2020-06-13T07:11:22.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.uwp.connectivity\6.1.0\lib\uap10.0.16299\Microsoft.Toolkit.Uwp.Connectivity.dll">
+      <PackagePath>Microsoft.Toolkit.Uwp.Connectivity.dll</PackagePath>
+      <Modified>2020-06-13T07:11:24.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.uwp.notifications\6.0.0\lib\uap10.0\Microsoft.Toolkit.Uwp.Notifications.dll">
+      <PackagePath>Microsoft.Toolkit.Uwp.Notifications.dll</PackagePath>
+      <Modified>2019-11-13T02:36:20.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.uwp.ui\6.1.0\lib\uap10.0.16299\Microsoft.Toolkit.Uwp.UI.dll">
+      <PackagePath>Microsoft.Toolkit.Uwp.UI.dll</PackagePath>
+      <Modified>2020-06-13T07:11:44.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.uwp.ui.animations\6.1.0\lib\uap10.0.16299\Microsoft.Toolkit.Uwp.UI.Animations.dll">
+      <PackagePath>Microsoft.Toolkit.Uwp.UI.Animations.dll</PackagePath>
+      <Modified>2020-06-13T07:11:46.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.uwp.ui.controls\6.0.0\lib\uap10.0.16299\Microsoft.Toolkit.Uwp.UI.Controls.dll">
+      <PackagePath>Microsoft.Toolkit.Uwp.UI.Controls.dll</PackagePath>
+      <Modified>2019-11-13T02:36:34.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.web.webview2\1.0.2849.39\runtimes\win-x86\native\WebView2Loader.dll">
+      <PackagePath>WebView2Loader.dll</PackagePath>
+      <Modified>2024-10-14T09:02:02.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.xaml.behaviors.uwp.managed\2.0.1\lib\uap10.0\Microsoft.Xaml.Interactions.dll">
+      <PackagePath>Microsoft.Xaml.Interactions.dll</PackagePath>
+      <Modified>2019-04-27T01:06:58.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.xaml.behaviors.uwp.managed\2.0.1\lib\uap10.0\Microsoft.Xaml.Interactivity.dll">
+      <PackagePath>Microsoft.Xaml.Interactivity.dll</PackagePath>
+      <Modified>2019-04-27T01:06:08.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\newtonsoft.json\13.0.1\lib\netstandard2.0\Newtonsoft.Json.dll">
+      <PackagePath>Newtonsoft.Json.dll</PackagePath>
+      <Modified>2021-03-17T20:03:36.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.asyncex.context\5.0.0\lib\netstandard2.0\Nito.AsyncEx.Context.dll">
+      <PackagePath>Nito.AsyncEx.Context.dll</PackagePath>
+      <Modified>2019-04-02T02:21:06.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.asyncex.coordination\5.0.0\lib\netstandard2.0\Nito.AsyncEx.Coordination.dll">
+      <PackagePath>Nito.AsyncEx.Coordination.dll</PackagePath>
+      <Modified>2019-04-02T02:21:08.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.asyncex.interop.waithandles\5.0.0\lib\netstandard2.0\Nito.AsyncEx.Interop.WaitHandles.dll">
+      <PackagePath>Nito.AsyncEx.Interop.WaitHandles.dll</PackagePath>
+      <Modified>2019-04-02T02:21:08.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.asyncex.oop\5.0.0\lib\netstandard2.0\Nito.AsyncEx.Oop.dll">
+      <PackagePath>Nito.AsyncEx.Oop.dll</PackagePath>
+      <Modified>2019-04-02T02:21:10.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.asyncex.tasks\5.0.0\lib\netstandard2.0\Nito.AsyncEx.Tasks.dll">
+      <PackagePath>Nito.AsyncEx.Tasks.dll</PackagePath>
+      <Modified>2019-04-02T02:21:06.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.cancellation\1.0.5\lib\netstandard2.0\Nito.Cancellation.dll">
+      <PackagePath>Nito.Cancellation.dll</PackagePath>
+      <Modified>2017-09-09T07:57:54.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.collections.deque\1.0.4\lib\netstandard2.0\Nito.Collections.Deque.dll">
+      <PackagePath>Nito.Collections.Deque.dll</PackagePath>
+      <Modified>2017-09-09T07:54:00.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nito.disposables\2.0.0\lib\netstandard2.0\Nito.Disposables.dll">
+      <PackagePath>Nito.Disposables.dll</PackagePath>
+      <Modified>2018-06-02T01:15:24.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nsdanmaku\1.5.1\runtimes\win10-x86\lib\uap10.0\NSDanmaku.dll">
+      <PackagePath>NSDanmaku.dll</PackagePath>
+      <Modified>2020-05-16T16:50:48.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\polly\7.2.0\lib\netstandard2.0\Polly.dll">
+      <PackagePath>Polly.dll</PackagePath>
+      <Modified>2019-11-27T20:10:44.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\qrcoder\1.4.3\lib\netstandard2.0\QRCoder.dll">
+      <PackagePath>QRCoder.dll</PackagePath>
+      <Modified>2021-12-12T12:30:52.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\querystring.net\1.0.0\lib\dotnet\QueryString.NETCore.dll">
+      <PackagePath>QueryString.NETCore.dll</PackagePath>
+      <Modified>2015-09-11T13:10:08.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\richasy.font.uwp\1.0.5\lib\netcore50\Richasy-Font-UWP.dll">
+      <PackagePath>Richasy-Font-UWP.dll</PackagePath>
+      <Modified>2020-06-27T10:30:46.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\runtime.win10-x86.microsoft.netcore.universalwindowsplatform\6.2.10\runtimes\win10-x86\lib\uap10.0.15138\System.Runtime.dll">
+      <PackagePath>System.Runtime.dll</PackagePath>
+      <Modified>2020-02-27T19:16:04.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\CoreDemuxers.dll">
+      <PackagePath>CoreDemuxers.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\CoreMFSource.dll">
+      <PackagePath>CoreMFSource.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\MultipartStreamMatroska.dll">
+      <PackagePath>MultipartStreamMatroska.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\RtmpStream.dll">
+      <PackagePath>RtmpStream.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\SYEngine.dll">
+      <PackagePath>SYEngine.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\TransformFilter.dll">
+      <PackagePath>TransformFilter.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\WinhttpWrapper.dll">
+      <PackagePath>WinhttpWrapper.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\runtimes\win10-x86\native\ffcodecs.dll">
+      <PackagePath>ffcodecs.dll</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\system.drawing.common\5.0.3\lib\netstandard2.0\System.Drawing.Common.dll">
+      <PackagePath>System.Drawing.Common.dll</PackagePath>
+      <Modified>2021-01-19T20:29:18.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\system.reactive\4.4.1\lib\uap10.0.16299\System.Reactive.dll">
+      <PackagePath>System.Reactive.dll</PackagePath>
+      <Modified>2020-04-02T20:09:30.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\system.runtime.compilerservices.unsafe\5.0.0\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll">
+      <PackagePath>System.Runtime.CompilerServices.Unsafe.dll</PackagePath>
+      <Modified>2020-10-19T18:46:44.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\system.text.encoding.codepages\5.0.0\runtimes\win\lib\netstandard2.0\System.Text.Encoding.CodePages.dll">
+      <PackagePath>System.Text.Encoding.CodePages.dll</PackagePath>
+      <Modified>2020-10-19T18:47:26.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\weakly\2.8.1\lib\netstandard1.0\Weakly.dll">
+      <PackagePath>Weakly.dll</PackagePath>
+      <Modified>2017-08-26T11:55:36.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\win2d.uwp\1.25.0\runtimes\win10-x86\native\Microsoft.Graphics.Canvas.dll">
+      <PackagePath>Microsoft.Graphics.Canvas.dll</PackagePath>
+      <Modified>2020-04-02T19:44:36.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Controls\bin\Debug\BiliBili-Controls.dll">
+      <PackagePath>BiliBili-Controls.dll</PackagePath>
+      <Modified>2026-12-20T05:33:33.413</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Lib\bin\Debug\BiliBili-Lib.dll">
+      <PackagePath>BiliBili-Lib.dll</PackagePath>
+      <Modified>2026-12-20T05:34:57.813</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\metrolog\1.0.1\lib\win81\MetroLog.WinRT.winmd">
+      <PackagePath>MetroLog.WinRT.winmd</PackagePath>
+      <Modified>2016-02-03T14:02:10.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\syengine.uwp\1.0.7\lib\uap10.0\SYEngine.winmd">
+      <PackagePath>SYEngine.winmd</PackagePath>
+      <Modified>2018-03-18T10:28:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\win2d.uwp\1.25.0\lib\uap10.0\Microsoft.Graphics.Canvas.winmd">
+      <PackagePath>Microsoft.Graphics.Canvas.winmd</PackagePath>
+      <Modified>2020-04-02T19:44:36.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Notification\bin\Debug\BiliBili_Notification.winmd">
+      <PackagePath>BiliBili_Notification.winmd</PackagePath>
+      <Modified>2026-12-20T05:35:00.907</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Program Files %28x86%29\Windows Kits\10\bin\10.0.26100.0\XamlCompiler\Microsoft.UI.Xaml.Markup.winmd">
+      <PackagePath>Microsoft.UI.Xaml.Markup.winmd</PackagePath>
+      <Modified>2026-09-12T13:03:16.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.web.webview2\1.0.2849.39\lib\Microsoft.Web.WebView2.Core.winmd">
+      <PackagePath>Microsoft.Web.WebView2.Core.winmd</PackagePath>
+      <Modified>2024-10-14T09:02:02.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Controls\bin\Debug\BiliBili-Controls\BiliBili-Controls.xr.xml">
+      <PackagePath>BiliBili-Controls\BiliBili-Controls.xr.xml</PackagePath>
+      <Modified>2026-12-19T13:50:37.711</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\hn.controls.imageex.uwp\1.0.29\lib\uap10.0.17763\HN.Controls.ImageEx.Uwp\HN.Controls.ImageEx.Uwp.xr.xml">
+      <PackagePath>HN.Controls.ImageEx.Uwp\HN.Controls.ImageEx.Uwp.xr.xml</PackagePath>
+      <Modified>2020-04-26T02:07:40.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.toolkit.uwp.ui.controls\6.0.0\lib\uap10.0.16299\Microsoft.Toolkit.Uwp.UI.Controls\Microsoft.Toolkit.Uwp.UI.Controls.xr.xml">
+      <PackagePath>Microsoft.Toolkit.Uwp.UI.Controls\Microsoft.Toolkit.Uwp.UI.Controls.xr.xml</PackagePath>
+      <Modified>2019-11-13T02:32:36.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\nsdanmaku\1.5.1\ref\uap10.0\NSDanmaku\NSDanmaku.xr.xml">
+      <PackagePath>NSDanmaku\NSDanmaku.xr.xml</PackagePath>
+      <Modified>2020-04-17T08:41:58.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Controls\bin\Debug\BiliBili-Controls\Bubble\Bubble.xbf">
+      <PackagePath>BiliBili-Controls\Bubble\Bubble.xbf</PackagePath>
+      <Modified>2026-12-20T05:33:33.287</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\App.xbf">
+      <PackagePath>App.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Account\LoginPopup.xbf">
+      <PackagePath>Components\Account\LoginPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Account\SideSlimAccountPanel.xbf">
+      <PackagePath>Components\Account\SideSlimAccountPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Account\TopSlimAccountPanel.xbf">
+      <PackagePath>Components\Account\TopSlimAccountPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.729</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\AppSearchBox.xbf">
+      <PackagePath>Components\Controls\AppSearchBox.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\CoverVideoCard.xbf">
+      <PackagePath>Components\Controls\CoverVideoCard.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\DefaultVideoCard.xbf">
+      <PackagePath>Components\Controls\DefaultVideoCard.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\DefaultVideoPanel.xbf">
+      <PackagePath>Components\Controls\DefaultVideoPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\DocumentPopup.xbf">
+      <PackagePath>Components\Controls\DocumentPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\DocumentView.xbf">
+      <PackagePath>Components\Controls\DocumentView.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\DynamicContentBlock.xbf">
+      <PackagePath>Components\Controls\DynamicContentBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.729</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\DynamicDetailPopup.xbf">
+      <PackagePath>Components\Controls\DynamicDetailPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.745</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\HorizontalScrollSectionPanel.xbf">
+      <PackagePath>Components\Controls\HorizontalScrollSectionPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\MessageAtBlock.xbf">
+      <PackagePath>Components\Controls\MessageAtBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\MessageLikeBlock.xbf">
+      <PackagePath>Components\Controls\MessageLikeBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\MessageReplyBlock.xbf">
+      <PackagePath>Components\Controls\MessageReplyBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\RecommendVideoCard.xbf">
+      <PackagePath>Components\Controls\RecommendVideoCard.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\RenderTextBlock.xbf">
+      <PackagePath>Components\Controls\RenderTextBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\ReplyDetailPopup.xbf">
+      <PackagePath>Components\Controls\ReplyDetailPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.745</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\ReplyMainBlock.xbf">
+      <PackagePath>Components\Controls\ReplyMainBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\ReplyTextBox.xbf">
+      <PackagePath>Components\Controls\ReplyTextBox.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\RepostPopup.xbf">
+      <PackagePath>Components\Controls\RepostPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.745</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\ScanChannelPanel.xbf">
+      <PackagePath>Components\Controls\ScanChannelPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\SearchContentBlock.xbf">
+      <PackagePath>Components\Controls\SearchContentBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.745</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\SubPageControl.xbf">
+      <PackagePath>Components\Controls\SubPageControl.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\SubscribeChannelPanel.xbf">
+      <PackagePath>Components\Controls\SubscribeChannelPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\TabletBangumiDetailBlock.xbf">
+      <PackagePath>Components\Controls\TabletBangumiDetailBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.763</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\TabletVideoDetailBlock.xbf">
+      <PackagePath>Components\Controls\TabletVideoDetailBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.763</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\TopicCard.xbf">
+      <PackagePath>Components\Controls\TopicCard.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.763</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\VideoPlayer.xbf">
+      <PackagePath>Components\Controls\VideoPlayer.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.776</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Controls\WebPopup.xbf">
+      <PackagePath>Components\Controls\WebPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Layout\BottomPanel.xbf">
+      <PackagePath>Components\Layout\BottomPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Layout\PagePanel.xbf">
+      <PackagePath>Components\Layout\PagePanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Layout\SidePanel.xbf">
+      <PackagePath>Components\Layout\SidePanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.776</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Layout\TopPanel.xbf">
+      <PackagePath>Components\Layout\TopPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Others\UpdatePopup.xbf">
+      <PackagePath>Components\Others\UpdatePopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\AppBarComboBox.xbf">
+      <PackagePath>Components\Widgets\AppBarComboBox.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\AsyncButton.xbf">
+      <PackagePath>Components\Widgets\AsyncButton.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\BannerBlock.xbf">
+      <PackagePath>Components\Widgets\BannerBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\BiliImage.xbf">
+      <PackagePath>Components\Widgets\BiliImage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\CaptchaBlock.xbf">
+      <PackagePath>Components\Widgets\CaptchaBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\CheckButton.xbf">
+      <PackagePath>Components\Widgets\CheckButton.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\EmojiPanel.xbf">
+      <PackagePath>Components\Widgets\EmojiPanel.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\IconInputBox.xbf">
+      <PackagePath>Components\Widgets\IconInputBox.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\IconTextBlock.xbf">
+      <PackagePath>Components\Widgets\IconTextBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\LevelBlock.xbf">
+      <PackagePath>Components\Widgets\LevelBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\NumberBox.xbf">
+      <PackagePath>Components\Widgets\NumberBox.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\TipPopup.xbf">
+      <PackagePath>Components\Widgets\TipPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\TrimTextBlock.xbf">
+      <PackagePath>Components\Widgets\TrimTextBlock.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Components\Widgets\WaitingPopup.xbf">
+      <PackagePath>Components\Widgets\WaitingPopup.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Dialogs\ConfirmDialog.xbf">
+      <PackagePath>Dialogs\ConfirmDialog.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Dialogs\ShowImageDialog.xbf">
+      <PackagePath>Dialogs\ShowImageDialog.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\DesktopMainPage.xbf">
+      <PackagePath>DesktopMainPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\BangumiPage.xbf">
+      <PackagePath>Pages-Desktop\Main\BangumiPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.796</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\DownloadPage.xbf">
+      <PackagePath>Pages-Desktop\Main\DownloadPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\DynamicPage.xbf">
+      <PackagePath>Pages-Desktop\Main\DynamicPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\FavoritePage.xbf">
+      <PackagePath>Pages-Desktop\Main\FavoritePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.796</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Main\HelpPage.xbf">
+      <PackagePath>Pages-Share\Main\HelpPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\HistoryPage.xbf">
+      <PackagePath>Pages-Desktop\Main\HistoryPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\HomePage.xbf">
+      <PackagePath>Pages-Desktop\Main\HomePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\AnimePage.xbf">
+      <PackagePath>Pages-Desktop\Main\AnimePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.808</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\LivePage.xbf">
+      <PackagePath>Pages-Desktop\Main\LivePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\MessagePage.xbf">
+      <PackagePath>Pages-Desktop\Main\MessagePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.808</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\MiniPlayerPage.xbf">
+      <PackagePath>Pages-Desktop\Main\MiniPlayerPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\RankPage.xbf">
+      <PackagePath>Pages-Desktop\Main\RankPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Main\SettingPage.xbf">
+      <PackagePath>Pages-Share\Main\SettingPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.808</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\VideoPage.xbf">
+      <PackagePath>Pages-Desktop\Main\VideoPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.808</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\WebPlayerPage.xbf">
+      <PackagePath>Pages-Desktop\Main\WebPlayerPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\RegionPage.xbf">
+      <PackagePath>Pages-Desktop\Main\RegionPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.824</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Desktop\Main\ViewLaterPage.xbf">
+      <PackagePath>Pages-Desktop\Main\ViewLaterPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Main\WelcomePage.xbf">
+      <PackagePath>Pages-Share\Main\WelcomePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Account\DetailPage.xbf">
+      <PackagePath>Pages-Share\Sub\Account\DetailPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.824</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Account\FansPage.xbf">
+      <PackagePath>Pages-Share\Sub\Account\FansPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Account\FavoriteAnimePage.xbf">
+      <PackagePath>Pages-Share\Sub\Account\FavoriteAnimePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Account\FavoriteContainerPage.xbf">
+      <PackagePath>Pages-Share\Sub\Account\FavoriteContainerPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Account\FavoriteDetailPage.xbf">
+      <PackagePath>Pages-Share\Sub\Account\FavoriteDetailPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Account\FollowPage.xbf">
+      <PackagePath>Pages-Share\Sub\Account\FollowPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.824</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Account\MessagePage.xbf">
+      <PackagePath>Pages-Share\Sub\Account\MessagePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.824</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Anime\IndexPage.xbf">
+      <PackagePath>Pages-Share\Sub\Anime\IndexPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.824</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Anime\TimelinePage.xbf">
+      <PackagePath>Pages-Share\Sub\Anime\TimelinePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Channel\ChannelDetailPage.xbf">
+      <PackagePath>Pages-Share\Sub\Channel\ChannelDetailPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.840</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Channel\ChannelListPage.xbf">
+      <PackagePath>Pages-Share\Sub\Channel\ChannelListPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.840</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Channel\TagDetailPage.xbf">
+      <PackagePath>Pages-Share\Sub\Channel\TagDetailPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.840</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\ReplyPage.xbf">
+      <PackagePath>Pages-Share\Sub\ReplyPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\SearchPage.xbf">
+      <PackagePath>Pages-Share\Sub\SearchPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.840</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Video\HistoryPage.xbf">
+      <PackagePath>Pages-Share\Sub\Video\HistoryPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Video\SubRegionPage.xbf">
+      <PackagePath>Pages-Share\Sub\Video\SubRegionPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.840</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Video\DynamicPage.xbf">
+      <PackagePath>Pages-Share\Sub\Video\DynamicPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Share\Sub\Video\ViewLaterPage.xbf">
+      <PackagePath>Pages-Share\Sub\Video\ViewLaterPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Tablet\Main\AnimePage.xbf">
+      <PackagePath>Pages-Tablet\Main\AnimePage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Tablet\Main\ChannelPage.xbf">
+      <PackagePath>Pages-Tablet\Main\ChannelPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Tablet\Main\PlayerPage.xbf">
+      <PackagePath>Pages-Tablet\Main\PlayerPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Tablet\Main\RankPage.xbf">
+      <PackagePath>Pages-Tablet\Main\RankPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Tablet\Main\RecommendPage.xbf">
+      <PackagePath>Pages-Tablet\Main\RecommendPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Pages-Tablet\Main\RegionPage.xbf">
+      <PackagePath>Pages-Tablet\Main\RegionPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\TabletMainPage.xbf">
+      <PackagePath>TabletMainPage.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Buttons.xbf">
+      <PackagePath>Template\Buttons.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Converters.xbf">
+      <PackagePath>Template\Converters.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Fonts.xbf">
+      <PackagePath>Template\Fonts.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Inputs.xbf">
+      <PackagePath>Template\Inputs.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.856</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Media.xbf">
+      <PackagePath>Template\Media.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.681</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Others.xbf">
+      <PackagePath>Template\Others.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.697</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Text.xbf">
+      <PackagePath>Template\Text.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Template\Views.xbf">
+      <PackagePath>Template\Views.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Theme\Dark.xbf">
+      <PackagePath>Theme\Dark.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Theme\Light.xbf">
+      <PackagePath>Theme\Light.xbf</PackagePath>
+      <Modified>2026-12-20T05:46:05.863</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\BiliBili-UWP.xr.xml">
+      <PackagePath>BiliBili-UWP.xr.xml</PackagePath>
+      <Modified>2026-12-20T05:33:52.386</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\bilibili logo.png">
+      <PackagePath>Assets\bilibili logo.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.338</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\captcha_refresh.png">
+      <PackagePath>Assets\captcha_refresh.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.338</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\img_holder.png">
+      <PackagePath>Assets\img_holder.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.338</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\img_holder_color.png">
+      <PackagePath>Assets\img_holder_color.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.338</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\img_holder_rect.png">
+      <PackagePath>Assets\img_holder_rect.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.338</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_0.png">
+      <PackagePath>Assets\Level\level_0.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.316</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_1.png">
+      <PackagePath>Assets\Level\level_1.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.317</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_2.png">
+      <PackagePath>Assets\Level\level_2.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.317</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_3.png">
+      <PackagePath>Assets\Level\level_3.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.318</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_4.png">
+      <PackagePath>Assets\Level\level_4.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.318</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_5.png">
+      <PackagePath>Assets\Level\level_5.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.318</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_6.png">
+      <PackagePath>Assets\Level\level_6.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.318</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\LargeTile.scale-100.png">
+      <PackagePath>Assets\Logo\LargeTile.scale-100.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.319</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\LargeTile.scale-125.png">
+      <PackagePath>Assets\Logo\LargeTile.scale-125.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.320</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\LargeTile.scale-150.png">
+      <PackagePath>Assets\Logo\LargeTile.scale-150.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.320</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\LargeTile.scale-200.png">
+      <PackagePath>Assets\Logo\LargeTile.scale-200.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.320</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\LargeTile.scale-400.png">
+      <PackagePath>Assets\Logo\LargeTile.scale-400.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.322</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SmallTile.scale-100.png">
+      <PackagePath>Assets\Logo\SmallTile.scale-100.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.322</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SmallTile.scale-125.png">
+      <PackagePath>Assets\Logo\SmallTile.scale-125.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.322</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SmallTile.scale-150.png">
+      <PackagePath>Assets\Logo\SmallTile.scale-150.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.322</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SmallTile.scale-200.png">
+      <PackagePath>Assets\Logo\SmallTile.scale-200.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.322</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SmallTile.scale-400.png">
+      <PackagePath>Assets\Logo\SmallTile.scale-400.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.323</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SplashScreen.scale-100.png">
+      <PackagePath>Assets\Logo\SplashScreen.scale-100.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.323</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SplashScreen.scale-125.png">
+      <PackagePath>Assets\Logo\SplashScreen.scale-125.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.323</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SplashScreen.scale-150.png">
+      <PackagePath>Assets\Logo\SplashScreen.scale-150.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.324</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SplashScreen.scale-200.png">
+      <PackagePath>Assets\Logo\SplashScreen.scale-200.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.324</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\SplashScreen.scale-400.png">
+      <PackagePath>Assets\Logo\SplashScreen.scale-400.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.325</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square150x150Logo.scale-100.png">
+      <PackagePath>Assets\Logo\Square150x150Logo.scale-100.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.325</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square150x150Logo.scale-125.png">
+      <PackagePath>Assets\Logo\Square150x150Logo.scale-125.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.326</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square150x150Logo.scale-150.png">
+      <PackagePath>Assets\Logo\Square150x150Logo.scale-150.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.326</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square150x150Logo.scale-200.png">
+      <PackagePath>Assets\Logo\Square150x150Logo.scale-200.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.326</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square150x150Logo.scale-400.png">
+      <PackagePath>Assets\Logo\Square150x150Logo.scale-400.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.326</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-16.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-16.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.326</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-24.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-24.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.326</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-256.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-256.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.327</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-32.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-32.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.327</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-48.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-lightunplated_targetsize-48.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.327</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-unplated_targetsize-16.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-unplated_targetsize-16.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.327</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-unplated_targetsize-24.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-unplated_targetsize-24.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.327</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-unplated_targetsize-256.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-unplated_targetsize-256.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.329</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-unplated_targetsize-32.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-unplated_targetsize-32.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.329</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.altform-unplated_targetsize-48.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.altform-unplated_targetsize-48.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.329</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.scale-100.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.scale-100.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.329</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.scale-125.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.scale-125.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.329</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.scale-150.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.scale-150.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.329</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.scale-200.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.scale-200.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.330</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.scale-400.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.scale-400.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.330</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.targetsize-16.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.targetsize-16.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.330</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.targetsize-24.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.targetsize-24.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.330</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.targetsize-256.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.targetsize-256.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.331</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.targetsize-32.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.targetsize-32.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.331</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Square44x44Logo.targetsize-48.png">
+      <PackagePath>Assets\Logo\Square44x44Logo.targetsize-48.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.331</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\StoreLogo.scale-100.png">
+      <PackagePath>Assets\Logo\StoreLogo.scale-100.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.331</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\StoreLogo.scale-125.png">
+      <PackagePath>Assets\Logo\StoreLogo.scale-125.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.331</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\StoreLogo.scale-150.png">
+      <PackagePath>Assets\Logo\StoreLogo.scale-150.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.332</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\StoreLogo.scale-200.png">
+      <PackagePath>Assets\Logo\StoreLogo.scale-200.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.332</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\StoreLogo.scale-400.png">
+      <PackagePath>Assets\Logo\StoreLogo.scale-400.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.332</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Wide310x150Logo.scale-100.png">
+      <PackagePath>Assets\Logo\Wide310x150Logo.scale-100.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.332</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Wide310x150Logo.scale-125.png">
+      <PackagePath>Assets\Logo\Wide310x150Logo.scale-125.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.333</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Wide310x150Logo.scale-150.png">
+      <PackagePath>Assets\Logo\Wide310x150Logo.scale-150.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.333</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Wide310x150Logo.scale-200.png">
+      <PackagePath>Assets\Logo\Wide310x150Logo.scale-200.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.333</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Logo\Wide310x150Logo.scale-400.png">
+      <PackagePath>Assets\Logo\Wide310x150Logo.scale-400.png</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-19T13:29:17.333</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\logo_small.png">
+      <PackagePath>Assets\logo_small.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.338</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\null.png">
+      <PackagePath>Assets\null.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.340</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_guard_1.png">
+      <PackagePath>Assets\Rank\ic_live_guard_1.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.334</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_guard_2.png">
+      <PackagePath>Assets\Rank\ic_live_guard_2.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.334</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_guard_3.png">
+      <PackagePath>Assets\Rank\ic_live_guard_3.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.334</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_1.png">
+      <PackagePath>Assets\Rank\ic_live_rank_1.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.335</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_10.png">
+      <PackagePath>Assets\Rank\ic_live_rank_10.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.335</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_2.png">
+      <PackagePath>Assets\Rank\ic_live_rank_2.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.335</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_3.png">
+      <PackagePath>Assets\Rank\ic_live_rank_3.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.335</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_4.png">
+      <PackagePath>Assets\Rank\ic_live_rank_4.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.335</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_5.png">
+      <PackagePath>Assets\Rank\ic_live_rank_5.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.335</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_6.png">
+      <PackagePath>Assets\Rank\ic_live_rank_6.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.335</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_7.png">
+      <PackagePath>Assets\Rank\ic_live_rank_7.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.336</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_8.png">
+      <PackagePath>Assets\Rank\ic_live_rank_8.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.336</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_live_rank_9.png">
+      <PackagePath>Assets\Rank\ic_live_rank_9.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.336</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Rank\ic_rank_seeds.png">
+      <PackagePath>Assets\Rank\ic_rank_seeds.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.336</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\LockScreenLogo.scale-200.png">
+      <PackagePath>Assets\LockScreenLogo.scale-200.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.319</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\SplashScreen.scale-200.png">
+      <PackagePath>Assets\SplashScreen.scale-200.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.336</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Square150x150Logo.scale-200.png">
+      <PackagePath>Assets\Square150x150Logo.scale-200.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.337</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Square44x44Logo.scale-200.png">
+      <PackagePath>Assets\Square44x44Logo.scale-200.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.337</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Square44x44Logo.targetsize-24_altform-unplated.png">
+      <PackagePath>Assets\Square44x44Logo.targetsize-24_altform-unplated.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.337</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\StoreLogo.png">
+      <PackagePath>Assets\StoreLogo.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.337</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Wide310x150Logo.scale-200.png">
+      <PackagePath>Assets\Wide310x150Logo.scale-200.png</PackagePath>
+      <Modified>2026-12-19T13:29:17.337</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_0.svg">
+      <PackagePath>Assets\Level\level_0.svg</PackagePath>
+      <Modified>2026-12-19T13:29:17.317</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_1.svg">
+      <PackagePath>Assets\Level\level_1.svg</PackagePath>
+      <Modified>2026-12-19T13:29:17.317</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_2.svg">
+      <PackagePath>Assets\Level\level_2.svg</PackagePath>
+      <Modified>2026-12-19T13:29:17.317</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_3.svg">
+      <PackagePath>Assets\Level\level_3.svg</PackagePath>
+      <Modified>2026-12-19T13:29:17.318</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_4.svg">
+      <PackagePath>Assets\Level\level_4.svg</PackagePath>
+      <Modified>2026-12-19T13:29:17.318</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_5.svg">
+      <PackagePath>Assets\Level\level_5.svg</PackagePath>
+      <Modified>2026-12-19T13:29:17.318</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Level\level_6.svg">
+      <PackagePath>Assets\Level\level_6.svg</PackagePath>
+      <Modified>2026-12-19T13:29:17.319</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Components\HTML\Dark.css">
+      <PackagePath>Components\HTML\Dark.css</PackagePath>
+      <Modified>2026-12-19T13:29:17.357</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Components\HTML\Light.css">
+      <PackagePath>Components\HTML\Light.css</PackagePath>
+      <Modified>2026-12-19T13:29:17.357</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Components\HTML\ShowPage.html">
+      <PackagePath>Components\HTML\ShowPage.html</PackagePath>
+      <Modified>2026-12-19T13:29:17.357</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Others\Introduce.txt">
+      <PackagePath>Others\Introduce.txt</PackagePath>
+      <Modified>2026-12-20T05:45:44.016</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Others\NetworkError.txt">
+      <PackagePath>Others\NetworkError.txt</PackagePath>
+      <Modified>2026-12-19T13:29:17.375</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Others\Shortcut.txt">
+      <PackagePath>Others\Shortcut.txt</PackagePath>
+      <Modified>2026-12-19T13:29:17.375</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Others\Update.txt">
+      <PackagePath>Others\Update.txt</PackagePath>
+      <Modified>2026-12-19T13:29:17.375</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Properties\Default.rd.xml">
+      <PackagePath>Properties\Default.rd.xml</PackagePath>
+      <Modified>2026-12-19T13:29:17.400</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\Assets\Fonts\Richasy_BiliBili.ttf">
+      <PackagePath>Assets\Fonts\Richasy_BiliBili.ttf</PackagePath>
+      <Modified>2026-12-19T13:29:17.316</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.UniversalCRT.Debug\10.0.26100.0\\redist\Debug\x86\ucrtbased.dll">
+      <PackagePath>ucrtbased.dll</PackagePath>
+      <Modified>2026-09-12T13:02:44.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Program Files %28x86%29\Windows Kits\10\UnionMetadata\10.0.26100.0\Windows.winmd">
+      <PackagePath>WinMetadata\Windows.winmd</PackagePath>
+      <Modified>2026-09-12T13:02:50.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\lib\uap10.0\Microsoft.UI.Xaml.winmd">
+      <PackagePath>Microsoft.UI.Xaml.winmd</PackagePath>
+      <Modified>2025-01-31T20:06:08.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\resources.pri">
+      <PackagePath>resources.pri</PackagePath>
+      <Modified>2026-12-20T05:33:54.804</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\bin\x86\Debug\Core\BiliBili-UWP.exe">
+      <PackagePath>BiliBili-UWP.exe</PackagePath>
+      <Modified>2026-12-20T05:46:07.599</Modified>
+    </AppxPackagedFile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\x86\Release\Microsoft.UI.Xaml.2.8.appx">
+      <Name>Microsoft.UI.Xaml.2.8</Name>
+      <Version>8.2501.31001.0</Version>
+      <Architecture>x86</Architecture>
+      <FrameworkIdentity>Name = Microsoft.UI.Xaml.2.8, MinVersion = 8.2501.31001.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\x86\Release\Microsoft.UI.Xaml.2.8.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\x86\Release\Microsoft.UI.Xaml.2.8.appx">
+      <Name>Microsoft.UI.Xaml.2.8</Name>
+      <Version>8.2501.31001.0</Version>
+      <Architecture>Win32</Architecture>
+      <FrameworkIdentity>Name = Microsoft.UI.Xaml.2.8, MinVersion = 8.2501.31001.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\x86\Release\Microsoft.UI.Xaml.2.8.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\x64\Release\Microsoft.UI.Xaml.2.8.appx">
+      <Name>Microsoft.UI.Xaml.2.8</Name>
+      <Version>8.2501.31001.0</Version>
+      <Architecture>x64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.UI.Xaml.2.8, MinVersion = 8.2501.31001.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\x64\Release\Microsoft.UI.Xaml.2.8.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\arm\Release\Microsoft.UI.Xaml.2.8.appx">
+      <Name>Microsoft.UI.Xaml.2.8</Name>
+      <Version>8.2501.31001.0</Version>
+      <Architecture>arm</Architecture>
+      <FrameworkIdentity>Name = Microsoft.UI.Xaml.2.8, MinVersion = 8.2501.31001.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\arm\Release\Microsoft.UI.Xaml.2.8.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\arm64\Release\Microsoft.UI.Xaml.2.8.appx">
+      <Name>Microsoft.UI.Xaml.2.8</Name>
+      <Version>8.2501.31001.0</Version>
+      <Architecture>arm64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.UI.Xaml.2.8, MinVersion = 8.2501.31001.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\microsoft.ui.xaml\2.8.7\buildTransitive\..\tools\AppX\arm64\Release\Microsoft.UI.Xaml.2.8.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\runtime.win10-x86.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreRuntime.2.2.appx">
+      <Name>Microsoft.NET.CoreRuntime.2.2</Name>
+      <Version>2.2.27902.3</Version>
+      <Architecture>x86</Architecture>
+      <FrameworkIdentity>Name = Microsoft.NET.CoreRuntime.2.2, MinVersion = 2.2.27902.3, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\runtime.win10-x86.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreRuntime.2.2.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\runtime.win10-x64.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreRuntime.2.2.appx">
+      <Name>Microsoft.NET.CoreRuntime.2.2</Name>
+      <Version>2.2.27902.3</Version>
+      <Architecture>x64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.NET.CoreRuntime.2.2, MinVersion = 2.2.27902.3, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\runtime.win10-x64.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreRuntime.2.2.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\runtime.win10-arm.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreRuntime.2.2.appx">
+      <Name>Microsoft.NET.CoreRuntime.2.2</Name>
+      <Version>2.2.27902.3</Version>
+      <Architecture>arm</Architecture>
+      <FrameworkIdentity>Name = Microsoft.NET.CoreRuntime.2.2, MinVersion = 2.2.27902.3, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\runtime.win10-arm.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreRuntime.2.2.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\runtime.win10-x86.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreFramework.Debug.2.2.appx">
+      <Name>Microsoft.NET.CoreFramework.Debug.2.2</Name>
+      <Version>2.2.28529.0</Version>
+      <Architecture>x86</Architecture>
+      <FrameworkIdentity>Name = Microsoft.NET.CoreFramework.Debug.2.2, MinVersion = 2.2.28529.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\runtime.win10-x86.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreFramework.Debug.2.2.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\runtime.win10-x64.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreFramework.Debug.2.2.appx">
+      <Name>Microsoft.NET.CoreFramework.Debug.2.2</Name>
+      <Version>2.2.28529.0</Version>
+      <Architecture>x64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.NET.CoreFramework.Debug.2.2, MinVersion = 2.2.28529.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\runtime.win10-x64.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreFramework.Debug.2.2.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\MsintX\.nuget\packages\runtime.win10-arm.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreFramework.Debug.2.2.appx">
+      <Name>Microsoft.NET.CoreFramework.Debug.2.2</Name>
+      <Version>2.2.28529.0</Version>
+      <Architecture>arm</Architecture>
+      <FrameworkIdentity>Name = Microsoft.NET.CoreFramework.Debug.2.2, MinVersion = 2.2.28529.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\MsintX\.nuget\packages\runtime.win10-arm.microsoft.net.uwpcoreruntimesdk\2.2.10\build\..\tools\Appx\Microsoft.NET.CoreFramework.Debug.2.2.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug</Name>
+      <Version>14.0.33519.0</Version>
+      <Architecture>ARM64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug, MinVersion = 14.0.33519.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs\14.0\.\AppX\Debug\ARM64\Microsoft.VCLibs.ARM64.Debug.14.00.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug</Name>
+      <Version>14.0.33519.0</Version>
+      <Architecture>x64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug, MinVersion = 14.0.33519.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs\14.0\.\AppX\Debug\x64\Microsoft.VCLibs.x64.Debug.14.00.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug</Name>
+      <Version>14.0.33519.0</Version>
+      <Architecture>x86</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug, MinVersion = 14.0.33519.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs\14.0\.\AppX\Debug\x86\Microsoft.VCLibs.x86.Debug.14.00.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug.UWPDesktop</Name>
+      <Version>14.0.33728.0</Version>
+      <Architecture>ARM64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug.UWPDesktop, MinVersion = 14.0.33728.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\.\AppX\Debug\ARM64\Microsoft.VCLibs.ARM64.Debug.14.00.Desktop.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug.UWPDesktop</Name>
+      <Version>14.0.33728.0</Version>
+      <Architecture>x64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug.UWPDesktop, MinVersion = 14.0.33728.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\.\AppX\Debug\x64\Microsoft.VCLibs.x64.Debug.14.00.Desktop.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug.UWPDesktop</Name>
+      <Version>14.0.33728.0</Version>
+      <Architecture>x86</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug.UWPDesktop, MinVersion = 14.0.33728.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\.\AppX\Debug\x86\Microsoft.VCLibs.x86.Debug.14.00.Desktop.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+  </ItemGroup>
+</Project>

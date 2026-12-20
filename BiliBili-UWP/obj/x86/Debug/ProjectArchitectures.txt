@@ -1,0 +1,5 @@
+E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Controls\BiliBili-Controls.csproj;neutral
+E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Lib\BiliBili-Lib.csproj;neutral
+E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Lib\BiliBili-Lib.csproj;neutral
+E:\SourceFiles\Project\BiliBili-UWP\BiliBili-Notification\BiliBili-Notification.csproj;neutral
+E:\SourceFiles\Project\BiliBili-UWP\BiliBili-UWP\BiliBili-UWP.csproj;x86

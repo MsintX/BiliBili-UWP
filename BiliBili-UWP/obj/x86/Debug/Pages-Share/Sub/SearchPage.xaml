@@ -1,0 +1,212 @@
+﻿<Page x:ConnectionId='1'
+    x:Class="BiliBili_UWP.Pages_Share.Sub.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BiliBili_UWP.Pages_Share.Sub"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:bilibili="using:BiliBili_Lib.Models.BiliBili"
+    xmlns:others="using:BiliBili_UWP.Models.UI.Others"
+    xmlns:controls="using:Microsoft.Toolkit.Uwp.UI.Controls"
+    xmlns:controls1="using:BiliBili_UWP.Components.Controls"
+    xmlns:ext="using:BiliBili_Controls.Extensions"
+    xmlns:ui="using:BiliBili_UWP.Models.UI"
+    xmlns:widgets="using:BiliBili_UWP.Components.Widgets" xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <DataTemplate                                 x:Key="TabItemTemplate">
+            <ListViewItem x:ConnectionId='7' x:Name="TabContainer">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border Padding="10,5">
+                        <TextBlock x:ConnectionId='9'                                     FontSize="{CustomResource SmallFontSize}" FontFamily="{CustomResource Basic}" FontWeight="Bold"/>
+                    </Border>
+                    <Border Height="3" HorizontalAlignment="Stretch" VerticalAlignment="Center" x:Name="ItemSign"
+                            Grid.Row="1" Background="{Binding ElementName=TabContainer,Path=IsSelected,Converter={StaticResource SideMenuSignColorConverter},Mode=OneWay}"/>
+                </Grid>
+            </ListViewItem>
+        </DataTemplate>
+        <DataTemplate                          x:Key="SortItemTemplate">
+            <widgets:IconTextBlock x:ConnectionId='5'                      IconForeground="{ThemeResource PrimaryColor}"
+                                   FontSize="{CustomResource SmallFontSize}"/>
+        </DataTemplate>
+        <DataTemplate                                  x:Key="ResultItemTemplate">
+            <controls1:SearchContentBlock Data="{Binding}" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+        </DataTemplate>
+        <Style x:Key="SortComboBoxStyle" BasedOn="{StaticResource BasicComboBoxStyle}" TargetType="ComboBox">
+            <Setter Property="ItemTemplate" Value="{StaticResource SortItemTemplate}" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource BasicComboBoxItemContainerStyle}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="SelectedValuePath" Value="Param" />
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="1*" />
+        </Grid.RowDefinitions>
+        <ListView x:ConnectionId='10' ItemsPanel="{StaticResource HorizontalListViewItemsPanel}"
+                  IsItemClickEnabled="True" x:Name="TabListView"
+                  ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                  Style="{StaticResource BasicListView}"
+                  ItemTemplate="{StaticResource TabItemTemplate}"
+                                                      
+                  SelectionMode="Single"
+                  ext:IndicatorService.Name="ItemSign"
+                  ext:IndicatorService.IsScaleEnabled="True"
+                                                   
+                  ScrollViewer.VerticalScrollMode="Disabled"
+                  ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                  Margin="0,10,0,0"/>
+        <Grid x:ConnectionId='11' Grid.Row="1" x:Name="VideoContainer"
+                      Margin="0,15,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:ConnectionId='37' Style="{StaticResource SortComboBoxStyle}" x:Name="VideoSortComboBox"
+                                                                                                                                                               />
+                    <ComboBox x:ConnectionId='38' Style="{StaticResource SortComboBoxStyle}" x:Name="VideoDurationComboBox" Grid.Column="2"
+                                                                                                                                                                       />
+                    <ComboBox x:ConnectionId='39' Style="{StaticResource SortComboBoxStyle}" x:Name="VideoRegionComboBox" Grid.Column="4"
+                                                                                                                                                                   />
+                </Grid>
+                <ScrollViewer x:ConnectionId='34' Style="{StaticResource BasicScrollViewer}"                                        Margin="0,10,0,0" Grid.Row="1">
+                    <Grid>
+                        <ListView x:ConnectionId='35' x:Name="VideoListView"
+                      ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource NoScrollListView}"
+                          ItemTemplate="{StaticResource ResultItemTemplate}"
+                                                                
+                      IsItemClickEnabled="True"
+                          Grid.Row="1"
+                      Margin="0,0,0,0"
+                                                         
+                      />
+                        <TextBlock x:ConnectionId='36' Text="查找不到相关视频" Style="{StaticResource TipTextStyle}" Visibility="Collapsed" Margin="10,10,0,0"
+                           VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" x:Name="VideoHolderBlock" FontWeight="Bold"/>
+                    </Grid>
+                </ScrollViewer>
+
+            </Grid>
+        </Grid>
+        <Grid x:ConnectionId='12' Grid.Row="1" x:Name="AnimeContainer"
+              Margin="0,15,0,0" Visibility="Collapsed">
+            <ScrollViewer x:ConnectionId='31' Style="{StaticResource BasicScrollViewer}"                                       >
+                <Grid>
+                    <ListView x:ConnectionId='32' x:Name="AnimeListView"
+                      ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource NoScrollListView}"
+                          ItemTemplate="{StaticResource ResultItemTemplate}"
+                                                                
+                              SelectionMode="None"
+                      />
+                    <TextBlock x:ConnectionId='33' Text="查找不到相关番剧" Style="{StaticResource TipTextStyle}" Visibility="Collapsed" Margin="10,10,0,0"
+                           VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" x:Name="AnimeHolderBlock" FontWeight="Bold"/>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+        <Grid x:ConnectionId='13' Grid.Row="1" x:Name="UserContainer"
+                      Margin="0,15,0,0" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:ConnectionId='29' Style="{StaticResource SortComboBoxStyle}" x:Name="UserSortComboBox"
+                                                                                                                                                            />
+                    <ComboBox x:ConnectionId='30' Style="{StaticResource SortComboBoxStyle}" x:Name="UserTypeComboBox" Grid.Column="2"
+                                                                                                                                                            />
+                </Grid>
+            <ScrollViewer x:ConnectionId='26' Style="{StaticResource BasicScrollViewer}"                                        Margin="0,10,0,0"
+                              Grid.Row="1">
+                <Grid>
+                    <ListView x:ConnectionId='27' x:Name="UserListView"
+                      ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource NoScrollListView}"
+                          ItemTemplate="{StaticResource ResultItemTemplate}"
+                                                               
+                      IsItemClickEnabled="True"
+                      Margin="0,0,0,0"
+                                                        
+                      />
+                    <TextBlock x:ConnectionId='28' Text="查找不到相关用户" Style="{StaticResource TipTextStyle}" Visibility="Collapsed" Margin="10,10,0,0"
+                           VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" x:Name="UserHolderBlock" FontWeight="Bold"/>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+        <Grid x:ConnectionId='14' Grid.Row="1" x:Name="MovieContainer"
+                      Margin="0,15,0,0" Visibility="Collapsed">
+            <ScrollViewer x:ConnectionId='23'                                        Style="{StaticResource BasicScrollViewer}">
+                <Grid>
+                    <ListView x:ConnectionId='24' x:Name="MovieListView"
+                      ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource NoScrollListView}"
+                          ItemTemplate="{StaticResource ResultItemTemplate}"
+                                                                
+                      SelectionMode="None"
+                      />
+                    <TextBlock x:ConnectionId='25' Text="查找不到相关影视" Style="{StaticResource TipTextStyle}" Visibility="Collapsed" Margin="10,10,0,0"
+                           VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" x:Name="MovieHolderBlock" FontWeight="Bold"/>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+
+        <Grid x:ConnectionId='15' Grid.Row="1" x:Name="DocumentContainer" Margin="0,15,0,0" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:ConnectionId='21' Style="{StaticResource SortComboBoxStyle}" x:Name="DocumentSortComboBox"
+                                                                                                                                                                        />
+                <ComboBox x:ConnectionId='22' Style="{StaticResource SortComboBoxStyle}" x:Name="DocumentRegionComboBox" Grid.Column="2"
+                                                                                                                                                                            />
+            </Grid>
+            <ScrollViewer x:ConnectionId='18' Style="{StaticResource BasicScrollViewer}"
+                                                             Grid.Row="1" Margin="0,10,0,0">
+                <Grid>
+                    <ListView x:ConnectionId='19' x:Name="DocumentListView"
+                      ItemContainerStyle="{StaticResource TransparentListViewContainerStyle}"
+                      Style="{StaticResource NoScrollListView}"
+                          ItemTemplate="{StaticResource ResultItemTemplate}"
+                                                                   
+                      IsItemClickEnabled="True"
+                      Margin="0,0,0,0"
+                                                            
+                      />
+                    <TextBlock x:ConnectionId='20' Text="查找不到相关专栏" Style="{StaticResource TipTextStyle}" Visibility="Collapsed" Margin="10,10,0,0"
+                           VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" x:Name="DocumentHolderBlock" FontWeight="Bold"/>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+
+        <muxc:ProgressRing x:ConnectionId='16' Style="{StaticResource MuxcProgressRingStyle}" x:Name="LoadingRing"
+                      Grid.Row="1"/>
+        <muxc:ProgressBar x:ConnectionId='17' x:Name="LoadingBar" VerticalAlignment="Bottom" Margin="0,0,0,10"
+                     Style="{StaticResource MuxcProgressBarStyle}" Visibility="Collapsed" Grid.Row="1"/>
+    </Grid>
+</Page>
+

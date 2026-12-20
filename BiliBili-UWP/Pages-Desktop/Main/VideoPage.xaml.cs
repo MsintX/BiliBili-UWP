@@ -433,7 +433,7 @@ namespace BiliBili_UWP.Pages.Main
                 FavoriteContainer.Visibility = Visibility.Collapsed;
                 FavoriteProgressBar.Visibility = Visibility.Visible;
                 FlyoutBase.ShowAttachedFlyout(FavoriteButton);
-                var favoriteList = await _videoService.GetFavoritesAsync(_detail.aid, App.BiliViewModel._client.Account.Me.mid);
+                var favoriteList = await _videoService.GetFavoritesAsync(_detail.aid, (int)App.BiliViewModel._client.Account.Me.mid);
                 FavoriteListView.ItemsSource = favoriteList;
                 FavoriteContainer.Visibility = Visibility.Visible;
                 FavoriteProgressBar.Visibility = Visibility.Collapsed;

@@ -1,0 +1,406 @@
+{
+  "format": 1,
+  "restore": {
+    "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-UWP\\BiliBili-UWP.csproj": {}
+  },
+  "projects": {
+    "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Controls\\BiliBili-Controls.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Controls\\BiliBili-Controls.csproj",
+        "projectName": "BiliBili-Controls",
+        "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Controls\\BiliBili-Controls.csproj",
+        "packagesPath": "C:\\Users\\MsintX\\.nuget\\packages\\",
+        "outputPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Controls\\obj\\",
+        "projectStyle": "PackageReference",
+        "skipContentFileWrite": true,
+        "UsingMicrosoftNETSdk": false,
+        "fallbackFolders": [
+          "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files (x86)\\Microsoft SDKs\\UWPNuGetPackages\\"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\MsintX\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "uap10.0.17763"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "uap10.0.17763": {
+            "framework": "uap10.0.17763",
+            "projectReferences": {}
+          }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "uap10.0.17763": {
+          "framework": "uap10.0.17763",
+          "dependencies": {
+            "Microsoft.NETCore.UniversalWindowsPlatform": {
+              "target": "Package",
+              "version": "[6.2.9, )"
+            },
+            "Win2D.uwp": {
+              "target": "Package",
+              "version": "[1.25.0, )"
+            }
+          },
+          "imports": [
+            "net461"
+          ],
+          "assetTargetFallback": true,
+          "warn": true
+        }
+      },
+      "runtimes": {
+        "win10-arm": {
+          "#import": []
+        },
+        "win10-arm-aot": {
+          "#import": []
+        },
+        "win10-arm64-aot": {
+          "#import": []
+        },
+        "win10-x64": {
+          "#import": []
+        },
+        "win10-x64-aot": {
+          "#import": []
+        },
+        "win10-x86": {
+          "#import": []
+        },
+        "win10-x86-aot": {
+          "#import": []
+        }
+      }
+    },
+    "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\BiliBili-Lib.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\BiliBili-Lib.csproj",
+        "projectName": "BiliBili-Lib",
+        "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\BiliBili-Lib.csproj",
+        "packagesPath": "C:\\Users\\MsintX\\.nuget\\packages\\",
+        "outputPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\obj\\",
+        "projectStyle": "PackageReference",
+        "skipContentFileWrite": true,
+        "UsingMicrosoftNETSdk": false,
+        "fallbackFolders": [
+          "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files (x86)\\Microsoft SDKs\\UWPNuGetPackages\\"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\MsintX\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "uap10.0.17763"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "uap10.0.17763": {
+            "framework": "uap10.0.17763",
+            "projectReferences": {}
+          }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "uap10.0.17763": {
+          "framework": "uap10.0.17763",
+          "dependencies": {
+            "MetroLog": {
+              "target": "Package",
+              "version": "[1.0.1, )"
+            },
+            "Microsoft.NETCore.UniversalWindowsPlatform": {
+              "target": "Package",
+              "version": "[6.2.9, )"
+            },
+            "Microsoft.Toolkit.Uwp.Notifications": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.1, )"
+            },
+            "QueryString.NET": {
+              "target": "Package",
+              "version": "[1.0.0, )"
+            }
+          },
+          "imports": [
+            "net461"
+          ],
+          "assetTargetFallback": true,
+          "warn": true
+        }
+      },
+      "runtimes": {
+        "win10-arm": {
+          "#import": []
+        },
+        "win10-arm-aot": {
+          "#import": []
+        },
+        "win10-arm64-aot": {
+          "#import": []
+        },
+        "win10-x64": {
+          "#import": []
+        },
+        "win10-x64-aot": {
+          "#import": []
+        },
+        "win10-x86": {
+          "#import": []
+        },
+        "win10-x86-aot": {
+          "#import": []
+        }
+      }
+    },
+    "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Notification\\BiliBili-Notification.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Notification\\BiliBili-Notification.csproj",
+        "projectName": "BiliBili-Notification",
+        "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Notification\\BiliBili-Notification.csproj",
+        "packagesPath": "C:\\Users\\MsintX\\.nuget\\packages\\",
+        "outputPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Notification\\obj\\",
+        "projectStyle": "PackageReference",
+        "skipContentFileWrite": true,
+        "UsingMicrosoftNETSdk": false,
+        "fallbackFolders": [
+          "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files (x86)\\Microsoft SDKs\\UWPNuGetPackages\\"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\MsintX\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "uap10.0.17763"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "uap10.0.17763": {
+            "framework": "uap10.0.17763",
+            "projectReferences": {
+              "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\BiliBili-Lib.csproj": {
+                "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\BiliBili-Lib.csproj"
+              }
+            }
+          }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "uap10.0.17763": {
+          "framework": "uap10.0.17763",
+          "dependencies": {
+            "Microsoft.NETCore.UniversalWindowsPlatform": {
+              "target": "Package",
+              "version": "[6.2.9, )"
+            }
+          },
+          "imports": [
+            "net461"
+          ],
+          "assetTargetFallback": true,
+          "warn": true
+        }
+      },
+      "runtimes": {
+        "win10-arm": {
+          "#import": []
+        },
+        "win10-arm-aot": {
+          "#import": []
+        },
+        "win10-arm64-aot": {
+          "#import": []
+        },
+        "win10-x64": {
+          "#import": []
+        },
+        "win10-x64-aot": {
+          "#import": []
+        },
+        "win10-x86": {
+          "#import": []
+        },
+        "win10-x86-aot": {
+          "#import": []
+        }
+      }
+    },
+    "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-UWP\\BiliBili-UWP.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-UWP\\BiliBili-UWP.csproj",
+        "projectName": "BiliBili-UWP",
+        "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-UWP\\BiliBili-UWP.csproj",
+        "packagesPath": "C:\\Users\\MsintX\\.nuget\\packages\\",
+        "outputPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-UWP\\obj\\",
+        "projectStyle": "PackageReference",
+        "skipContentFileWrite": true,
+        "UsingMicrosoftNETSdk": false,
+        "fallbackFolders": [
+          "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files (x86)\\Microsoft SDKs\\UWPNuGetPackages\\"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\MsintX\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "uap10.0.17763"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "uap10.0.17763": {
+            "framework": "uap10.0.17763",
+            "projectReferences": {
+              "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Controls\\BiliBili-Controls.csproj": {
+                "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Controls\\BiliBili-Controls.csproj"
+              },
+              "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\BiliBili-Lib.csproj": {
+                "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Lib\\BiliBili-Lib.csproj"
+              },
+              "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Notification\\BiliBili-Notification.csproj": {
+                "projectPath": "E:\\SourceFiles\\Project\\BiliBili-UWP\\BiliBili-Notification\\BiliBili-Notification.csproj"
+              }
+            }
+          }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "uap10.0.17763": {
+          "framework": "uap10.0.17763",
+          "dependencies": {
+            "HN.Controls.ImageEx.Uwp": {
+              "target": "Package",
+              "version": "[1.0.29, )"
+            },
+            "HtmlAgilityPack": {
+              "target": "Package",
+              "version": "[1.11.24, )"
+            },
+            "Microsoft.NETCore.UniversalWindowsPlatform": {
+              "target": "Package",
+              "version": "[6.2.10, )"
+            },
+            "Microsoft.Toolkit.Uwp.Connectivity": {
+              "target": "Package",
+              "version": "[6.1.0, )"
+            },
+            "Microsoft.Toolkit.Uwp.UI": {
+              "target": "Package",
+              "version": "[6.1.0, )"
+            },
+            "Microsoft.Toolkit.Uwp.UI.Animations": {
+              "target": "Package",
+              "version": "[6.1.0, )"
+            },
+            "Microsoft.Toolkit.Uwp.UI.Controls": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.UI.Xaml": {
+              "target": "Package",
+              "version": "[2.8.7, )"
+            },
+            "NSDanmaku": {
+              "target": "Package",
+              "version": "[1.5.1, )"
+            },
+            "QRCoder": {
+              "target": "Package",
+              "version": "[1.4.3, )"
+            },
+            "Richasy.Font.UWP": {
+              "target": "Package",
+              "version": "[1.0.5, )"
+            },
+            "SYEngine.uwp": {
+              "target": "Package",
+              "version": "[1.0.7, )"
+            },
+            "System.Reactive": {
+              "target": "Package",
+              "version": "[4.4.1, )"
+            }
+          },
+          "imports": [
+            "net461"
+          ],
+          "assetTargetFallback": true,
+          "warn": true
+        }
+      },
+      "runtimes": {
+        "win10-arm": {
+          "#import": []
+        },
+        "win10-arm-aot": {
+          "#import": []
+        },
+        "win10-arm64-aot": {
+          "#import": []
+        },
+        "win10-x64": {
+          "#import": []
+        },
+        "win10-x64-aot": {
+          "#import": []
+        },
+        "win10-x86": {
+          "#import": []
+        },
+        "win10-x86-aot": {
+          "#import": []
+        }
+      }
+    }
+  }
+}
