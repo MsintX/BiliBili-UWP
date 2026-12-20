@@ -64,7 +64,14 @@ namespace BiliBili_UWP.Pages.Main
         {
             if (PageContainer.Visibility == Visibility.Collapsed)
                 PageContainer.Visibility = Visibility.Visible;
-            await channelVM.GetChannelSquareAsync();
+            try
+            {
+                await channelVM.GetChannelSquareAsync();
+            }
+            catch (Exception ex)
+            {
+                BiliTool._logger.Error("加载首页频道信息失败", ex);
+            }
             ScanPanel.Visibility = App.BiliViewModel.IsLogin ? Visibility.Visible : Visibility.Collapsed;
             await RefreshVideo();
         }
