@@ -375,7 +375,7 @@
                                                           Style="{StaticResource AppBarButtonStyle}"
                                                           MediaTransportControlsHelper.DropoutOrder="12">
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xED1E;" />
+                                                    <FontIcon Glyph="&#xED1E;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                                 <AppBarButton.Flyout>
                                                     <Flyout FlyoutPresenterStyle="{StaticResource NoPaddingFlyoutStyle}">
@@ -421,7 +421,7 @@
                         MediaTransportControlsHelper.DropoutOrder='15'
                         Visibility='Collapsed'>
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xED1E;" />
+                                                    <FontIcon Glyph="&#xED1E;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                             </AppBarButton>
                                             <AppBarButton x:Name='AudioTracksSelectionButton'
@@ -429,7 +429,7 @@
                           MediaTransportControlsHelper.DropoutOrder='13'
                           Visibility='Collapsed'>
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xED1F;" />
+                                                    <FontIcon Glyph="&#xED1F;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                             </AppBarButton>
                                             <AppBarSeparator x:Name='LeftSeparator'
@@ -446,7 +446,7 @@
                           MediaTransportControlsHelper.DropoutOrder='5'
                           Visibility='Collapsed'>
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xED3C;" />
+                                                    <FontIcon Glyph="&#xED3C;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                             </AppBarButton>
                                             <AppBarButton x:Name='PreviousTrackButton'
@@ -486,7 +486,7 @@
                           MediaTransportControlsHelper.DropoutOrder='5'
                           Visibility='Collapsed'>
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xED3D;" />
+                                                    <FontIcon Glyph="&#xED3D;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                             </AppBarButton>
                                             <AppBarButton x:Name='PlaybackRateButton'
@@ -494,7 +494,7 @@
                           MediaTransportControlsHelper.DropoutOrder='10'
                           Visibility='Collapsed'>
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xEC57;" />
+                                                    <FontIcon Glyph="&#xEC57;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                             </AppBarButton>
                                             <AppBarSeparator x:Name='RightSeparator'
@@ -525,7 +525,7 @@
                           Style='{StaticResource AppBarButtonStyle}'
                           MediaTransportControlsHelper.DropoutOrder='9'>
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xE799;" />
+                                                    <FontIcon Glyph="&#xE799;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                             </AppBarButton>
                                             
@@ -533,7 +533,7 @@
                           Style='{StaticResource AppBarButtonStyle}'
                           MediaTransportControlsHelper.DropoutOrder='11'>
                                                 <AppBarButton.Icon>
-                                                    <FontIcon Glyph="&#xEC15;" />
+                                                    <FontIcon Glyph="&#xEC15;"  FontFamily="Segoe MDL2 Assets"/>
                                                 </AppBarButton.Icon>
                                             </AppBarButton>
                                             
