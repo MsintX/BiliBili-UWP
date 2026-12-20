@@ -84,7 +84,7 @@ namespace BiliBili_UWP
             e.Handled = true;
             string msg = e.Exception?.ToString() ?? e.Message;
             _logger.Error(msg, e.Exception);
-            await ShowApplicationErrorDialogAsync("应用程序错误", msg);
+            await ShowApplicationErrorDialogAsync("发现未处理的异常", msg);
         }
 
         public static async Task ShowApplicationErrorDialogAsync(string title, string message)
