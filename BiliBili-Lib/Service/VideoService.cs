@@ -443,8 +443,9 @@ namespace BiliBili_Lib.Service
             if (root["code"] == null || root["code"].Value<int>() != 0)
                 return new List<VideoTag>();
 
+            // BGM tags may not have tag_id; keep their music_id and jump_url metadata as well.
             var tags = root["data"]?.ToObject<List<VideoTag>>() ?? new List<VideoTag>();
-            return tags.Where(p => p != null && p.tag_id > 0).ToList();
+            return tags.Where(p => p != null && !string.IsNullOrWhiteSpace(p.tag_name)).ToList();
         }
 
         private async Task<int> GetUserRelationAttributeAsync(int userId)
