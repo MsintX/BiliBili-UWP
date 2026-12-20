@@ -625,14 +625,7 @@
         <Setter Property="Height" Value="3" />
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
     </Style>
-    <DataTemplate x:Key="DialogTitle">
-        <TextBlock Style="{StaticResource HeaderTextStyle}"
-                   FontSize="20"
-                   FontFamily="{CustomResource Basic}"
-                   Text="{Binding}"
-                   />
-    </DataTemplate>
-le>
+ate>
     <Style x:Key="BasicCheckBoxStyle" TargetType="CheckBox">
         <Setter Property="Background" Value="{ThemeResource CheckBoxBackgroundUnchecked}"/>
         <Setter Property="Foreground" Value="{ThemeResource NormalTextColor}"/>
