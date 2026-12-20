@@ -35,7 +35,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <widgets:AsyncButton Icon="&#xE9F5;" Text="清空记录" x:Name="ClearButton" CornerRadius="15" FontSize="{CustomResource SmallFontSize}" BorderThickness="1"
+        <widgets:AsyncButton Icon="&#xE9F5;" Text="清空记录" x:Name="ClearButton" FontSize="{CustomResource SmallFontSize}" BorderThickness="1"
                                  Style="{StaticResource DefaultAsyncButtonStyle}" BorderBrush="{ThemeResource LineColor}" HorizontalAlignment="Right"
                                  Click="ClearButton_Click" Grid.Row="1" Margin="0,10"/>
         <Grid>
