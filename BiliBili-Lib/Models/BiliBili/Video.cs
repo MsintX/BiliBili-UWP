@@ -72,7 +72,7 @@ namespace BiliBili_Lib.Models.BiliBili
         public string rname { get; set; }
         public int tid { get; set; }
         public string tname { get; set; }
-        public int aid { get; set; }
+        public long aid { get; set; }
     }
 
     public class ThreePointV2
