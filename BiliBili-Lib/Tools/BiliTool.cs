@@ -36,7 +36,7 @@ namespace BiliBili_Lib.Tools
         /// </summary>
         /// <param name="url"></param>
         /// <returns></returns>
-        public static async Task<string> GetTextFromWebAsync(string url, bool total = false, string path = "data", bool needReferer = false, Action<string> errorCallback = null)
+        public static async Task<string> GetTextFromWebAsync(string url, bool total = false, string path = "data", bool needReferer = false, Action<string> errorCallback = null, string userAgent = null)
         {
             HttpBaseProtocolFilter filter = new HttpBaseProtocolFilter();
             filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.Expired);
@@ -49,6 +49,8 @@ namespace BiliBili_Lib.Tools
                 {
                     //client.DefaultRequestHeaders.Add("user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.19041");
                     client.DefaultRequestHeaders.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
+                    if (!string.IsNullOrWhiteSpace(userAgent))
+                        client.DefaultRequestHeaders.TryAddWithoutValidation("user-agent", userAgent);
                     var uri = new Uri(url);
                     if (needReferer)
                         client.DefaultRequestHeaders.Referer = new Uri(uri.Scheme + "://" + uri.Host);
@@ -69,7 +71,7 @@ namespace BiliBili_Lib.Tools
                     else if (response.StatusCode == Windows.Web.Http.HttpStatusCode.TemporaryRedirect || response.StatusCode == Windows.Web.Http.HttpStatusCode.MovedPermanently)
                     {
                         string tempUrl = response.Headers.Location.AbsoluteUri;
-                        return await GetTextFromWebAsync(tempUrl, total, path, needReferer, errorCallback);
+                        return await GetTextFromWebAsync(tempUrl, total, path, needReferer, errorCallback, userAgent);
                     }
                     else
                     {
