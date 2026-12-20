@@ -1,3 +1,4 @@
+> 这个项目成熟度还远远不足，不知道的还以为是最小可行项目，Bug非常的多。重度使用者慎用。
 <p align="center">
 <img src="https://i.loli.net/2020/08/30/sn8ov9cYDCGeWPk.png" alt="哔哩应用图标"/>
 </p>
