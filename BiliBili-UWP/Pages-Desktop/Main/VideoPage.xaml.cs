@@ -63,6 +63,9 @@ namespace BiliBili_UWP.Pages.Main
         private string _lastSelectPartType = "row";
         private bool _isPlayList = false;
         private bool _isCurrently = false;
+        private bool _isRefreshing = false;
+        private bool _loadAttemptedForCurrentVideo = false;
+        private string _lastLoadErrorDetails = "";
 
 
         public VideoPage()
@@ -78,12 +81,15 @@ namespace BiliBili_UWP.Pages.Main
             PageContainer.Visibility = Visibility.Collapsed;
             if (e.Parameter != null)
             {
+                _loadAttemptedForCurrentVideo = false;
                 App.AppViewModel.CurrentVideoPlayer = VideoPlayer;
                 App.AppViewModel.CurrentPlayerType = Models.Enums.PlayerType.Video;
                 PlayBackupCollection.Clear();
                 if (e.Parameter is Tuple<long, string> data)
                 {
                     videoId = data.Item1;
+                    bvId = "";
+                    _currentPartId = 0;
                     _fromSign = data.Item2;
                     PlayListContainer.Visibility = Visibility.Collapsed;
                     _isPlayList = false;
@@ -91,6 +97,8 @@ namespace BiliBili_UWP.Pages.Main
                 else if (e.Parameter is Tuple<int, string> legacyData)
                 {
                     videoId = legacyData.Item1;
+                    bvId = "";
+                    _currentPartId = 0;
                     _fromSign = legacyData.Item2;
                     PlayListContainer.Visibility = Visibility.Collapsed;
                     _isPlayList = false;
@@ -195,20 +203,80 @@ namespace BiliBili_UWP.Pages.Main
         }
         public async Task Refresh()
         {
-            if (PageContainer.Visibility == Visibility.Collapsed)
-                PageContainer.Visibility = Visibility.Visible;
+            if (_isRefreshing)
+                return;
+
+            _isRefreshing = true;
+            _loadAttemptedForCurrentVideo = true;
+            LoadErrorContainer.Visibility = Visibility.Collapsed;
+            PageContainer.Visibility = Visibility.Collapsed;
             Reset();
+
             var tip = new WaitingPopup("加载视频中...");
             tip.ShowPopup();
-            var detail = await _videoService.GetVideoDetailAsync(videoId, _fromSign, bvId);
-            if (detail != null && detail.aid > 0)
+            try
             {
+                var detail = await _videoService.GetVideoDetailAsync(videoId, _fromSign, bvId);
+                if (detail == null || detail.aid <= 0)
+                    throw new VideoDetailLoadException(
+                        "没有获取到有效的视频信息，请检查视频地址后重试。",
+                        $"VideoService.GetVideoDetailAsync 返回空数据。aid={videoId}; bvid={bvId}");
+
                 _detail = detail;
                 if (InitDetail())
+                {
+                    PageContainer.Visibility = Visibility.Visible;
                     await VideoPlayer.Init(_detail, _currentPartId);
+                    App.AppViewModel.CurrentPagePanel.PageScrollViewer.ChangeView(0, 0, 1);
+                }
             }
-            App.AppViewModel.CurrentPagePanel.PageScrollViewer.ChangeView(0, 0, 1);
-            tip.HidePopup();
+            catch (Exception ex)
+            {
+                string friendlyMessage = ex is VideoDetailLoadException loadException
+                    ? loadException.FriendlyMessage
+                    : (string.IsNullOrWhiteSpace(ex.Message) ? "发生未知错误，请稍后重试。" : ex.Message);
+
+                _lastLoadErrorDetails =
+                    $"获取视频信息失败{Environment.NewLine}" +
+                    $"视频 aid：{videoId}{Environment.NewLine}" +
+                    $"视频 bvid：{bvId}{Environment.NewLine}" +
+                    $"分P cid：{_currentPartId}{Environment.NewLine}{Environment.NewLine}" +
+                    (ex is VideoDetailLoadException detailException
+                        ? detailException.DetailedError
+                        : ex.ToString());
+
+                BiliTool._logger.Error("获取视频信息失败", ex);
+                LoadErrorMessageBlock.Text = friendlyMessage;
+                PageContainer.Visibility = Visibility.Collapsed;
+                LoadErrorContainer.Visibility = Visibility.Visible;
+            }
+            finally
+            {
+                tip.HidePopup();
+                _isRefreshing = false;
+            }
+        }
+
+        private async void RetryLoadButton_Click(object sender, RoutedEventArgs e)
+        {
+            await Refresh();
+        }
+
+        private void CopyLoadErrorButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var package = new DataPackage();
+                package.SetText(_lastLoadErrorDetails);
+                Clipboard.SetContent(package);
+                Clipboard.Flush();
+                new TipPopup("已复制详细错误信息").ShowMessage();
+            }
+            catch (Exception ex)
+            {
+                BiliTool._logger.Error("复制视频加载错误信息失败", ex);
+                new TipPopup("复制错误信息失败").ShowError();
+            }
         }
 
         private bool InitDetail()
@@ -663,8 +731,11 @@ namespace BiliBili_UWP.Pages.Main
         private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if (App.AppViewModel.IsVideoPageInit)
-                await Refresh();
-            if (!string.IsNullOrEmpty(App.AppViewModel.ConnectAnimationName) && !App.AppViewModel.IsVideoPageInit)
+            {
+                if (_detail == null && !_loadAttemptedForCurrentVideo)
+                    await Refresh();
+            }
+            else if (!string.IsNullOrEmpty(App.AppViewModel.ConnectAnimationName))
             {
                 var anim = ConnectedAnimationService.GetForCurrentView().GetAnimation(App.AppViewModel.ConnectAnimationName);
                 if (anim != null)
@@ -673,9 +744,14 @@ namespace BiliBili_UWP.Pages.Main
                     anim.Completed += ConnectAnimation_Completed;
                     anim.TryStart(VideoHolder);
                 }
+                else
+                {
+                    await Refresh();
+                    App.AppViewModel.IsVideoPageInit = true;
+                }
                 App.AppViewModel.ConnectAnimationName = "";
             }
-            else if (!App.AppViewModel.IsVideoPageInit)
+            else
             {
                 await Refresh();
                 App.AppViewModel.IsVideoPageInit = true;
