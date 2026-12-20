@@ -102,7 +102,8 @@
                         <Setter Target="RegionButton.(RelativePanel.AlignHorizontalCenterWithPanel)" Value="True" />
                         <Setter Target="RegionButton.(RelativePanel.AlignRightWithPanel)" Value="False" />
                         <Setter Target="RegionButton.Margin" Value="0,45,0,0" />
-                        <Setter Target="PaneButton.Content" Value="" />
+                        <Setter Target="CollapsePaneIcon.Visibility" Value="Collapsed" />
+                        <Setter Target="ExpandPaneIcon.Visibility" Value="Visible" />
                         <Setter Target="PaneButton.Margin" Value="0" />
                         <Setter Target="PaneButton.HorizontalAlignment" Value="Center"/>
                         <Setter Target="SideMenuListView.ItemTemplateSelector" Value="{StaticResource NarrowSideItemTemplateSelector}"/>
@@ -137,7 +138,12 @@
                   ItemClick="SideMenuListView_ItemClick"
                   ItemTemplateSelector="{StaticResource WideSideItemTemplateSelector}"
                   />
-        <Button Style="{StaticResource DefaultCircleButtonStyle}" Foreground="{ThemeResource NormalTextColor}" Content=""
-                Grid.Row="3" Margin="{StaticResource ContainerPadding}" x:Name="PaneButton" Click="PaneButton_Click"/>
+        <Button Style="{StaticResource DefaultCircleButtonStyle}" Foreground="{ThemeResource NormalTextColor}"
+                Grid.Row="3" Margin="{StaticResource ContainerPadding}" x:Name="PaneButton" Click="PaneButton_Click">
+            <Grid Width="24" Height="24">
+                <SymbolIcon x:Name="CollapsePaneIcon" Symbol="Back"/>
+                <SymbolIcon x:Name="ExpandPaneIcon" Symbol="Forward" Visibility="Collapsed"/>
+            </Grid>
+        </Button>
     </Grid>
 </UserControl>
