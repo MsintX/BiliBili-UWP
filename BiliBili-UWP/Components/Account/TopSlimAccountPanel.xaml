@@ -99,7 +99,7 @@
                            FontSize="14" Foreground="{ThemeResource SecondaryColor}" Text="&#xE932;"/>
             </Grid>
         </Grid>
-        <widgets:AsyncButton Style="{StaticResource SecondaryAsyncButtonStyle}" Icon="&#xE901;"
+        <widgets:AsyncButton Style="{StaticResource PrimaryAsyncButtonStyle}" Icon="&#xE901;"
                              Text="登录账户" x:Name="LoginButton" Click="LoginButton_Click"/>
     </Grid>
 </UserControl>
