@@ -110,7 +110,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
 
     public class VideoRelated
     {
-        public int aid { get; set; }
+        public long aid { get; set; }
         public string pic { get; set; }
         public string title { get; set; }
         public int cid { get; set; }
