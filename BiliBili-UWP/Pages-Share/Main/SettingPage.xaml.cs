@@ -77,6 +77,8 @@ namespace BiliBili_UWP.Pages_Share.Main
             #region 播放器设置
             bool isAutoPlay = AppTool.GetBoolSetting(Settings.IsAutoPlay);
             AutoPlaySwitch.IsOn = isAutoPlay;
+            string playbackPage = AppTool.GetLocalSetting(Settings.PlaybackPage, "Native");
+            PlaybackPageComboBox.SelectedIndex = playbackPage == "WebView2" ? 0 : 1;
             bool isAutoNextPart = AppTool.GetBoolSetting(Settings.IsAutoNextPart,false);
             AutoNextPartSwitch.IsOn = isAutoNextPart;
             bool isManualMTC = AppTool.GetBoolSetting(Settings.IsManualMediaTransportControls, false);
@@ -361,6 +363,15 @@ namespace BiliBili_UWP.Pages_Share.Main
                 _tempStartupHandle = true;
                 EnableStartupSwitch.IsOn = !isOn;
             }
+        }
+
+        private void PlaybackPageComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_isInit)
+                return;
+            var item = PlaybackPageComboBox.SelectedItem as ComboBoxItem;
+            if (item != null)
+                AppTool.WriteLocalSetting(Settings.PlaybackPage, item.Tag.ToString());
         }
 
         private void PlayerModeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
