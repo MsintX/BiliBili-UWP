@@ -103,14 +103,25 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<WebVideo>> GetRegionRankAsync(int rid)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("rid", rid.ToString());
-            param.Add("day", "3");
-            param.Add("type", "1");
-            param.Add("arc_type", "0");
-            string url = BiliTool.UrlContact(Api.REGION_TOTAL_RANK, param, true);
-            var data = await BiliTool.ConvertEntityFromWebAsync<List<WebVideo>>(url,"data.list");
-            return data;
+            string url = Api._apiBase + "/x/web-interface/ranking/v2?rid=" + rid.ToString() + "&type=all";
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                userAgent: WebUserAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+                throw new InvalidOperationException("排行榜接口没有返回数据。");
+
+            var root = JObject.Parse(response);
+            int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+            if (code != 0)
+            {
+                string message = root["message"]?.Value<string>() ?? "未知接口错误";
+                throw new InvalidOperationException($"排行榜接口错误（{code}）：{message}");
+            }
+
+            return root["data"]?["list"]?.ToObject<List<WebVideo>>() ?? new List<WebVideo>();
         }
         /// <summary>
         /// 加载默认的分区内容
