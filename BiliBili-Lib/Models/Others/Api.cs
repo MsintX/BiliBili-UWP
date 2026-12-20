@@ -207,6 +207,10 @@ namespace BiliBili_Lib.Models.Others
         /// </summary>
         public const string ACCOUNT_RELATION_FOLLOW_DETAIL = _apiBase + "/x/relation/tag";
         /// <summary>
+        /// 查询当前账号与指定用户的关注关系
+        /// </summary>
+        public const string ACCOUNT_USER_RELATION = _apiBase + "/x/relation";
+        /// <summary>
         /// 获取回复列表
         /// </summary>
         public const string ACCOUNT_FEEDBACK_REPLY = _apiBase + "/x/msgfeed/reply";
@@ -318,7 +322,11 @@ namespace BiliBili_Lib.Models.Others
         /// <summary>
         /// 视频详细信息
         /// </summary>
-        public const string VIDEO_DETAIL_INFO = _appBase + "/x/v2/view";
+        public const string VIDEO_DETAIL_INFO = _apiBase + "/x/web-interface/view";
+        /// <summary>
+        /// 视频标签
+        /// </summary>
+        public const string VIDEO_TAG = _apiBase + "/x/web-interface/view/detail/tag";
         /// <summary>
         /// 视频收藏夹
         /// </summary>
