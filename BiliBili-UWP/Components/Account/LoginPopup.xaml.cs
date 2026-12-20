@@ -92,6 +92,7 @@ namespace BiliBili_UWP.Components.Account
                     {
                         writer.WriteBytes(imageBytes);
                         await writer.StoreAsync();
+                        writer.DetachStream();
                     }
                     stream.Seek(0);
                     var bitmap = new BitmapImage();
