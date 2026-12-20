@@ -106,6 +106,8 @@ namespace BiliBili_Lib.Models.BiliBili.Video
         public int is_activity { get; set; }
         public string uri { get; set; }
         public string tag_type { get; set; }
+        public string music_id { get; set; }
+        public string jump_url { get; set; }
     }
 
     public class VideoRelated
