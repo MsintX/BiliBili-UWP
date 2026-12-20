@@ -605,10 +605,10 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<VideoDetail>> GetViewLaterAsync(int page = 1)
         {
-            string url = Api._apiBase + "/x/v2/history/toview?jsonp=jsonp";
+            string url = Api._apiBase + "/x/v2/history/toview?jsonp=jsonp&pn="
+                + page.ToString() + "&ps=40";
             JObject root = await GetWebApiObjectAsync(url, "获取稍后再看");
-            var allItems = root["data"]?["list"]?.ToObject<List<VideoDetail>>() ?? new List<VideoDetail>();
-            return allItems.Skip(Math.Max(0, page - 1) * 40).Take(40).ToList();
+            return root["data"]?["list"]?.ToObject<List<VideoDetail>>() ?? new List<VideoDetail>();
         }
 
         /// <summary>
