@@ -16,7 +16,7 @@ namespace BiliBili_Lib.Models.BiliBili
         public int ctime { get; set; }
         public int fav_state { get; set; }
         public int fid { get; set; }
-        public int id { get; set; }
+        public long id { get; set; }
         public string intro { get; set; }
         public int like_state { get; set; }
         public int media_count { get; set; }
