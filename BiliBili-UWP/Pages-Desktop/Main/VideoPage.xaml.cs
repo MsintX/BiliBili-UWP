@@ -95,11 +95,19 @@ namespace BiliBili_UWP.Pages.Main
                     PlayListContainer.Visibility = Visibility.Collapsed;
                     _isPlayList = false;
                 }
-                else if (e.Parameter is Tuple<int, List<VideoDetail>> videoList)
+                else if (e.Parameter is Tuple<long, List<VideoDetail>> videoList)
                 {
                     PlayListContainer.Visibility = Visibility.Visible;
                     videoList.Item2.ForEach(p => PlayBackupCollection.Add(p));
                     videoId = videoList.Item1;
+                    _isPlayList = true;
+                    _fromSign = "";
+                }
+                else if (e.Parameter is Tuple<int, List<VideoDetail>> legacyVideoList)
+                {
+                    PlayListContainer.Visibility = Visibility.Visible;
+                    legacyVideoList.Item2.ForEach(p => PlayBackupCollection.Add(p));
+                    videoId = legacyVideoList.Item1;
                     _isPlayList = true;
                     _fromSign = "";
                 }
