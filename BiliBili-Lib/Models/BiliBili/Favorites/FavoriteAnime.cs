@@ -65,8 +65,6 @@ namespace BiliBili_Lib.Models.BiliBili.Favorites
         public string index_show { get; set; }
         public int is_new { get; set; }
     }
-}
-
 
     public class FavoriteAnimeProgressConverter : JsonConverter
     {
