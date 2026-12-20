@@ -75,6 +75,11 @@
                             <ToggleSwitch Style="{StaticResource BasicToggleSwitchStyle}" HeaderTemplate="{StaticResource TipHeaderStyle}"
                               Header="播放页自动播放" x:Name="AutoPlaySwitch" Toggled="AutoPlaySwitch_Toggled"/>
                             <ComboBox Style="{StaticResource BasicComboBoxStyle}" HeaderTemplate="{StaticResource TipHeaderStyle}" ItemContainerStyle="{StaticResource BasicComboBoxItemContainerStyle}"
+                                  Header="播放页面" x:Name="PlaybackPageComboBox" SelectionChanged="PlaybackPageComboBox_SelectionChanged" Margin="0,15,0,0">
+                                <ComboBoxItem Content="WebView2" Tag="WebView2"/>
+                                <ComboBoxItem Content="内置" Tag="Native"/>
+                            </ComboBox>
+                            <ComboBox Style="{StaticResource BasicComboBoxStyle}" HeaderTemplate="{StaticResource TipHeaderStyle}" ItemContainerStyle="{StaticResource BasicComboBoxItemContainerStyle}"
                                   Header="播放器默认显示方式" x:Name="PlayerModeComboBox" SelectionChanged="PlayerModeComboBox_SelectionChanged" Margin="0,15,0,0">
                                 <ComboBoxItem Content="默认" Tag="Default"/>
                                 <ComboBoxItem Content="影院" Tag="Cinema"/>
