@@ -218,7 +218,9 @@ namespace BiliBili_UWP
                     page = typeof(ChannelPage);
                     break;
                 case AppMenuItemType.VideoPlayer:
-                    page = typeof(PlayerPage);
+                    page = AppTool.GetLocalSetting(Settings.PlaybackPage, "Native") == "WebView2"
+                        ? typeof(Pages.Main.WebPlayerPage)
+                        : typeof(PlayerPage);
                     break;
                 case AppMenuItemType.Settings:
                     page = typeof(Pages_Share.Main.SettingPage);
@@ -245,7 +247,7 @@ namespace BiliBili_UWP
                 result = AppMenuItemType.Region;
             else if (type.Equals(typeof(ChannelPage)))
                 result = AppMenuItemType.Channel;
-            else if (type.Equals(typeof(PlayerPage)))
+            else if (type.Equals(typeof(PlayerPage)) || type.Equals(typeof(Pages.Main.WebPlayerPage)))
                 result = AppMenuItemType.VideoPlayer;
             else if (type.Equals(typeof(Pages_Share.Main.SettingPage)))
                 result = AppMenuItemType.Settings;
@@ -280,7 +282,7 @@ namespace BiliBili_UWP
                 MainFrame.Navigate(page, parameter, transitionInfo);
                 if (!isBack)
                 {
-                    if (page.Equals(typeof(PlayerPage)))
+                    if (page.Equals(typeof(PlayerPage)) || page.Equals(typeof(Pages.Main.WebPlayerPage)))
                         MainFrameHistoryList.RemoveAll(p => p.Item1 == page);
                     if (!isRepeat)
                     {
