@@ -177,16 +177,16 @@
             <Grid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,20,0,0">
                     <Button Style="{StaticResource DefaultCircleButtonStyle}" Background="{ThemeResource MaskAcrylicBackground}" Foreground="{ThemeResource ImportantTextColor}"
-                    x:Name="ExitScreenButton" ToolTipService.ToolTip="返回" Content="&#xE914;" Click="ExitScreenButton_Click" Visibility="Collapsed" Margin="0,0,15,0"/>
+                    x:Name="ExitScreenButton" ToolTipService.ToolTip="返回" Content="&#xE914;" Click="ExitScreenButton_Click" Visibility="Collapsed" Margin="0,0,15,0" FontFamily="{StaticResource Icon}"/>
                     <Button Style="{StaticResource DefaultCircleButtonStyle}" Background="{ThemeResource MaskAcrylicBackground}" Foreground="{ThemeResource ImportantTextColor}"
-                    x:Name="LockScreenButton" ToolTipService.ToolTip="锁定" Content="&#xEA01;" Click="LockScreenButton_Click"  Visibility="Collapsed" Margin="0,0,15,0"/>
-                    <Button Style="{StaticResource PrimaryCircleButtonStyle}" Width="40" Height="40" Background="{ThemeResource MaskAcrylicBackground}" Foreground="{ThemeResource ImportantTextColor}"
+                    x:Name="LockScreenButton" ToolTipService.ToolTip="锁定" Content="&#xEA01;" Click="LockScreenButton_Click"  Visibility="Collapsed" Margin="0,0,15,0" FontFamily="{StaticResource Icon}"/>
+                    <Button Style="{StaticResource PrimaryCircleButtonStyle}" Background="{ThemeResource MaskAcrylicBackground}" Foreground="{ThemeResource ImportantTextColor}"
                 x:Name="InteractionHomeButton" Visibility="Collapsed" Click="InteractionHomeButton_Click"
-                ToolTipService.ToolTip="返回互动视频起点" Content="&#xE9CB;"/>
+                ToolTipService.ToolTip="返回互动视频起点" Content="&#xE9CB;" FontFamily="{StaticResource Icon}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,20,20,0">
                     <Button Style="{StaticResource DefaultCircleButtonStyle}" Background="{ThemeResource MaskAcrylicBackground}" Foreground="{ThemeResource ImportantTextColor}"
-                    x:Name="ScreenShotButton" ToolTipService.ToolTip="截图" Content="&#xE988;" Click="ScreenShotButton_Click"  Visibility="Collapsed"/>
+                    x:Name="ScreenShotButton" ToolTipService.ToolTip="截图" Content="&#xE988;" Click="ScreenShotButton_Click"  Visibility="Collapsed" FontFamily="{StaticResource Icon}"/>
                 </StackPanel>
             </Grid>
             <StackPanel Padding="20" CornerRadius="4" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{ThemeResource PaneBackground}"
@@ -256,7 +256,7 @@
         <StackPanel x:Name="HistoryContainer" Orientation="Horizontal" Background="{ThemeResource PaneBackground}" CornerRadius="4,0,0,4"
                     Padding="10,8" VerticalAlignment="Bottom" HorizontalAlignment="Right" Visibility="Collapsed" PointerMoved="HistoryContainer_PointerMoved"
                     Margin="0,0,0,130">
-            <Button Style="{StaticResource DefaultGhostCircleButtonStyle}" Content="&#xE934;" Width="30" Height="30" FontFamily="{StaticResource Icon}"
+            <Button Style="{StaticResource DefaultGhostCircleButtonStyle}" Content="&#xE934;" FontFamily="{StaticResource Icon}"
                     Click="HideHistoryButton_Click"/>
             <TextBlock Style="{StaticResource SmallTipTextStyle}" VerticalAlignment="Center" Margin="10,0">
                 <Run Text="您上次观看到："/>
@@ -276,7 +276,7 @@
         <StackPanel x:Name="NextPartContainer" Orientation="Horizontal" Background="{ThemeResource PaneBackground}" CornerRadius="4,0,0,4"
                     Padding="10,8" VerticalAlignment="Bottom" HorizontalAlignment="Right" Visibility="Collapsed" PointerMoved="HistoryContainer_PointerMoved"
                     Margin="0,0,0,130">
-            <Button Style="{StaticResource DefaultGhostCircleButtonStyle}" Content="&#xE934;" Width="30" Height="30" FontFamily="{StaticResource Icon}"
+            <Button Style="{StaticResource DefaultGhostCircleButtonStyle}" Content="&#xE934;" FontFamily="{StaticResource Icon}"
                     Click="HideNextPartButton_Click"/>
             <TextBlock Style="{StaticResource SmallTipTextStyle}" VerticalAlignment="Center" Margin="10,0"
                        Text="是否切换到下一P？"/>
