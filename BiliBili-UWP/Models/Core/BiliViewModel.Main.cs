@@ -171,10 +171,5 @@ namespace BiliBili_UWP.Models.Core
             }
             LaterViewButton.IsEnabled = true;
         }
-
-        internal async Task AddViewLater(object sender, long aid)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
