@@ -108,7 +108,7 @@ namespace BiliBili_UWP.Pages_Share.Sub.Account
         private void AnimeListView_ItemClick(object sender, ItemClickEventArgs e)
         {
             var item = e.ClickedItem as FavoriteAnime;
-            if (item.progress != null)
+            if (item.progress != null && item.progress.last_ep_id > 0)
                 App.AppViewModel.PlayBangumi(item.progress.last_ep_id, null, true);
             else
                 App.AppViewModel.PlayBangumi(item.season_id);
