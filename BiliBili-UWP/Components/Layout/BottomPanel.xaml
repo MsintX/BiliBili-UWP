@@ -17,9 +17,9 @@
         </Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal">
             <Button Style="{StaticResource DefaultCircleButtonStyle}" Content="&#xE9D3;" VerticalAlignment="Center"
-                    x:Name="SettingButton" Click="SettingButton_Click"/>
+                    x:Name="SettingButton" Click="SettingButton_Click" FontFamily="{StaticResource Icon}"/>
             <Button Style="{StaticResource DefaultCircleButtonStyle}" Content="&#xE982;" VerticalAlignment="Center"
-                    x:Name="HelpButton" Click="HelpButton_Click" Margin="15,0,0,0"/>
+                    x:Name="HelpButton" Click="HelpButton_Click" Margin="15,0,0,0" FontFamily="{StaticResource Icon}"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Grid.Column="2" VerticalAlignment="Center">
             <widgets:IconTextBlock Icon="&#xEA3B;" x:Name="TimeBlock" VerticalAlignment="Center" FontSize="{CustomResource SmallFontSize}"
@@ -27,7 +27,7 @@
             <TextBlock Style="{StaticResource TipTextStyle}" Foreground="{ThemeResource ImportantTextColor}" x:Name="NetworkStatusBlock"
                        FontFamily="{StaticResource Icon}" Margin="15,0,0,0" VerticalAlignment="Center"/>
             <Button Style="{StaticResource DefaultCircleButtonStyle}" Content="&#xE937;" VerticalAlignment="Center"
-                    x:Name="OpenSideButton" Click="OpenSideButton_Click" Margin="15,0,0,0" Visibility="{x:Bind OpenSideButtonVisibility,Mode=OneWay}"/>
+                    x:Name="OpenSideButton" Click="OpenSideButton_Click" Margin="15,0,0,0" Visibility="{x:Bind OpenSideButtonVisibility,Mode=OneWay}" FontFamily="{StaticResource Icon}"/>
         </StackPanel>
     </Grid>
 </UserControl>
