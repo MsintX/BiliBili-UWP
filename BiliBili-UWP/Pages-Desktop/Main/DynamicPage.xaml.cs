@@ -207,27 +207,46 @@ namespace BiliBili_UWP.Pages.Main
         }
         private async void GetFollowerUnread()
         {
-            if (App.BiliViewModel.IsLogin)
+            if (!App.BiliViewModel.IsLogin)
+                return;
+
+            while (true)
             {
-                var count = await App.BiliViewModel._client.GetFollowerUnreadCountAsync();
-                if (count > 0)
+                try
                 {
-                    //刷新动态
-                    if (_isDynamicRequesting)
-                        return;
-                    _isDynamicRequesting = true;
-                    string lastSeemId = AppTool.GetLocalSetting(BiliBili_Lib.Enums.Settings.LastSeemDynamicId, "0");
-                    var data = await _topicService.GetNewDynamicAsync(lastSeemId);
-                    if (data != null)
+                    var count = await App.BiliViewModel._client.GetFollowerUnreadCountAsync();
+                    if (count > 0)
                     {
-                        for (int i = data.cards.Count - 1; i >= 0; i--)
+                        //刷新动态
+                        if (_isDynamicRequesting)
+                            return;
+                        _isDynamicRequesting = true;
+                        try
                         {
-                            if (!TotalList.Contains(data.cards[i]))
-                                TotalList.Insert(0, data.cards[i]);
+                            string lastSeemId = AppTool.GetLocalSetting(BiliBili_Lib.Enums.Settings.LastSeemDynamicId, "0");
+                            var data = await _topicService.GetNewDynamicAsync(lastSeemId);
+                            if (data != null)
+                            {
+                                for (int i = data.cards.Count - 1; i >= 0; i--)
+                                {
+                                    if (!TotalList.Contains(data.cards[i]))
+                                        TotalList.Insert(0, data.cards[i]);
+                                }
+                                DynamicCollectionInit();
+                            }
                         }
-                        DynamicCollectionInit();
+                        finally
+                        {
+                            _isDynamicRequesting = false;
+                        }
                     }
-                    _isDynamicRequesting = false;
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("检查动态未读消息失败", ex);
+                    if (!await LoadErrorDialog.ShowAsync("动态", ex))
+                        return;
                 }
             }
         }
