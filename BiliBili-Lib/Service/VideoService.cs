@@ -235,7 +235,7 @@ namespace BiliBili_Lib.Service
                     coins = ReadRankingCount(stat?["coin"]),
                     duration = durationText,
                     badgepay = false,
-                    pts = item["score"]?.Value<int>() ?? 0
+                    pts = ReadRankingCount(item["score"])
                 });
             }
 
