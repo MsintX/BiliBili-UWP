@@ -92,7 +92,8 @@ namespace BiliBili_UWP.Pages.Main
             try
             {
                 var data = await channelVM._client.GetRecommendVideoAsync(idx);
-                data.ForEach(p => RecommendCollection.Add(p));
+                if (data != null)
+                    data.ForEach(p => RecommendCollection.Add(p));
                 CheckRecommendStatus();
             }
             finally
