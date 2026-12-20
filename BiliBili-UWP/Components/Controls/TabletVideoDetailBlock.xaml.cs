@@ -32,7 +32,7 @@ namespace BiliBili_UWP.Components.Controls
         private ObservableCollection<VideoDetail> PlayBackupCollection = new ObservableCollection<VideoDetail>();
         private VideoService _videoService = App.BiliViewModel._client.Video;
         private int _currentPartId = 0;
-        private int videoId = 0;
+        private long videoId = 0;
         private string bvId = "";
         private List<FavoriteItem> _tempFavorites = new List<FavoriteItem>();
         public VideoPlayer VideoPlayer;
@@ -86,7 +86,7 @@ namespace BiliBili_UWP.Components.Controls
             PlayListContainer.Visibility = Visibility.Collapsed;
         }
 
-        public async Task Init(int aid, int partId = 0, string bvId = "")
+        public async Task Init(long aid, int partId = 0, string bvId = "")
         {
             LoadingRing.IsActive = true;
             MyVideoPlayer.Close();
@@ -444,7 +444,7 @@ namespace BiliBili_UWP.Components.Controls
             }
         }
 
-        private async void MyVideoPlayer_MediaEnded(object sender, int e)
+        private async void MyVideoPlayer_MediaEnded(object sender, long e)
         {
             if (PlayBackupCollection.Count > 0)
             {
