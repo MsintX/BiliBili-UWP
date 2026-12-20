@@ -121,8 +121,57 @@ namespace BiliBili_Lib.Service
                 throw new InvalidOperationException($"排行榜接口错误（{code}）：{message}");
             }
 
-            return root["data"]?["list"]?.ToObject<List<WebVideo>>() ?? new List<WebVideo>();
+            var videos = new List<WebVideo>();
+            var items = root["data"]?["list"] as JArray;
+            if (items == null)
+                return videos;
+
+            foreach (var item in items)
+            {
+                var stat = item["stat"];
+                var owner = item["owner"];
+                int duration = item["duration"]?.Value<int>() ?? 0;
+                string durationText = duration > 0
+                    ? (duration >= 3600 ? TimeSpan.FromSeconds(duration).ToString(@"h\\:mm\\:ss") : TimeSpan.FromSeconds(duration).ToString(@"m\\:ss"))
+                    : "";
+
+                videos.Add(new WebVideo
+                {
+                    aid = item["aid"]?.ToString() ?? "",
+                    bvid = item["bvid"]?.Value<string>() ?? "",
+                    typename = item["tname"]?.Value<string>() ?? "",
+                    title = item["title"]?.Value<string>() ?? "",
+                    subtitle = "",
+                    play = ReadRankingCount(stat?["view"]),
+                    review = ReadRankingCount(stat?["reply"]),
+                    video_review = ReadRankingCount(stat?["danmaku"]),
+                    favorites = ReadRankingCount(stat?["favorite"]),
+                    mid = owner?["mid"]?.Value<int>() ?? 0,
+                    author = owner?["name"]?.Value<string>() ?? "",
+                    description = item["desc"]?.Value<string>() ?? "",
+                    create = item["pubdate"]?.ToString() ?? "",
+                    pic = item["pic"]?.Value<string>() ?? "",
+                    coins = ReadRankingCount(stat?["coin"]),
+                    duration = durationText,
+                    badgepay = false,
+                    pts = item["score"]?.Value<int>() ?? 0
+                });
+            }
+
+            return videos;
         }
+        private static int ReadRankingCount(JToken token)
+        {
+            if (token == null)
+                return 0;
+
+            long value;
+            if (!long.TryParse(token.ToString(), out value))
+                return 0;
+
+            return value > int.MaxValue ? int.MaxValue : value < 0 ? 0 : (int)value;
+        }
+
         /// <summary>
         /// 加载默认的分区内容
         /// </summary>
