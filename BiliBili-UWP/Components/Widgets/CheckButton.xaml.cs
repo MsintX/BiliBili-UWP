@@ -169,7 +169,7 @@ namespace BiliBili_UWP.Components.Widgets
             if (IsEnabled == false)
                 return;
 
-            ReleasePointerCapture(e.Pointer);
+            IconContainer.ReleasePointerCapture(e.Pointer);
             _isPointerCaptured = false;
 
             var ps = e.GetIntermediatePoints(null);
