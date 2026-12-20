@@ -762,7 +762,7 @@ namespace BiliBili_Lib.Service
         /// <param name="videoType">视频类型</param>
         /// <param name="listId">收藏夹ID</param>
         /// <returns></returns>
-        public async Task<bool> RemoveFavoriteVideoAsync(int aid, int videoType, int listId)
+        public async Task<bool> RemoveFavoriteVideoAsync(long aid, int videoType, int listId)
         {
             var param = new Dictionary<string, string>();
             param.Add("media_id", listId.ToString());
