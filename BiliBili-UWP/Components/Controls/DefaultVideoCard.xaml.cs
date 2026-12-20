@@ -25,15 +25,15 @@ namespace BiliBili_UWP.Components.Controls
             this.InitializeComponent();
         }
 
-        public int VideoId
+        public long VideoId
         {
-            get { return (int)GetValue(VideoIdProperty); }
+            get { return (long)GetValue(VideoIdProperty); }
             set { SetValue(VideoIdProperty, value); }
         }
 
         // Using a DependencyProperty as the backing store for VideoId.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty VideoIdProperty =
-            DependencyProperty.Register("VideoId", typeof(int), typeof(DefaultVideoCard), new PropertyMetadata(0));
+            DependencyProperty.Register("VideoId", typeof(long), typeof(DefaultVideoCard), new PropertyMetadata(0L));
 
         public string Title
         {
