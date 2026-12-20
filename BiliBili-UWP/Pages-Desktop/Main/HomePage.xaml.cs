@@ -92,8 +92,9 @@ namespace BiliBili_UWP.Pages.Main
             try
             {
                 var data = await channelVM._client.GetRecommendVideoAsync(idx);
-                if (data != null)
-                    data.ForEach(p => RecommendCollection.Add(p));
+                if (data == null)
+                    throw new InvalidOperationException("Bilibili 首页推荐接口未返回可解析的数据。");
+                data.ForEach(p => RecommendCollection.Add(p));
                 CheckRecommendStatus();
             }
             finally
