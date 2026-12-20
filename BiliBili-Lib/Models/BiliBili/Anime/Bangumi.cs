@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace BiliBili_Lib.Models.BiliBili.Anime
@@ -236,11 +237,65 @@ namespace BiliBili_Lib.Models.BiliBili.Anime
         public string season_title { get; set; }
         public string title { get; set; }
     }
+    [JsonConverter(typeof(BangumiStyleConverter))]
     public class BangumiStyle
     {
         public int id { get; set; }
         public string name { get; set; }
         public string url { get; set; }
+    }
+
+    public class BangumiStyleConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType)
+        {
+            return objectType == typeof(BangumiStyle);
+        }
+
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null)
+                return null;
+
+            JToken token = JToken.Load(reader);
+            if (token.Type == JTokenType.String)
+            {
+                return new BangumiStyle
+                {
+                    name = token.Value<string>()
+                };
+            }
+
+            JObject obj = token as JObject;
+            if (obj == null)
+                return new BangumiStyle();
+
+            return new BangumiStyle
+            {
+                id = obj["id"] == null ? 0 : obj["id"].Value<int>(),
+                name = obj["name"] == null ? null : obj["name"].Value<string>(),
+                url = obj["url"] == null ? null : obj["url"].Value<string>()
+            };
+        }
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+        {
+            BangumiStyle style = value as BangumiStyle;
+            if (style == null)
+            {
+                writer.WriteNull();
+                return;
+            }
+
+            writer.WriteStartObject();
+            writer.WritePropertyName("id");
+            writer.WriteValue(style.id);
+            writer.WritePropertyName("name");
+            writer.WriteValue(style.name);
+            writer.WritePropertyName("url");
+            writer.WriteValue(style.url);
+            writer.WriteEndObject();
+        }
     }
 
 }
