@@ -353,7 +353,7 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="aids">视频ID组</param>
         /// <returns></returns>
-        public async Task<bool> DeleteHistoryAsync(params int[] aids)
+        public async Task<bool> DeleteHistoryAsync(params long[] aids)
         {
             var param = new Dictionary<string, string>();
             param.Add("aid", string.Join(',', aids));
