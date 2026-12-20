@@ -40,7 +40,7 @@ namespace BiliBili_UWP.Pages_Tablet.Main
                 return;
             if (e.Parameter != null)
             {
-                if (e.Parameter is int aid)
+                if (e.Parameter is long aid)
                 {
                     await InitVideo(aid, 0, "");
                 }
@@ -68,7 +68,7 @@ namespace BiliBili_UWP.Pages_Tablet.Main
             _videoBlock.Visibility = Visibility.Visible;
             await _videoBlock.Init(startId, list);
         }
-        private async Task InitVideo(int aid, int cid, string bvid)
+        private async Task InitVideo(long aid, int cid, string bvid)
         {
             if (!Container.Children.Contains(_videoBlock))
             {
