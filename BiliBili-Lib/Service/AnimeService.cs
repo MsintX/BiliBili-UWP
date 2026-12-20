@@ -25,11 +25,102 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="isJp"><c>true</c>代表番剧，<c>false</c>代表国创</param>
         /// <returns></returns>
+        private async Task<List<AnimeModuleItem>> GetAnimeRankingItemsAsync(bool isJp)
+        {
+            string endpoint = isJp ? "/pgc/web/rank/list" : "/pgc/season/rank/web/list";
+            int seasonType = isJp ? 1 : 4;
+            string url = Api._apiBase + endpoint + "?season_type=" + seasonType.ToString() + "&day=3";
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                userAgent: WebUserAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+                throw new InvalidOperationException("番剧推荐接口没有返回数据。");
+
+            var root = JObject.Parse(response);
+            int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+            if (code != 0)
+            {
+                string message = root["message"]?.Value<string>() ?? "未知接口错误";
+                throw new InvalidOperationException($"番剧推荐接口错误（{code}）：{message}");
+            }
+
+            JToken listToken = root["result"]?["list"] ?? root["data"]?["list"];
+            var list = new List<AnimeModuleItem>();
+            foreach (var item in listToken ?? new JArray())
+            {
+                int seasonId = item["season_id"]?.Value<int>() ?? 0;
+                string title = item["title"]?.Value<string>() ?? "";
+                string cover = item["cover"]?.Value<string>() ?? "";
+                string score = item["score"]?.ToString() ?? "";
+                string indexShow = item["pub_index"]?.Value<string>()
+                    ?? item["new_ep"]?["index_show"]?.Value<string>()
+                    ?? item["index_show"]?.Value<string>() ?? "";
+                string followView = item["order"]?["follow"]?.ToString()
+                    ?? item["order"]?["view"]?.ToString()
+                    ?? item["stat"]?["follow"]?.ToString()
+                    ?? item["stat"]?["view"]?.ToString() ?? "";
+
+                if (seasonId <= 0 || string.IsNullOrWhiteSpace(title))
+                    continue;
+
+                list.Add(new AnimeModuleItem
+                {
+                    item_id = seasonId,
+                    oid = seasonId,
+                    season_id = seasonId,
+                    season_type = seasonType,
+                    type = "season",
+                    title = title,
+                    cover = cover,
+                    desc = indexShow,
+                    badge = string.IsNullOrWhiteSpace(score) ? indexShow : score + "分",
+                    link = "https://www.bilibili.com/bangumi/play/ss" + seasonId.ToString(),
+                    stat = new Stat { follow_view = followView }
+                });
+            }
+
+            return list;
+        }
+
         public async Task<List<AnimeModule>> GetAnimeSquareAsync(bool isJp = true)
         {
-            string api = isJp ? Api.ANIME_JP_SQUARE : Api.ANIME_CHN_SQUARE;
-            var url = BiliTool.UrlContact(api, null, true);
-            return await BiliTool.ConvertEntityFromWebAsync<List<AnimeModule>>(url, "result.modules");
+            var items = await GetAnimeRankingItemsAsync(isJp);
+            int hotId = isJp ? 119 : 124;
+            var cards = items.Take(10).Select(p => new Card
+            {
+                title = p.title,
+                cover = p.cover,
+                badge = p.badge,
+                pts = p.stat?.follow_view ?? "",
+                oid = p.season_id,
+                season_type = p.season_type,
+                type = "season",
+                link = p.link
+            }).ToList();
+
+            return new List<AnimeModule>
+            {
+                new AnimeModule
+                {
+                    module_id = hotId,
+                    title = "推荐",
+                    style = "items",
+                    items = items
+                },
+                new AnimeModule
+                {
+                    module_id = hotId + 1,
+                    title = "排行榜",
+                    style = "rank",
+                    items = new List<AnimeModuleItem>
+                    {
+                        new AnimeModuleItem { title = isJp ? "番剧热度榜" : "国创热度榜", cards = cards }
+                    }
+                }
+            };
         }
         /// <summary>
         /// 获取区块刷新信息
@@ -39,11 +130,7 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<AnimeModuleItem>> GetAnimeSectionExchange(int type, int moduleId)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("type", type.ToString());
-            param.Add("oid", moduleId.ToString());
-            string url = BiliTool.UrlContact(Api.ANIME_EXCHANGE, param, true);
-            return await BiliTool.ConvertEntityFromWebAsync<List<AnimeModuleItem>>(url, "result");
+            return await GetAnimeRankingItemsAsync(moduleId != 124);
         }
         /// <summary>
         /// 获取番剧、电影详情
