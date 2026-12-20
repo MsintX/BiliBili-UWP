@@ -17,6 +17,19 @@ using Windows.Web.Http;
 
 namespace BiliBili_Lib.Service
 {
+    public sealed class VideoDetailLoadException : Exception
+    {
+        public string FriendlyMessage { get; private set; }
+        public string DetailedError { get; private set; }
+
+        public VideoDetailLoadException(string friendlyMessage, string detailedError, Exception innerException = null)
+            : base(friendlyMessage, innerException)
+        {
+            FriendlyMessage = friendlyMessage;
+            DetailedError = detailedError;
+        }
+    }
+
     public class VideoService
     {
         public VideoService()
@@ -162,17 +175,273 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="aid">视频avid</param>
         /// <returns></returns>
-        public async Task<VideoDetail> GetVideoDetailAsync(long aid,string fromSign="",string bvId="")
+        public async Task<VideoDetail> GetVideoDetailAsync(long aid, string fromSign = "", string bvId = "")
         {
+            if (aid <= 0 && string.IsNullOrWhiteSpace(bvId))
+                throw new VideoDetailLoadException("视频编号无效，无法获取视频信息。", "获取视频详情失败：aid 和 bvid 均为空。");
+
             var param = new Dictionary<string, string>();
             if (aid > 0)
                 param.Add("aid", aid.ToString());
             else
-                param.Add("bvid", bvId.ToString());
-            param.Add("from_spmid", fromSign);
+                param.Add("bvid", bvId);
+            if (!string.IsNullOrWhiteSpace(fromSign))
+                param.Add("from_spmid", fromSign);
+
             string url = BiliTool.UrlContact(Api.VIDEO_DETAIL_INFO, param, true);
-            var data = await BiliTool.ConvertEntityFromWebAsync<VideoDetail>(url,needReferer:true);
-            return data;
+            string requestError = null;
+            const string userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                errorCallback: error => requestError = error,
+                userAgent: userAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+            {
+                string details = string.IsNullOrWhiteSpace(requestError)
+                    ? $"请求地址：{url}{Environment.NewLine}服务器没有返回响应内容。"
+                    : requestError;
+                throw new VideoDetailLoadException("连接 Bilibili 失败，请检查网络连接后重试。", details);
+            }
+
+            JObject root;
+            try
+            {
+                root = JObject.Parse(response);
+            }
+            catch (Exception ex)
+            {
+                throw new VideoDetailLoadException(
+                    "服务器返回的数据无法识别，请稍后重试。",
+                    $"请求地址：{url}{Environment.NewLine}JSON 解析失败：{ex}{Environment.NewLine}服务器响应：{response}",
+                    ex);
+            }
+
+            int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+            string apiMessage = root["message"]?.Value<string>() ?? root["msg"]?.Value<string>() ?? "未知接口错误";
+            if (code != 0)
+            {
+                string friendlyMessage;
+                switch (code)
+                {
+                    case -101:
+                        friendlyMessage = "登录状态可能已失效，请重新登录后重试。";
+                        break;
+                    case -400:
+                        friendlyMessage = "视频请求参数无效。";
+                        break;
+                    case -403:
+                        friendlyMessage = "当前账号没有权限查看这个视频。";
+                        break;
+                    case -404:
+                    case 62002:
+                        friendlyMessage = "视频不存在、已删除或暂时不可见。";
+                        break;
+                    default:
+                        friendlyMessage = "Bilibili 暂时无法提供该视频的信息。";
+                        break;
+                }
+
+                throw new VideoDetailLoadException(
+                    friendlyMessage,
+                    $"请求地址：{url}{Environment.NewLine}Bilibili API 错误码：{code}{Environment.NewLine}接口消息：{apiMessage}{Environment.NewLine}服务器完整响应：{response}");
+            }
+
+            VideoDetail detail;
+            try
+            {
+                if (root["data"] == null || root["data"].Type == JTokenType.Null)
+                    throw new JsonSerializationException("响应中缺少 data 对象。");
+                detail = root["data"].ToObject<VideoDetail>();
+            }
+            catch (Exception ex)
+            {
+                throw new VideoDetailLoadException(
+                    "视频信息解析失败，可能是 Bilibili 接口数据结构发生了变化。",
+                    $"请求地址：{url}{Environment.NewLine}反序列化异常：{ex}{Environment.NewLine}服务器完整响应：{response}",
+                    ex);
+            }
+
+            if (detail == null || detail.aid <= 0)
+            {
+                throw new VideoDetailLoadException(
+                    "没有获取到有效的视频信息，视频可能已失效。",
+                    $"请求地址：{url}{Environment.NewLine}解析结果为空或 aid 无效。{Environment.NewLine}服务器完整响应：{response}");
+            }
+
+            if (detail.owner == null)
+            {
+                throw new VideoDetailLoadException(
+                    "视频作者信息不完整，暂时无法打开视频详情。",
+                    $"请求地址：{url}{Environment.NewLine}响应 data 缺少 owner。{Environment.NewLine}服务器完整响应：{response}");
+            }
+
+            if (detail.stat == null)
+                detail.stat = new VideoStat();
+            if (detail.req_user == null)
+                detail.req_user = new ReqestUser();
+
+            if (string.IsNullOrWhiteSpace(detail.redirect_url) && (detail.pages == null || detail.pages.Count == 0))
+            {
+                try
+                {
+                    detail.pages = await GetVideoPartsAsync(detail.aid);
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Warn("补充获取视频分P信息失败", ex);
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(detail.redirect_url) && (detail.pages == null || detail.pages.Count == 0))
+            {
+                throw new VideoDetailLoadException(
+                    "没有获取到视频分P信息，请稍后重试。",
+                    $"请求地址：{url}{Environment.NewLine}详情接口已返回视频基本信息，但 pages 为空，且 /x/player/pagelist 未能提供分P数据。{Environment.NewLine}服务器完整响应：{response}");
+            }
+
+            // 新版 view 接口不再保证把标签、相关视频和用户操作状态一并返回，按需补齐。
+            var supplementalTasks = new List<Task>();
+
+            if (detail.tag == null || detail.tag.Count == 0)
+            {
+                supplementalTasks.Add(Task.Run(async () =>
+                {
+                    try
+                    {
+                        var tags = await GetVideoTagsAsync(detail.aid, detail.bvid, detail.cid);
+                        if (tags != null)
+                            detail.tag = tags;
+                    }
+                    catch (Exception ex)
+                    {
+                        BiliTool._logger.Warn($"补充获取视频标签失败：{detail.aid}", ex);
+                    }
+                }));
+            }
+
+            if (detail.relates == null || detail.relates.Count == 0)
+            {
+                supplementalTasks.Add(Task.Run(async () =>
+                {
+                    try
+                    {
+                        var related = await GetVideoRelatedAsync(detail.aid);
+                        if (related != null)
+                            detail.relates = related;
+                    }
+                    catch (Exception ex)
+                    {
+                        BiliTool._logger.Warn($"补充获取相关视频失败：{detail.aid}", ex);
+                    }
+                }));
+            }
+
+            if (!string.IsNullOrWhiteSpace(BiliTool.mid) && BiliTool.mid != "0")
+            {
+                supplementalTasks.Add(Task.Run(async () =>
+                {
+                    try
+                    {
+                        detail.req_user.like = await CheckVideoStatusAsync(detail.aid, "like") ? 1 : 0;
+                    }
+                    catch (Exception ex)
+                    {
+                        BiliTool._logger.Warn($"获取视频点赞状态失败：{detail.aid}", ex);
+                    }
+                }));
+                supplementalTasks.Add(Task.Run(async () =>
+                {
+                    try
+                    {
+                        detail.req_user.coin = await CheckVideoStatusAsync(detail.aid, "coin") ? 1 : 0;
+                    }
+                    catch (Exception ex)
+                    {
+                        BiliTool._logger.Warn($"获取视频投币状态失败：{detail.aid}", ex);
+                    }
+                }));
+                supplementalTasks.Add(Task.Run(async () =>
+                {
+                    try
+                    {
+                        detail.req_user.favorite = await CheckVideoStatusAsync(detail.aid, "favorite") ? 1 : 0;
+                    }
+                    catch (Exception ex)
+                    {
+                        BiliTool._logger.Warn($"获取视频收藏状态失败：{detail.aid}", ex);
+                    }
+                }));
+                supplementalTasks.Add(Task.Run(async () =>
+                {
+                    try
+                    {
+                        int attribute = await GetUserRelationAttributeAsync(detail.owner.mid);
+                        detail.req_user.attention = (attribute & 2) == 2 ? 1 : 0;
+                    }
+                    catch (Exception ex)
+                    {
+                        BiliTool._logger.Warn($"获取视频作者关注状态失败：{detail.owner.mid}", ex);
+                    }
+                }));
+            }
+
+            if (supplementalTasks.Count > 0)
+                await Task.WhenAll(supplementalTasks);
+
+            return detail;
+        }
+
+        /// <summary>
+        /// 获取视频标签（新 view 接口不一定包含标签列表）
+        /// </summary>
+        public async Task<List<VideoTag>> GetVideoTagsAsync(long aid, string bvId = "", int cid = 0)
+        {
+            var param = new Dictionary<string, string>();
+            if (aid > 0)
+                param.Add("aid", aid.ToString());
+            else if (!string.IsNullOrWhiteSpace(bvId))
+                param.Add("bvid", bvId);
+            else
+                return new List<VideoTag>();
+
+            if (cid > 0)
+                param.Add("cid", cid.ToString());
+
+            string url = BiliTool.UrlContact(Api.VIDEO_TAG, param, true);
+            string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true);
+            if (string.IsNullOrWhiteSpace(response))
+                return new List<VideoTag>();
+
+            var root = JObject.Parse(response);
+            if (root["code"] == null || root["code"].Value<int>() != 0)
+                return new List<VideoTag>();
+
+            var tags = root["data"]?.ToObject<List<VideoTag>>() ?? new List<VideoTag>();
+            return tags.Where(p => p != null && p.tag_id > 0).ToList();
+        }
+
+        private async Task<int> GetUserRelationAttributeAsync(int userId)
+        {
+            if (userId <= 0)
+                return 0;
+
+            var param = new Dictionary<string, string>
+            {
+                { "fid", userId.ToString() }
+            };
+            string url = BiliTool.UrlContact(Api.ACCOUNT_USER_RELATION, param, true);
+            string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true);
+            if (string.IsNullOrWhiteSpace(response))
+                return 0;
+
+            var root = JObject.Parse(response);
+            if (root["code"] == null || root["code"].Value<int>() != 0)
+                return 0;
+
+            return root["data"]?["attribute"]?.Value<int>() ?? 0;
         }
         /// <summary>
         /// 获取视频简易信息
