@@ -43,7 +43,7 @@
         <Grid VerticalAlignment="Center" Width="40" Height="40" x:Name="LayoutRoot">
             <bubble:BubbleView HorizontalAlignment="Stretch" VerticalAlignment="Stretch" x:Name="BubbleView"
                                Foreground="{ThemeResource PrimaryColor}"/>
-            <Border Width="35" Height="35" CornerRadius="20" BorderBrush="{ThemeResource LineColor}" BorderThickness="1"
+            <Border Width="35" Height="35" BorderBrush="{ThemeResource LineColor}" BorderThickness="1"
                     Background="{ThemeResource TransparentBackground}" x:Name="IconContainer" VerticalAlignment="Center" HorizontalAlignment="Center"
                     PointerPressed="Grid_PointerPressed" PointerMoved="Grid_PointerMoved" PointerReleased="Grid_PointerReleased" >
                 <TextBlock Text="{x:Bind Icon,Mode=OneWay}" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center"
