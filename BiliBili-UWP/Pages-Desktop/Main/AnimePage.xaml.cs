@@ -65,44 +65,59 @@ namespace BiliBili_UWP.Pages.Main
         }
         public async Task Refresh()
         {
-            Reset();
-            LoadingBar.Visibility = Visibility.Visible;
-            var data = await _animeService.GetAnimeSquareAsync(isJP);
-            if (data != null && data.Count > 0)
+            while (true)
             {
-                //Banner
-                var banners = data.Where(p => p.style == "banner").FirstOrDefault();
-                if (banners != null)
+                Reset();
+                LoadingBar.Visibility = Visibility.Visible;
+                try
                 {
-                    BannerContainer.Visibility = Visibility.Visible;
-                    banners.items.ForEach(p => BannerCollection.Add(p));
-                    BannerContainer.HolderVisibility = BannerCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-                }
-                int hot_id = isJP ? 119 : 124;
-                var hot = data.Where(p => p.module_id == hot_id).FirstOrDefault();
-                if (hot != null)
-                {
-                    HotContainer.Visibility = Visibility.Visible;
-                    hot.items.ForEach(p => HotCollection.Add(p));
-                    HotContainer.HolderVisibility = HotCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-                }
-                var rank = data.Where(p => p.style == "rank").FirstOrDefault();
-                if (rank != null)
-                {
-                    RankContainer.Visibility = Visibility.Visible;
-                    foreach (var item in rank.items)
+                    var data = await _animeService.GetAnimeSquareAsync(isJP);
+                    if (data != null && data.Count > 0)
                     {
-                        item.cards = item.cards.Take(3).ToList();
-                        for (int i = 0; i < item.cards.Count; i++)
+                        //Banner
+                        var banners = data.Where(p => p.style == "banner").FirstOrDefault();
+                        if (banners != null)
                         {
-                            item.cards[i].render_sign = $"ms-appx:///Assets/Rank/ic_live_rank_{i + 1}.png";
+                            BannerContainer.Visibility = Visibility.Visible;
+                            banners.items.ForEach(p => BannerCollection.Add(p));
+                            BannerContainer.HolderVisibility = BannerCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
                         }
-                        RankCollection.Add(item);
+                        int hot_id = isJP ? 119 : 124;
+                        var hot = data.Where(p => p.module_id == hot_id).FirstOrDefault();
+                        if (hot != null)
+                        {
+                            HotContainer.Visibility = Visibility.Visible;
+                            hot.items.ForEach(p => HotCollection.Add(p));
+                            HotContainer.HolderVisibility = HotCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                        }
+                        var rank = data.Where(p => p.style == "rank").FirstOrDefault();
+                        if (rank != null)
+                        {
+                            RankContainer.Visibility = Visibility.Visible;
+                            foreach (var item in rank.items)
+                            {
+                                item.cards = item.cards.Take(3).ToList();
+                                for (int i = 0; i < item.cards.Count; i++)
+                                {
+                                    item.cards[i].render_sign = $"ms-appx:///Assets/Rank/ic_live_rank_{i + 1}.png";
+                                }
+                                RankCollection.Add(item);
+                            }
+                            RankContainer.HolderVisibility = RankCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                        }
                     }
-                    RankContainer.HolderVisibility = RankCollection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    if (!await LoadErrorDialog.ShowAsync(isJP ? "番剧" : "国创", ex))
+                        return;
+                }
+                finally
+                {
+                    LoadingBar.Visibility = Visibility.Collapsed;
                 }
             }
-            LoadingBar.Visibility = Visibility.Collapsed;
         }
 
         private void SubRegionButton_Click(object sender, RoutedEventArgs e)
