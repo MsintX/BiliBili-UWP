@@ -59,6 +59,13 @@ namespace BiliBili_Lib.Service
             return response;
         }
 
+        public async Task<int> GetUnreadDynamicCountAsync()
+        {
+            string url = Api._apiBase + "/x/polymer/web-dynamic/v1/feed/all?type=all&platform=web&timezone_offset=-480";
+            var response = await GetWebDynamicFeedAsync(url);
+            return response?.new_num ?? 0;
+        }
+
         private async Task<NewDynamicResponse> GetWebDynamicFeedAsync(string url)
         {
             string requestError = null;
@@ -127,21 +134,21 @@ namespace BiliBili_Lib.Service
             if (author == null || dynamic == null)
                 return null;
 
-            long uidValue = author["mid"]?.Value<long>() ?? 0;
+            long uidValue = ReadInt64(author["mid"]);
             int uid = uidValue > int.MaxValue ? int.MaxValue : uidValue < 0 ? 0 : (int)uidValue;
             string name = author["name"]?.Value<string>() ?? "";
             string face = author["face"]?.Value<string>() ?? "";
-            long timestampValue = author["pub_ts"]?.Value<long>() ?? 0;
+            long timestampValue = ReadInt64(author["pub_ts"]);
             int timestamp = timestampValue > int.MaxValue ? int.MaxValue : (int)timestampValue;
             string dynamicId = item["id_str"]?.Value<string>() ?? item["id"]?.ToString() ?? "";
             string description = dynamic["desc"]?["text"]?.Value<string>() ?? "";
             string dynamicType = item["type"]?.Value<string>() ?? "";
             var major = dynamic["major"];
             var stats = modules?["module_stat"];
-            int like = stats?["like"]?["count"]?.Value<int>() ?? 0;
-            int reply = stats?["comment"]?["count"]?.Value<int>() ?? 0;
-            int repost = stats?["forward"]?["count"]?.Value<int>() ?? 0;
-            int view = major?["archive"]?["stat"]?["play"]?.Value<int>() ?? 0;
+            int like = ReadInt32(stats?["like"]?["count"]);
+            int reply = ReadInt32(stats?["comment"]?["count"]);
+            int repost = ReadInt32(stats?["forward"]?["count"]);
+            int view = ReadInt32(major?["archive"]?["stat"]?["play"]);
             int type = 4;
             string card;
 
@@ -165,7 +172,7 @@ namespace BiliBili_Lib.Service
                     ["pic"] = archive?["cover"]?.DeepClone() ?? new JValue(""),
                     ["desc"] = archive?["desc"]?.DeepClone() ?? new JValue(""),
                     ["dynamic"] = description,
-                    ["duration"] = archive?["duration"]?.Value<int>() ?? 0,
+                    ["duration"] = ParseDuration(archive?["duration"]),
                     ["owner"] = owner,
                     ["stat"] = new JObject { ["reply"] = reply, ["view"] = view }
                 };
@@ -200,19 +207,27 @@ namespace BiliBili_Lib.Service
             {
                 type = 512;
                 var pgc = major?["pgc"];
+                long episodeId = ReadInt64(pgc?["epid"] ?? pgc?["episode_id"] ?? pgc?["ep_id"]);
+                long seasonId = ReadInt64(pgc?["season_id"]);
+                string pgcTitle = pgc?["title"]?.Value<string>() ?? "";
+                string pgcCover = pgc?["cover"]?.Value<string>() ?? "";
                 card = new JObject
                 {
                     ["aid"] = pgc?["aid"]?.DeepClone() ?? new JValue(0),
                     ["cid"] = pgc?["cid"]?.DeepClone() ?? new JValue(0),
-                    ["cover"] = pgc?["cover"]?.DeepClone() ?? new JValue(""),
-                    ["episode_id"] = pgc?["epid"]?.DeepClone() ?? new JValue(0),
-                    ["index_title"] = pgc?["index"]?.DeepClone() ?? new JValue(""),
+                    ["cover"] = pgcCover,
+                    ["episode_id"] = episodeId,
+                    ["index_title"] = pgc?["index"]?.Value<string>() ?? pgc?["title"]?.Value<string>() ?? "",
+                    ["show_title"] = pgc?["index"]?.Value<string>() ?? pgcTitle,
+                    ["url"] = episodeId > 0
+                        ? "https://www.bilibili.com/bangumi/play/ep" + episodeId.ToString()
+                        : "https://www.bilibili.com/bangumi/play/ss" + seasonId.ToString(),
                     ["season"] = new JObject
                     {
-                        ["cover"] = pgc?["cover"]?.DeepClone() ?? new JValue(""),
-                        ["square_cover"] = pgc?["cover"]?.DeepClone() ?? new JValue(""),
-                        ["season_id"] = pgc?["season_id"]?.DeepClone() ?? new JValue(0),
-                        ["title"] = pgc?["title"]?.DeepClone() ?? new JValue("")
+                        ["cover"] = pgcCover,
+                        ["square_cover"] = pgcCover,
+                        ["season_id"] = seasonId,
+                        ["title"] = pgcTitle
                     },
                     ["stat"] = new JObject { ["reply"] = reply }
                 }.ToString(Formatting.None);
@@ -221,19 +236,50 @@ namespace BiliBili_Lib.Service
             {
                 type = 1;
                 var origin = item["orig"];
-                var originText = origin?["modules"]?["module_dynamic"]?["desc"]?["text"]?.Value<string>() ?? "";
+                var originTopic = ConvertWebDynamicToTopic(origin);
+                int originType = originTopic?.desc?.type ?? 4;
+                string originCard = originTopic?.card;
+                if (string.IsNullOrWhiteSpace(originCard))
+                {
+                    string originText = origin?["modules"]?["module_dynamic"]?["desc"]?["text"]?.Value<string>() ?? "";
+                    originCard = new JObject
+                    {
+                        ["item"] = new JObject
+                        {
+                            ["uid"] = ReadInt32(origin?["modules"]?["module_author"]?["mid"]),
+                            ["content"] = originText,
+                            ["timestamp"] = ReadInt32(origin?["modules"]?["module_author"]?["pub_ts"]),
+                            ["reply"] = 0
+                        }
+                    }.ToString(Formatting.None);
+                }
+
+                var originAuthor = origin?["modules"]?["module_author"];
+                int originUid = ReadInt32(originAuthor?["mid"]);
+                var originUser = new JObject
+                {
+                    ["info"] = new JObject
+                    {
+                        ["uid"] = originUid,
+                        ["uname"] = originAuthor?["name"]?.Value<string>() ?? "",
+                        ["face"] = originAuthor?["face"]?.Value<string>() ?? ""
+                    }
+                };
+
                 card = new JObject
                 {
                     ["user"] = owner,
                     ["item"] = new JObject
                     {
-                        ["rp_id"] = dynamicId,
+                        ["rp_id"] = 0,
                         ["uid"] = uid,
                         ["content"] = description,
                         ["timestamp"] = timestamp,
-                        ["reply"] = reply
+                        ["reply"] = reply,
+                        ["orig_type"] = originType
                     },
-                    ["origin"] = originText
+                    ["origin"] = originCard,
+                    ["origin_user"] = originUser
                 }.ToString(Formatting.None);
             }
             else
@@ -280,6 +326,39 @@ namespace BiliBili_Lib.Service
 
             return topic;
         }
+        private static long ReadInt64(JToken token)
+        {
+            if (token == null)
+                return 0;
+            long value;
+            return long.TryParse(token.ToString(), out value) ? value : 0;
+        }
+
+        private static int ReadInt32(JToken token)
+        {
+            long value = ReadInt64(token);
+            if (value > int.MaxValue)
+                return int.MaxValue;
+            if (value < int.MinValue)
+                return int.MinValue;
+            return (int)value;
+        }
+
+        private static int ParseDuration(JToken token)
+        {
+            if (token == null)
+                return 0;
+
+            int seconds;
+            if (int.TryParse(token.ToString(), out seconds))
+                return seconds;
+
+            TimeSpan duration;
+            return TimeSpan.TryParse(token.ToString(), out duration)
+                ? (int)Math.Max(0, duration.TotalSeconds)
+                : 0;
+        }
+
         /// <summary>
         /// 获取历史动态
         /// </summary>
