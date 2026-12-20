@@ -121,7 +121,7 @@
         <RelativePanel Padding="{StaticResource ContainerPadding}" x:Name="Header">
             <TextBlock Style="{StaticResource AppLogoStyle}" x:Name="AppLogo" Text="&#xE902;" RelativePanel.AlignLeftWithPanel="True"/>
             <Button Style="{StaticResource DefaultCircleButtonStyle}" Content="&#xE900;" RelativePanel.AlignRightWithPanel="True" RelativePanel.AlignVerticalCenterWithPanel="True"
-                    x:Name="RegionButton" Flyout="{StaticResource RegionFlyout}" FontSize="20"/>
+                    x:Name="RegionButton" Flyout="{StaticResource RegionFlyout}" FontSize="20" FontFamily="{StaticResource Icon}"/>
         </RelativePanel>
         <Grid Grid.Row="1" x:Name="AccountContainer" Padding="{StaticResource ContainerPadding}" Margin="0,20,0,0">
             <account:SideSlimAccountPanel x:Name="AccountPanel"/>
