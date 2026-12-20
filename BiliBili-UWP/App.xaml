@@ -5,6 +5,7 @@
     xmlns:local="using:BiliBili_UWP">
     <Application.Resources>
         <ResourceDictionary>
+            <Color x:Key="SystemAccentColor">#ED5B8C</Color>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <ResourceDictionary Source="ms-appx:///Template/Fonts.xaml"/>
