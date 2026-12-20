@@ -62,18 +62,24 @@ namespace BiliBili_UWP.Pages.Main
         }
         public async Task Refresh()
         {
-            if (PageContainer.Visibility == Visibility.Collapsed)
-                PageContainer.Visibility = Visibility.Visible;
-            try
+            while (true)
             {
-                await channelVM.GetChannelSquareAsync();
+                if (PageContainer.Visibility == Visibility.Collapsed)
+                    PageContainer.Visibility = Visibility.Visible;
+                try
+                {
+                    await channelVM.GetChannelSquareAsync();
+                    ScanPanel.Visibility = App.BiliViewModel.IsLogin ? Visibility.Visible : Visibility.Collapsed;
+                    await RefreshVideo();
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("加载首页失败", ex);
+                    if (!await LoadErrorDialog.ShowAsync("首页", ex))
+                        return;
+                }
             }
-            catch (Exception ex)
-            {
-                BiliTool._logger.Error("加载首页频道信息失败", ex);
-            }
-            ScanPanel.Visibility = App.BiliViewModel.IsLogin ? Visibility.Visible : Visibility.Collapsed;
-            await RefreshVideo();
         }
 
         private async Task LoadMoreRecommendVideo()
@@ -82,10 +88,16 @@ namespace BiliBili_UWP.Pages.Main
             VideoLoadingBar.Visibility = Visibility.Visible;
             if (RecommendCollection.Count > 0)
                 idx = RecommendCollection.Last().idx;
-            var data = await channelVM._client.GetRecommendVideoAsync(idx);
-            data.ForEach(p => RecommendCollection.Add(p));
-            CheckRecommendStatus();
-            VideoLoadingBar.Visibility = Visibility.Collapsed;
+            try
+            {
+                var data = await channelVM._client.GetRecommendVideoAsync(idx);
+                data.ForEach(p => RecommendCollection.Add(p));
+                CheckRecommendStatus();
+            }
+            finally
+            {
+                VideoLoadingBar.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void CheckRecommendStatus()
@@ -98,8 +110,27 @@ namespace BiliBili_UWP.Pages.Main
             if (_isRecommendRequesting)
                 return;
             _isRecommendRequesting = true;
-            await LoadMoreRecommendVideo();
-            _isRecommendRequesting = false;
+            try
+            {
+                while (true)
+                {
+                    try
+                    {
+                        await LoadMoreRecommendVideo();
+                        break;
+                    }
+                    catch (Exception ex)
+                    {
+                        BiliTool._logger.Error("加载首页推荐视频失败", ex);
+                        if (!await LoadErrorDialog.ShowAsync("首页推荐", ex))
+                            break;
+                    }
+                }
+            }
+            finally
+            {
+                _isRecommendRequesting = false;
+            }
         }
 
         private void RecommendVideoView_ItemClick(object sender, ItemClickEventArgs e)
@@ -120,13 +151,26 @@ namespace BiliBili_UWP.Pages.Main
 
         private async Task RefreshVideo()
         {
-            RecommendCollection.Clear();
-            _scrollOffset = 0;
-            int i = 0;
-            while (i < 2)
+            while (true)
             {
-                await LoadMoreRecommendVideo();
-                i++;
+                RecommendCollection.Clear();
+                _scrollOffset = 0;
+                try
+                {
+                    int i = 0;
+                    while (i < 2)
+                    {
+                        await LoadMoreRecommendVideo();
+                        i++;
+                    }
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("刷新首页推荐视频失败", ex);
+                    if (!await LoadErrorDialog.ShowAsync("首页推荐", ex))
+                        return;
+                }
             }
         }
 
