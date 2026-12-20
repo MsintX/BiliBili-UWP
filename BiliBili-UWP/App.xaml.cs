@@ -91,6 +91,7 @@ namespace BiliBili_UWP
         {
             var dialog = new ContentDialog
             {
+                Style = (Style)Application.Current.Resources["DefaultContentDialogStyle"],
                 Title = title,
                 Content = new ScrollViewer
                 {
