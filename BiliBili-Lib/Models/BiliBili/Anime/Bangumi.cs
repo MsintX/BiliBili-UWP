@@ -89,7 +89,7 @@ namespace BiliBili_Lib.Models.BiliBili.Anime
             public string play { get; set; }
             public int reply { get; set; }
             public int share { get; set; }
-            public int views { get; set; }
+            public long views { get; set; }
         }
 
         public class Limit
