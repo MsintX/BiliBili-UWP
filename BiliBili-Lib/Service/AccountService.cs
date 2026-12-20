@@ -29,12 +29,57 @@ namespace BiliBili_Lib.Service
         private string _refreshToken;
         private string _userId;
         public int _expiry;
+        private const string WebUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+        private long _historyMax = 0;
+        private long _historyViewAt = 0;
+        private string _historyBusiness = "archive";
+
         public Me Me;
         public AccountService(TokenPackage p)
         {
             InitToken(p);
         }
         public event EventHandler<TokenPackage> TokenChanged;
+        private async Task<JObject> GetWebApiObjectAsync(string url, string operation)
+        {
+            string responseError = null;
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                errorCallback: error => responseError = error,
+                userAgent: WebUserAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+            {
+                string details = string.IsNullOrWhiteSpace(responseError) ? "服务器没有返回响应内容。" : responseError;
+                throw new InvalidOperationException(operation + "失败。" + Environment.NewLine + details);
+            }
+
+            JObject root;
+            try
+            {
+                root = JObject.Parse(response);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException(operation + "失败：服务器响应不是有效 JSON。" + Environment.NewLine + response, ex);
+            }
+
+            int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+            if (code != 0)
+            {
+                string message = root["message"]?.Value<string>()
+                    ?? root["msg"]?.Value<string>()
+                    ?? "未知接口错误";
+                throw new InvalidOperationException(operation + "失败（" + code.ToString() + "）：" + message
+                    + Environment.NewLine + "请求地址：" + url
+                    + Environment.NewLine + "服务器响应：" + response);
+            }
+
+            return root;
+        }
+
         private void InitToken(TokenPackage p)
         {
             BiliTool._accessToken = _accessToken = p.AccessToken;
@@ -333,9 +378,79 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<VideoDetail>> GetVideoHistoryAsync(int page = 1)
         {
-            string url = Api.ACCOUNT_HISTORY + $"?pn={page}&ps=40";
-            var data = await BiliTool.ConvertEntityFromWebAsync<List<VideoDetail>>(url);
-            return data;
+            if (page <= 1)
+            {
+                _historyMax = 0;
+                _historyViewAt = 0;
+                _historyBusiness = "archive";
+            }
+
+            string url = Api._apiBase + "/x/web-interface/history/cursor"
+                + "?ps=30&type=archive&business=archive"
+                + "&max=" + _historyMax.ToString()
+                + "&view_at=" + _historyViewAt.ToString();
+
+            JObject root = await GetWebApiObjectAsync(url, "观看历史");
+            var data = root["data"];
+            var cursor = data?["cursor"];
+            if (cursor != null)
+            {
+                _historyMax = cursor["max"]?.Value<long>() ?? _historyMax;
+                _historyViewAt = cursor["view_at"]?.Value<long>() ?? _historyViewAt;
+                _historyBusiness = cursor["business"]?.Value<string>() ?? "archive";
+            }
+
+            var result = new List<VideoDetail>();
+            var list = data?["list"] as JArray;
+            if (list == null)
+                return result;
+
+            foreach (var entry in list)
+            {
+                var history = entry?["history"];
+                if (history == null || history["business"]?.Value<string>() != "archive")
+                    continue;
+
+                long aid = history["oid"]?.Value<long>() ?? 0;
+                long cid = history["cid"]?.Value<long>() ?? 0;
+                if (aid <= 0 || cid <= 0)
+                    continue;
+
+                var owner = new VideoOwner
+                {
+                    mid = entry["author_mid"]?.Value<int>() ?? 0,
+                    name = entry["author_name"]?.Value<string>() ?? "",
+                    face = entry["author_face"]?.Value<string>() ?? ""
+                };
+                result.Add(new VideoDetail
+                {
+                    aid = aid,
+                    bvid = history["bvid"]?.Value<string>() ?? "",
+                    cid = cid,
+                    title = entry["title"]?.Value<string>() ?? "",
+                    pic = entry["cover"]?.Value<string>() ?? "",
+                    duration = entry["duration"]?.Value<int>() ?? 0,
+                    owner = owner,
+                    stat = new VideoStat(),
+                    req_user = new ReqestUser(),
+                    pages = new List<VideoPart>
+                    {
+                        new VideoPart
+                        {
+                            cid = cid,
+                            page = history["page"]?.Value<int>() ?? 1,
+                            part = entry["show_title"]?.Value<string>() ?? history["part"]?.Value<string>() ?? ""
+                        }
+                    },
+                    history = new VideoDetail.History
+                    {
+                        cid = cid,
+                        progress = entry["progress"]?.Value<int>() ?? 0
+                    }
+                });
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -373,31 +488,24 @@ namespace BiliBili_Lib.Service
         /// <returns>Item1: 我创建的；Item2: 我收藏的</returns>
         public async Task<Tuple<List<FavoriteItem>, List<FavoriteItem>>> GetMyMainlyFavoritesAsync()
         {
-            var param = new Dictionary<string, string>();
-            param.Add("up_mid", _userId);
-            string url = BiliTool.UrlContact(Api.ACCOUNT_MEDIALIST, param, true);
-            string response = await BiliTool.GetTextFromWebAsync(url);
-            try
-            {
-                var jarr = JArray.Parse(response);
-                bool hasMy = jarr[0]["mediaListResponse"] != null;
-                bool hasOther = jarr[1]["mediaListResponse"] != null;
-                var myList = new List<FavoriteItem>();
-                var otherList = new List<FavoriteItem>();
-                if (hasMy)
-                {
-                    myList = JsonConvert.DeserializeObject<List<FavoriteItem>>(jarr[0].SelectToken("mediaListResponse.list").ToString());
-                }
-                if (hasOther)
-                {
-                    otherList = JsonConvert.DeserializeObject<List<FavoriteItem>>(jarr[1].SelectToken("mediaListResponse.list").ToString());
-                }
-                return new Tuple<List<FavoriteItem>, List<FavoriteItem>>(myList, otherList);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
+            string uid = string.IsNullOrWhiteSpace(_userId) ? BiliTool.mid : _userId;
+            if (string.IsNullOrWhiteSpace(uid) || uid == "0")
+                throw new InvalidOperationException("当前账户没有有效的用户 ID。");
+
+            string createdUrl = Api._apiBase + "/x/v3/fav/folder/created/list-all?up_mid="
+                + Uri.EscapeDataString(uid) + "&type=2";
+            string collectedUrl = Api._apiBase + "/x/v3/fav/folder/collected/list?up_mid="
+                + Uri.EscapeDataString(uid) + "&ps=20&pn=1";
+
+            JObject createdRoot = await GetWebApiObjectAsync(createdUrl, "获取我创建的收藏夹");
+            JObject collectedRoot = await GetWebApiObjectAsync(collectedUrl, "获取我收藏的收藏夹");
+
+            var created = createdRoot["data"]?["list"]?.ToObject<List<FavoriteItem>>()
+                ?? new List<FavoriteItem>();
+            var collected = collectedRoot["data"]?["list"]?.ToObject<List<FavoriteItem>>()
+                ?? new List<FavoriteItem>();
+
+            return new Tuple<List<FavoriteItem>, List<FavoriteItem>>(created, collected);
         }
 
         /// <summary>
@@ -406,15 +514,13 @@ namespace BiliBili_Lib.Service
         /// <param name="uid">用户ID</param>
         /// <param name="pn">页码</param>
         /// <returns></returns>
-        public async Task<List<FavoriteItem>> GetFavoritesAsync(int uid,int pn=1)
+        public async Task<List<FavoriteItem>> GetFavoritesAsync(int uid, int pn = 1)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("up_mid", uid.ToString());
-            param.Add("ps", "20");
-            param.Add("pn", pn.ToString());
-            param.Add("type", "2");
-            string url = BiliTool.UrlContact(Api.ACCOUNT_FAVORITE_LIST, param, true);
-            return await BiliTool.ConvertEntityFromWebAsync<List<FavoriteItem>>(url, "data.list");
+            string url = Api._apiBase + "/x/v3/fav/folder/created/list-all?up_mid="
+                + uid.ToString() + "&type=2";
+            JObject root = await GetWebApiObjectAsync(url, "获取收藏夹");
+            var list = root["data"]?["list"]?.ToObject<List<FavoriteItem>>() ?? new List<FavoriteItem>();
+            return list;
         }
         /// <summary>
         /// 获取收集列表
@@ -422,14 +528,12 @@ namespace BiliBili_Lib.Service
         /// <param name="uid">用户ID</param>
         /// <param name="pn">页码</param>
         /// <returns></returns>
-        public async Task<List<FavoriteItem>> GetCollectListAsync(int uid,int pn=1)
+        public async Task<List<FavoriteItem>> GetCollectListAsync(int uid, int pn = 1)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("up_mid", uid.ToString());
-            param.Add("ps", "20");
-            param.Add("pn", pn.ToString());
-            string url = BiliTool.UrlContact(Api.ACCOUNT_COLLECT_LIST, param, true);
-            return await BiliTool.ConvertEntityFromWebAsync<List<FavoriteItem>>(url, "data.list");
+            string url = Api._apiBase + "/x/v3/fav/folder/collected/list?up_mid="
+                + uid.ToString() + "&ps=20&pn=" + pn.ToString();
+            JObject root = await GetWebApiObjectAsync(url, "获取收藏的收藏夹");
+            return root["data"]?["list"]?.ToObject<List<FavoriteItem>>() ?? new List<FavoriteItem>();
         }
 
         /// <summary>
@@ -438,46 +542,30 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<Tuple<int, List<FavoriteAnime>>> GetMyFavoriteAnimeAsync(int page = 1)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("ps", "20");
-            param.Add("pn", page.ToString());
-            param.Add("status", "2");
-            string url = BiliTool.UrlContact(Api.ACCOUNT_FAVOROTE_ANIME, param, true);
-            var respons = await BiliTool.GetTextFromWebAsync(url,false,"result");
-            if (!string.IsNullOrEmpty(respons))
-            {
-                var jobj = JObject.Parse(respons);
-                var list = JsonConvert.DeserializeObject<List<FavoriteAnime>>(jobj["follow_list"]?.ToString()??"[]");
-                if (list == null)
-                    list = new List<FavoriteAnime>();
-                var total = Convert.ToInt32(jobj["total"].ToString());
-                return new Tuple<int, List<FavoriteAnime>>(total, list);
-            }
-            return null;
+            string uid = string.IsNullOrWhiteSpace(_userId) ? BiliTool.mid : _userId;
+            string url = Api._apiBase + "/x/space/bangumi/follow/list?vmid="
+                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=1&follow_status=0";
+            JObject root = await GetWebApiObjectAsync(url, "获取我的追番");
+            var data = root["data"];
+            var list = data?["list"]?.ToObject<List<FavoriteAnime>>() ?? new List<FavoriteAnime>();
+            int total = data?["total"]?.Value<int>() ?? list.Count;
+            return new Tuple<int, List<FavoriteAnime>>(total, list);
         }
 
         /// <summary>
         /// 获取我正在追的影视剧
         /// </summary>
         /// <returns></returns>
-        public async Task<Tuple<int, List<FavoriteAnime>>> GetMyFavoriteCinemaAsync(int page=1)
+        public async Task<Tuple<int, List<FavoriteAnime>>> GetMyFavoriteCinemaAsync(int page = 1)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("ps", "20");
-            param.Add("pn", page.ToString());
-            param.Add("status", "2");
-            string url = BiliTool.UrlContact(Api.ACCOUNT_FAVOROTE_CINEMA, param, true);
-            var respons = await BiliTool.GetTextFromWebAsync(url, false, "result");
-            if (!string.IsNullOrEmpty(respons))
-            {
-                var jobj = JObject.Parse(respons);
-                var list = JsonConvert.DeserializeObject<List<FavoriteAnime>>(jobj["follow_list"]?.ToString() ?? "[]");
-                if (list == null)
-                    list = new List<FavoriteAnime>();
-                var total = Convert.ToInt32(jobj["total"].ToString());
-                return new Tuple<int, List<FavoriteAnime>>(total, list);
-            }
-            return null;
+            string uid = string.IsNullOrWhiteSpace(_userId) ? BiliTool.mid : _userId;
+            string url = Api._apiBase + "/x/space/bangumi/follow/list?vmid="
+                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=2&follow_status=0";
+            JObject root = await GetWebApiObjectAsync(url, "获取我的追剧");
+            var data = root["data"];
+            var list = data?["list"]?.ToObject<List<FavoriteAnime>>() ?? new List<FavoriteAnime>();
+            int total = data?["total"]?.Value<int>() ?? list.Count;
+            return new Tuple<int, List<FavoriteAnime>>(total, list);
         }
 
         /// <summary>
@@ -517,9 +605,10 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<VideoDetail>> GetViewLaterAsync(int page = 1)
         {
-            string url = Api.ACCOUNT_VIEWLATER + $"?pn={page}&ps=40";
-            var data = await BiliTool.ConvertEntityFromWebAsync<List<VideoDetail>>(url, "data.list");
-            return data;
+            string url = Api._apiBase + "/x/v2/history/toview?jsonp=jsonp";
+            JObject root = await GetWebApiObjectAsync(url, "获取稍后再看");
+            var allItems = root["data"]?["list"]?.ToObject<List<VideoDetail>>() ?? new List<VideoDetail>();
+            return allItems.Skip(Math.Max(0, page - 1) * 40).Take(40).ToList();
         }
 
         /// <summary>
@@ -618,9 +707,9 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<MyMessage> GetMyUnreadMessageAsync()
         {
-            string url = BiliTool.UrlContact(Api.ACCOUNT_UNREAD, null, true);
-            var data = await BiliTool.ConvertEntityFromWebAsync<MyMessage>(url);
-            return data;
+            string url = Api._apiBase + "/x/msgfeed/unread";
+            JObject root = await GetWebApiObjectAsync(url, "获取未读消息");
+            return root["data"]?.ToObject<MyMessage>();
         }
         /// <summary>
         /// 获取我的粉丝
@@ -694,11 +783,10 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<FeedReplyResponse> GetReplyMeListAsync(int replyTime = 0)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("reply_time", replyTime.ToString());
-            string url = BiliTool.UrlContact(Api.ACCOUNT_FEEDBACK_REPLY, param, true);
-            var response = await BiliTool.ConvertEntityFromWebAsync<FeedReplyResponse>(url);
-            return response;
+            string url = Api._apiBase + "/x/msgfeed/reply?reply_time="
+                + replyTime.ToString() + "&platform=web";
+            JObject root = await GetWebApiObjectAsync(url, "获取回复我的消息");
+            return root["data"]?.ToObject<FeedReplyResponse>();
         }
         /// <summary>
         /// 获取At我的列表
@@ -708,12 +796,10 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<FeedAtResponse> GetAtMeListAsync(long id, int atTime = 0)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("id", id.ToString());
-            param.Add("at_time", atTime.ToString());
-            string url = BiliTool.UrlContact(Api.ACCOUNT_FEEDBACK_AT, param, true);
-            var response = await BiliTool.ConvertEntityFromWebAsync<FeedAtResponse>(url);
-            return response;
+            string url = Api._apiBase + "/x/msgfeed/at?id=" + id.ToString()
+                + "&at_time=" + atTime.ToString() + "&platform=web";
+            JObject root = await GetWebApiObjectAsync(url, "获取 @ 我的消息");
+            return root["data"]?.ToObject<FeedAtResponse>();
         }
         /// <summary>
         /// 获取点赞的列表
@@ -723,12 +809,10 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<FeedLikeResponse> GetLikeMeListAsync(long id, int likeTime = 0)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("id", id.ToString());
-            param.Add("at_time", likeTime.ToString());
-            string url = BiliTool.UrlContact(Api.ACCOUNT_FEEDBACK_LIKE, param, true);
-            var response = await BiliTool.ConvertEntityFromWebAsync<FeedLikeResponse>(url);
-            return response;
+            string url = Api._apiBase + "/x/msgfeed/like?id=" + id.ToString()
+                + "&like_time=" + likeTime.ToString() + "&platform=web";
+            JObject root = await GetWebApiObjectAsync(url, "获取收到的点赞消息");
+            return root["data"]?.ToObject<FeedLikeResponse>();
         }
     }
 
