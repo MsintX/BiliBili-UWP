@@ -107,7 +107,8 @@ namespace BiliBili_Lib.Service
             var parameters = new Dictionary<string, string>
             {
                 ["season_type"] = seasonType.ToString(),
-                ["day"] = "3"
+                ["day"] = "3",
+                ["web_location"] = "333.934"
             };
             string query = await BuildWbiQueryAsync(parameters);
             string url = Api._apiBase + endpoint + "?" + query;
