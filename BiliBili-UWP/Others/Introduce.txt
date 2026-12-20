@@ -18,7 +18,7 @@
 
 [云之幻](https://github.com/Richasy)
 
-MsintX & **GPT-5.2 Instant** with thinking（[GitHub](https://github.com/MsintX)）
+[MsintX & **GPT-5.2 Instant** with thinking](https://github.com/MsintX)
 
 ## 鸣谢(排名不分先后)
 
