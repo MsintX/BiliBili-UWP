@@ -194,7 +194,7 @@ namespace BiliBili_UWP.Models.Core
             else
             {
                 CurrentSidePanel.SetSelectedItem(AppMenuItemType.Line);
-                CurrentPagePanel.NavigateToPage(AppMenuItemType.VideoPlayer, new Tuple<int, List<VideoDetail>>(aid, videoList));
+                CurrentPagePanel.NavigateToPage(AppMenuItemType.VideoPlayer, new Tuple<long, List<VideoDetail>>(aid, videoList));
             }
         }
         /// <summary>
