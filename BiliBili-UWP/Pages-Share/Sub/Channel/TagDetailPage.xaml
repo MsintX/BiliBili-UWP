@@ -64,7 +64,7 @@
         <StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource CaptionTextStyle}" FontWeight="Bold" x:Name="TitleBlock"/>
-                <widgets:AsyncButton Margin="10,-5,0,5" Padding="4,2" Style="{StaticResource DefaultAsyncButtonStyle}" VerticalAlignment="Center" x:Name="SubscribeButton" FontSize="10"
+                <widgets:AsyncButton Margin="10,-5,0,5" Style="{StaticResource DefaultAsyncButtonStyle}" VerticalAlignment="Center" x:Name="SubscribeButton" FontSize="10"
                                      Click="SubscribeButton_Click"/>
             </StackPanel>
             <TextBlock Style="{StaticResource SmallTipTextStyle}" Foreground="{ThemeResource TipTextColor}" x:Name="InfoBlock"/>
