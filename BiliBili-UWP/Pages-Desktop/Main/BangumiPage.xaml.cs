@@ -7,6 +7,7 @@ using BiliBili_UWP.Dialogs;
 using BiliBili_UWP.Models.UI;
 using BiliBili_UWP.Models.UI.Interface;
 using Microsoft.QueryStringDotNET;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -191,9 +192,23 @@ namespace BiliBili_UWP.Pages.Main
             {
                 Section1Container.Visibility = Visibility.Collapsed;
             }
-            Section2Title.Text = _detail.staff.title;
-            Section2Content.Text = _detail.staff.info;
-            if (string.IsNullOrEmpty(_detail.staff.info))
+            var staffObject = _detail.staff as JObject;
+            if (staffObject != null)
+            {
+                Section2Title.Text = staffObject["title"]?.ToString() ?? "制作人员";
+                Section2Content.Text = staffObject["info"]?.ToString() ?? "";
+            }
+            else if (_detail.staff != null && _detail.staff.Type == JTokenType.String)
+            {
+                Section2Title.Text = "制作人员";
+                Section2Content.Text = _detail.staff.Value<string>() ?? "";
+            }
+            else
+            {
+                Section2Title.Text = "制作人员";
+                Section2Content.Text = "";
+            }
+            if (string.IsNullOrWhiteSpace(Section2Content.Text))
             {
                 Section2Container.Visibility = Visibility.Collapsed;
             }
