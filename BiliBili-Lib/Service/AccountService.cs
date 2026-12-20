@@ -5,6 +5,7 @@ using BiliBili_Lib.Models.BiliBili.Account;
 using BiliBili_Lib.Models.BiliBili.Favorites;
 using BiliBili_Lib.Models.BiliBili.Feedback;
 using BiliBili_Lib.Models.BiliBili.Video;
+using BiliBili_Lib.Models.BiliBili.Anime;
 using BiliBili_Lib.Models.Others;
 using BiliBili_Lib.Tools;
 using Newtonsoft.Json;
@@ -382,13 +383,15 @@ namespace BiliBili_Lib.Service
             {
                 _historyMax = 0;
                 _historyViewAt = 0;
-                _historyBusiness = "archive";
+                _historyBusiness = "";
             }
 
             string url = Api._apiBase + "/x/web-interface/history/cursor"
-                + "?ps=30&type=archive&business=archive"
+                + "?ps=30&type=all"
                 + "&max=" + _historyMax.ToString()
                 + "&view_at=" + _historyViewAt.ToString();
+            if (!string.IsNullOrWhiteSpace(_historyBusiness))
+                url += "&business=" + Uri.EscapeDataString(_historyBusiness);
 
             JObject root = await GetWebApiObjectAsync(url, "观看历史");
             var data = root["data"];
@@ -397,7 +400,7 @@ namespace BiliBili_Lib.Service
             {
                 _historyMax = cursor["max"]?.Value<long>() ?? _historyMax;
                 _historyViewAt = cursor["view_at"]?.Value<long>() ?? _historyViewAt;
-                _historyBusiness = cursor["business"]?.Value<string>() ?? "archive";
+                _historyBusiness = cursor["business"]?.Value<string>() ?? "";
             }
 
             var result = new List<VideoDetail>();
@@ -408,11 +411,13 @@ namespace BiliBili_Lib.Service
             foreach (var entry in list)
             {
                 var history = entry?["history"];
-                if (history == null || history["business"]?.Value<string>() != "archive")
+                string business = history?["business"]?.Value<string>() ?? "";
+                if (history == null || (business != "archive" && business != "pgc"))
                     continue;
 
                 long aid = history["oid"]?.Value<long>() ?? 0;
                 long cid = history["cid"]?.Value<long>() ?? 0;
+                long episodeId = history["epid"]?.Value<long>() ?? 0;
                 if (aid <= 0 || cid <= 0)
                     continue;
 
@@ -422,7 +427,8 @@ namespace BiliBili_Lib.Service
                     name = entry["author_name"]?.Value<string>() ?? "",
                     face = entry["author_face"]?.Value<string>() ?? ""
                 };
-                result.Add(new VideoDetail
+
+                var detail = new VideoDetail
                 {
                     aid = aid,
                     bvid = history["bvid"]?.Value<string>() ?? "",
@@ -439,7 +445,7 @@ namespace BiliBili_Lib.Service
                         {
                             cid = cid,
                             page = history["page"]?.Value<int>() ?? 1,
-                            part = entry["show_title"]?.Value<string>() ?? history["part"]?.Value<string>() ?? ""
+                            part = history["part"]?.Value<string>() ?? entry["show_title"]?.Value<string>() ?? ""
                         }
                     },
                     history = new VideoDetail.History
@@ -447,7 +453,31 @@ namespace BiliBili_Lib.Service
                         cid = cid,
                         progress = entry["progress"]?.Value<int>() ?? 0
                     }
-                });
+                };
+
+                if (business == "pgc" && episodeId > 0)
+                {
+                    string uri = entry["uri"]?.Value<string>() ?? "";
+                    var seasonMatch = Regex.Match(uri, @"(?:ss)(\d+)");
+                    int seasonId = 0;
+                    if (seasonMatch.Success)
+                        int.TryParse(seasonMatch.Groups[1].Value, out seasonId);
+
+                    detail.bangumi = new BangumiSlim
+                    {
+                        ep_id = episodeId > int.MaxValue ? int.MaxValue : (int)episodeId,
+                        title = entry["show_title"]?.Value<string>() ?? "",
+                        long_title = entry["long_title"]?.Value<string>() ?? "",
+                        cover = entry["cover"]?.Value<string>() ?? "",
+                        season = new BangumiSlim.Season
+                        {
+                            season_id = seasonId,
+                            title = entry["title"]?.Value<string>() ?? ""
+                        }
+                    };
+                }
+
+                result.Add(detail);
             }
 
             return result;
@@ -544,7 +574,7 @@ namespace BiliBili_Lib.Service
         {
             string uid = string.IsNullOrWhiteSpace(_userId) ? BiliTool.mid : _userId;
             string url = Api._apiBase + "/x/space/bangumi/follow/list?vmid="
-                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=1&follow_status=0";
+                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=1";
             JObject root = await GetWebApiObjectAsync(url, "获取我的追番");
             var data = root["data"];
             var list = data?["list"]?.ToObject<List<FavoriteAnime>>() ?? new List<FavoriteAnime>();
@@ -560,7 +590,7 @@ namespace BiliBili_Lib.Service
         {
             string uid = string.IsNullOrWhiteSpace(_userId) ? BiliTool.mid : _userId;
             string url = Api._apiBase + "/x/space/bangumi/follow/list?vmid="
-                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=2&follow_status=0";
+                + Uri.EscapeDataString(uid) + "&pn=" + page.ToString() + "&ps=20&type=2";
             JObject root = await GetWebApiObjectAsync(url, "获取我的追剧");
             var data = root["data"];
             var list = data?["list"]?.ToObject<List<FavoriteAnime>>() ?? new List<FavoriteAnime>();
@@ -605,8 +635,10 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<List<VideoDetail>> GetViewLaterAsync(int page = 1)
         {
-            string url = Api._apiBase + "/x/v2/history/toview?jsonp=jsonp&pn="
-                + page.ToString() + "&ps=40";
+            if (page > 1)
+                return new List<VideoDetail>();
+
+            string url = Api._apiBase + "/x/v2/history/toview";
             JObject root = await GetWebApiObjectAsync(url, "获取稍后再看");
             return root["data"]?["list"]?.ToObject<List<VideoDetail>>() ?? new List<VideoDetail>();
         }
@@ -707,7 +739,7 @@ namespace BiliBili_Lib.Service
         /// <returns></returns>
         public async Task<MyMessage> GetMyUnreadMessageAsync()
         {
-            string url = Api._apiBase + "/x/msgfeed/unread";
+            string url = Api._apiBase + "/x/msgfeed/unread?mobi_app=web&build=0";
             JObject root = await GetWebApiObjectAsync(url, "获取未读消息");
             return root["data"]?.ToObject<MyMessage>();
         }
@@ -781,10 +813,11 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="replyTime">偏移值（上次请求的底部时间戳）</param>
         /// <returns></returns>
-        public async Task<FeedReplyResponse> GetReplyMeListAsync(int replyTime = 0)
+        public async Task<FeedReplyResponse> GetReplyMeListAsync(long id = 0, int replyTime = 0)
         {
-            string url = Api._apiBase + "/x/msgfeed/reply?reply_time="
-                + replyTime.ToString() + "&platform=web";
+            string url = Api._apiBase + "/x/msgfeed/reply?id=" + id.ToString()
+                + "&reply_time=" + replyTime.ToString()
+                + "&platform=web&build=0&mobi_app=web";
             JObject root = await GetWebApiObjectAsync(url, "获取回复我的消息");
             return root["data"]?.ToObject<FeedReplyResponse>();
         }
@@ -797,7 +830,7 @@ namespace BiliBili_Lib.Service
         public async Task<FeedAtResponse> GetAtMeListAsync(long id, int atTime = 0)
         {
             string url = Api._apiBase + "/x/msgfeed/at?id=" + id.ToString()
-                + "&at_time=" + atTime.ToString() + "&platform=web";
+                + "&like_time=" + atTime.ToString() + "&platform=web&build=0&mobi_app=web";
             JObject root = await GetWebApiObjectAsync(url, "获取 @ 我的消息");
             return root["data"]?.ToObject<FeedAtResponse>();
         }
@@ -810,7 +843,7 @@ namespace BiliBili_Lib.Service
         public async Task<FeedLikeResponse> GetLikeMeListAsync(long id, int likeTime = 0)
         {
             string url = Api._apiBase + "/x/msgfeed/like?id=" + id.ToString()
-                + "&like_time=" + likeTime.ToString() + "&platform=web";
+                + "&like_time=" + likeTime.ToString() + "&platform=web&build=0&mobi_app=web";
             JObject root = await GetWebApiObjectAsync(url, "获取收到的点赞消息");
             return root["data"]?.ToObject<FeedLikeResponse>();
         }
