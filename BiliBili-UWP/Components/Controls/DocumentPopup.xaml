@@ -101,9 +101,9 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource TitleTextStyle}" x:Name="TitleBlock" Foreground="{ThemeResource NormalTextColor}" VerticalAlignment="Center"/>
                     <Button Style="{StaticResource DefaultCircleButtonStyle}" x:Name="NewWebButton" Margin="10,0,0,0" Content="&#xE97C;" Grid.Column="1" VerticalAlignment="Center"
-                        Click="NewWebButton_Click"  Width="30" Height="30"/>
+                        Click="NewWebButton_Click" FontFamily="{StaticResource Icon}"/>
                     <Button Style="{StaticResource DefaultCircleButtonStyle}" x:Name="CloseButton" Margin="10,0,0,0" Content="&#xEA15;" Grid.Column="1" VerticalAlignment="Center"
-                        Click="CloseButton_Click" Width="30" Height="30"/>
+                        Click="CloseButton_Click" FontFamily="{StaticResource Icon}"/>
                 </Grid>
                 <WebView DefaultBackgroundColor="Transparent"
                      Grid.Row="1" HorizontalAlignment="Stretch"
