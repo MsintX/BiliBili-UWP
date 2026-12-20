@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Threading.Tasks;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.ApplicationModel;
@@ -77,12 +78,27 @@ namespace BiliBili_UWP
             AppViewModel.CheckPlayerOnBackgroundChanged();
         }
 
-        private void OnUnhandleException(object sender, Windows.UI.Xaml.UnhandledExceptionEventArgs e)
+        private async void OnUnhandleException(object sender, Windows.UI.Xaml.UnhandledExceptionEventArgs e)
         {
             e.Handled = true;
             string msg = e.Message;
-            new TipPopup(msg).ShowError();
             _logger.Error(msg, e.Exception);
+            await ShowApplicationErrorDialogAsync("应用程序错误", msg);
+        }
+
+        private async Task ShowApplicationErrorDialogAsync(string title, string message)
+        {
+            var dialog = new ContentDialog
+            {
+                Title = title,
+                Content = new TextBlock
+                {
+                    Text = message,
+                    TextWrapping = TextWrapping.Wrap
+                },
+                CloseButtonText = "关闭"
+            };
+            await dialog.ShowAsync();
         }
         /// <summary>
         /// 在应用程序由最终用户正常启动时进行调用。
@@ -211,11 +227,11 @@ namespace BiliBili_UWP
         /// </summary>
         ///<param name="sender">导航失败的框架</param>
         ///<param name="e">有关导航失败的详细信息</param>
-        void OnNavigationFailed(object sender, NavigationFailedEventArgs e)
+        async void OnNavigationFailed(object sender, NavigationFailedEventArgs e)
         {
             _logger.Error($"页面导航失败: {e.SourcePageType.FullName}", e.Exception);
             e.Handled = true;
-            new TipPopup("导航到特定页失败，错误信息已记录").ShowError();
+            await ShowApplicationErrorDialogAsync("页面导航失败", "导航到页面失败，错误信息已记录。");
         }
 
         /// <summary>
