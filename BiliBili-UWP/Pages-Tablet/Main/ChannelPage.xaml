@@ -69,7 +69,7 @@
                     <TextBlock Style="{StaticResource TipTextStyle}" Text="暂无订阅的频道" FontWeight="Bold" VerticalAlignment="Center"
                            x:Name="SubscribeHolderText"/>
                 </Grid>
-                <widgets:AsyncButton Style="{StaticResource DefaultAsyncButtonStyle}" CornerRadius="5" Margin="10,0,0,0" Icon="&#xE9D0;"
+                <widgets:AsyncButton Style="{StaticResource DefaultAsyncButtonStyle}" Margin="10,0,0,0" Icon="&#xE9D0;"
                             x:Name="SearchChannelButton" Click="SearchChannelButton_Click"  VerticalAlignment="Center" Text="更多频道"
                             others:PressEffect.IsEnabled="True" Grid.Column="1"/>
             </Grid>
