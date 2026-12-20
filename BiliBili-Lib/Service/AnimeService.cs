@@ -19,6 +19,7 @@ namespace BiliBili_Lib.Service
 {
     public class AnimeService
     {
+        private const string WebUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
         /// <summary>
         /// 获取动漫区块综合信息
         /// </summary>
@@ -49,16 +50,28 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="epid">标识ID</param>
         /// <returns></returns>
-        public async Task<BangumiDetail> GetBangumiDetailAsync(int epid,bool isEp=false)
+        public async Task<BangumiDetail> GetBangumiDetailAsync(int epid, bool isEp = false)
         {
-            var param = new Dictionary<string, string>();
-            if(isEp)
-                param.Add("ep_id", epid.ToString());
-            else
-                param.Add("season_id", epid.ToString());
-            param.Add("season_type", "0");
-            string url = BiliTool.UrlContact(Api.ANIME_DETAIL, param, true);
-            return await BiliTool.ConvertEntityFromWebAsync<BangumiDetail>(url, "result");
+            string key = isEp ? "ep_id" : "season_id";
+            string url = Api._apiBase + "/pgc/view/web/season?" + key + "=" + epid.ToString();
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                userAgent: WebUserAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+                throw new InvalidOperationException("番剧详情接口没有返回数据。");
+
+            var root = JObject.Parse(response);
+            int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+            if (code != 0 || root["result"] == null)
+            {
+                string message = root["message"]?.Value<string>() ?? "未知接口错误";
+                throw new InvalidOperationException($"番剧详情获取失败（{code}）：{message}");
+            }
+
+            return root["result"].ToObject<BangumiDetail>();
         }
         /// <summary>
         /// 检查用户是否投币
@@ -124,31 +137,51 @@ namespace BiliBili_Lib.Service
         /// <param name="cid">视频分Pid</param>
         /// <param name="qn">分辨率ID</param>
         /// <returns></returns>
-        public async Task<VideoPlayBase> GetBangumiPlayAsync(int type, int cid, int qn = 64)
+        public async Task<VideoPlayBase> GetBangumiPlayAsync(int type, long cid, int episodeId, int qn = 64)
         {
-            var param = new Dictionary<string, string>();
-            param.Add("module", "bangumi");
-            param.Add("season_type", type.ToString());
-            param.Add("cid", cid.ToString());
-            param.Add("qn", qn.ToString());
-            param.Add("fnver", "0");
-            param.Add("otype", "json");
-            param.Add("fnval", "16");
-            string url = BiliTool.UrlContact(Api.ANIME_PLAY, param, true, true);
-            var data = await BiliTool.GetTextFromWebAsync(url);
-            if (!string.IsNullOrEmpty(data))
+            var parameters = new List<string>
             {
-                var jobj = JObject.Parse(data);
-                if (jobj.ContainsKey("dash"))
-                {
-                    return JsonConvert.DeserializeObject<VideoPlayDash>(data);
-                }
-                else if (jobj.ContainsKey("durl"))
-                {
-                    return JsonConvert.DeserializeObject<VideoPlayFlv>(data);
-                }
+                "cid=" + cid.ToString(),
+                "qn=" + qn.ToString(),
+                "fnver=0",
+                "fnval=16",
+                "fourk=1",
+                "from_client=BROWSER",
+                "drm_tech_type=2"
+            };
+            if (episodeId > 0)
+                parameters.Add("ep_id=" + episodeId.ToString());
+
+            string url = Api._apiBase + "/pgc/player/web/playurl?" + string.Join("&", parameters);
+            string response = await BiliTool.GetTextFromWebAsync(
+                url,
+                total: true,
+                needReferer: true,
+                userAgent: WebUserAgent);
+
+            if (string.IsNullOrWhiteSpace(response))
+                throw new InvalidOperationException("番剧播放接口没有返回数据。");
+
+            var root = JObject.Parse(response);
+            int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
+            JToken result = root["result"];
+            if (code != 0 || result == null)
+            {
+                string message = root["message"]?.Value<string>() ?? "未知接口错误";
+                throw new InvalidOperationException($"番剧播放地址获取失败（{code}）：{message}");
             }
-            return null;
+
+            if (result["dash"] != null)
+                return result.ToObject<VideoPlayDash>();
+            if (result["durl"] != null)
+                return result.ToObject<VideoPlayFlv>();
+
+            throw new InvalidOperationException("番剧播放接口未返回 DASH 或 FLV 播放源。");
+        }
+
+        public Task<VideoPlayBase> GetBangumiPlayAsync(int type, int cid, int qn = 64)
+        {
+            return GetBangumiPlayAsync(type, (long)cid, 0, qn);
         }
         /// <summary>
         /// 根据分片条目创建媒体来源
