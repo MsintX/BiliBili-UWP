@@ -19,6 +19,9 @@ namespace BiliBili_Lib.Models.BiliBili.Video
         public string title { get; set; }
         public int pubdate { get; set; }
         public long ctime { get; set; }
+        public long mission_id { get; set; }
+        public VideoRights rights { get; set; }
+        public VideoDimensionInfo dimension { get; set; }
         public string desc { get; set; }
         public int state { get; set; }
         public int attribute { get; set; }
@@ -58,6 +61,29 @@ namespace BiliBili_Lib.Models.BiliBili.Video
         }
 
     }
+    public class VideoDimensionInfo
+    {
+        public int width { get; set; }
+        public int height { get; set; }
+        public int rotate { get; set; }
+    }
+
+    public class VideoRights
+    {
+        public int bp { get; set; }
+        public int elec { get; set; }
+        public int download { get; set; }
+        public int movie { get; set; }
+        public int pay { get; set; }
+        public int hd5 { get; set; }
+        public int no_reprint { get; set; }
+        public int autoplay { get; set; }
+        public int ugc_pay { get; set; }
+        public int is_cooperation { get; set; }
+        public int ugc_pay_preview { get; set; }
+        public int no_background { get; set; }
+    }
+
     public class ReqestUser
     {
         public int attention { get; set; }
