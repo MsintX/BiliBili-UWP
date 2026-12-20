@@ -119,7 +119,7 @@ namespace BiliBili_UWP.Components.Layout
                 PageFrame.Navigate(page, parameter, transitionInfo);
                 if (!isBack)
                 {
-                    if (page.Equals(typeof(Pages.Main.VideoPage)) || page.Equals(typeof(Pages.Main.BangumiPage)))
+                    if (page.Equals(typeof(Pages.Main.VideoPage)) || page.Equals(typeof(Pages.Main.BangumiPage)) || page.Equals(typeof(Pages.Main.WebPlayerPage)))
                         MainFrameHistoryList.RemoveAll(p => p.Item1 == page);
                     if (!isRepeat)
                     {
@@ -197,10 +197,10 @@ namespace BiliBili_UWP.Components.Layout
                     page = typeof(Pages_Share.Main.HelpPage);
                     break;
                 case AppMenuItemType.VideoPlayer:
-                    page = typeof(Pages.Main.VideoPage);
-                    break;
                 case AppMenuItemType.BangumiPlayer:
-                    page = typeof(Pages.Main.BangumiPage);
+                    page = AppTool.GetLocalSetting(Settings.PlaybackPage, "Native") == "WebView2"
+                        ? typeof(Pages.Main.WebPlayerPage)
+                        : (type == AppMenuItemType.VideoPlayer ? typeof(Pages.Main.VideoPage) : typeof(Pages.Main.BangumiPage));
                     break;
                 case AppMenuItemType.MiniPlayer:
                     page = typeof(Pages.Main.MiniPlayerPage);
@@ -224,7 +224,7 @@ namespace BiliBili_UWP.Components.Layout
                 result = AppMenuItemType.Dynamic;
             else if (type.Equals(typeof(Pages.Main.RegionPage)))
                 result = AppMenuItemType.Region;
-            else if (type.Equals(typeof(Pages.Main.VideoPage)))
+            else if (type.Equals(typeof(Pages.Main.VideoPage)) || type.Equals(typeof(Pages.Main.WebPlayerPage)))
                 result = AppMenuItemType.VideoPlayer;
             else if (type.Equals(typeof(Pages.Main.BangumiPage)))
                 result = AppMenuItemType.BangumiPlayer;
