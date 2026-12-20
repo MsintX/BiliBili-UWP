@@ -7,7 +7,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:Microsoft.Toolkit.Uwp.UI.Controls"
     mc:Ignorable="d"
-    Style="{StaticResource BasicDialogStyle}"
     Title="图片"
     PrimaryButtonText="另存为"
     SecondaryButtonText="复制"
