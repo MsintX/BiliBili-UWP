@@ -73,7 +73,7 @@ namespace BiliBili_UWP.Components.Controls
         private InteractionVideo _interaction = null;
         private bool _isMediaElementLoaded = false;
 
-        private int _videoId = 0;
+        private long _videoId = 0;
         private int _partId = 0;
         private Episode _bangumiPart = null;
         private VideoDetail _videoDetail = null;
@@ -128,7 +128,7 @@ namespace BiliBili_UWP.Components.Controls
         public event EventHandler<bool> CompactOverlayChanged;
         public event RoutedEventHandler SeparateButtonClick;
         public event EventHandler MTCLoaded;
-        public event EventHandler<int> MediaEnded;
+        public event EventHandler<long> MediaEnded;
         public event EventHandler<int> PartSwitched;
         public event EventHandler PreviousVideoRequest;
         public event EventHandler NextVideoRequest;
@@ -434,7 +434,7 @@ namespace BiliBili_UWP.Components.Controls
                             else if (VideoMTC.IsCompactOverlay)
                                 VideoMTC.IsCompactOverlay = false;
                         }
-                        int id = 0;
+                        long id = 0;
                         if (isBangumi)
                             id = _bangumiPart.id;
                         else
@@ -1130,7 +1130,7 @@ namespace BiliBili_UWP.Components.Controls
                 source = await _videoService.CreateMediaSourceAsync(video, audio);
             return source;
         }
-        private async Task<MediaSource> HandleFlvSource(int videoId, bool isBangumi = false)
+        private async Task<MediaSource> HandleFlvSource(long videoId, bool isBangumi = false)
         {
             var playList = new Playlist(PlaylistTypes.NetworkHttp);
             var data = _playData as VideoPlayFlv;
