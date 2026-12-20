@@ -1,4 +1,6 @@
 ﻿using BiliBili_UWP.Models.UI.Interface;
+using System.Threading;
+using Windows.ApplicationModel.DataTransfer;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -50,4 +52,56 @@ namespace BiliBili_UWP.Components.Widgets
             _popup.IsOpen = false;
         }
     }
+
+    public static class LoadErrorDialog
+    {
+        private static readonly SemaphoreSlim DialogLock = new SemaphoreSlim(1, 1);
+
+        public static async Task<bool> ShowAsync(string pageName, Exception exception)
+        {
+            await DialogLock.WaitAsync();
+            try
+            {
+                string error = exception == null ? "未知错误" : exception.ToString();
+                var dialog = new Microsoft.UI.Xaml.Controls.ContentDialog
+                {
+                    Title = pageName + "加载失败",
+                    Content = new Microsoft.UI.Xaml.Controls.ScrollViewer
+                    {
+                        MaxHeight = 320,
+                        Content = new Microsoft.UI.Xaml.Controls.TextBlock
+                        {
+                            Text = error,
+                            TextWrapping = Microsoft.UI.Xaml.TextWrapping.Wrap
+                        }
+                    },
+                    PrimaryButtonText = "重试",
+                    SecondaryButtonText = "复制错误信息",
+                    CloseButtonText = "关闭",
+                    DefaultButton = Microsoft.UI.Xaml.Controls.ContentDialogButton.Primary
+                };
+
+                dialog.SecondaryButtonClick += (sender, args) =>
+                {
+                    args.Cancel = true;
+                    try
+                    {
+                        var package = new DataPackage();
+                        package.SetText(error);
+                        Clipboard.SetContent(package);
+                    }
+                    catch
+                    {
+                    }
+                };
+
+                return await dialog.ShowAsync() == Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary;
+            }
+            finally
+            {
+                DialogLock.Release();
+            }
+        }
+    }
+
 }
