@@ -625,7 +625,6 @@
         <Setter Property="Height" Value="3" />
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
     </Style>
-ate>
     <Style x:Key="BasicCheckBoxStyle" TargetType="CheckBox">
         <Setter Property="Background" Value="{ThemeResource CheckBoxBackgroundUnchecked}"/>
         <Setter Property="Foreground" Value="{ThemeResource NormalTextColor}"/>
