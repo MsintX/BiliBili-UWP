@@ -107,9 +107,16 @@ namespace BiliBili_UWP
             };
             dialog.PrimaryButtonClick += (sender, args) =>
             {
-                var package = new DataPackage();
-                package.SetText(message);
-                Clipboard.SetContent(package);
+                try
+                {
+                    var package = new DataPackage();
+                    package.SetText(message);
+                    Clipboard.SetContent(package);
+                }
+                catch (Exception ex)
+                {
+                    _logger.Error("复制错误信息失败", ex);
+                }
             };
             await dialog.ShowAsync();
         }
@@ -244,7 +251,7 @@ namespace BiliBili_UWP
         {
             _logger.Error($"页面导航失败: {e.SourcePageType.FullName}", e.Exception);
             e.Handled = true;
-            await ShowApplicationErrorDialogAsync("页面导航失败", "导航到页面失败，错误信息已记录。");
+            await ShowApplicationErrorDialogAsync("页面导航失败", e.Exception?.ToString() ?? "导航到页面失败，错误信息已记录。");
         }
 
         /// <summary>
