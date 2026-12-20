@@ -365,6 +365,8 @@ namespace BiliBili_UWP.Components.Controls
         private void TagGridView_ItemClick(object sender, ItemClickEventArgs e)
         {
             var item = e.ClickedItem as VideoTag;
+            if (item == null || item.tag_id <= 0)
+                return;
             App.AppViewModel.NavigateToSubPage(typeof(Pages_Share.Sub.Channel.TagDetailPage), item.tag_id);
         }
 
