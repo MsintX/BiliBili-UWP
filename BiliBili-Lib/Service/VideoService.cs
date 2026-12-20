@@ -32,6 +32,8 @@ namespace BiliBili_Lib.Service
 
     public class VideoService
     {
+        private const string WebUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
         public VideoService()
         {
 
@@ -187,13 +189,12 @@ namespace BiliBili_Lib.Service
             // x/web-interface/view 是网页端接口，不应附带旧移动端 appkey/sign 参数。
             string url = Api.VIDEO_DETAIL_INFO + "?" + query;
             string requestError = null;
-            const string userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
             string response = await BiliTool.GetTextFromWebAsync(
                 url,
                 total: true,
                 needReferer: true,
                 errorCallback: error => requestError = error,
-                userAgent: userAgent);
+                userAgent: WebUserAgent);
 
             if (string.IsNullOrWhiteSpace(response))
             {
@@ -385,7 +386,7 @@ namespace BiliBili_Lib.Service
 
             // 标签接口需要 aid/bvid，可选 cid；避免拼入旧移动端签名参数。
             string url = Api.VIDEO_TAG + "?" + query;
-            string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true);
+            string response = await BiliTool.GetTextFromWebAsync(url, total: true, needReferer: true, userAgent: WebUserAgent);
             if (string.IsNullOrWhiteSpace(response))
                 return new List<VideoTag>();
 
