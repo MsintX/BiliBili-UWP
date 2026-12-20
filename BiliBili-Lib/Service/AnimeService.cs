@@ -228,18 +228,20 @@ namespace BiliBili_Lib.Service
         {
             var parameters = new List<string>
             {
-                "cid=" + cid.ToString(),
                 "qn=" + qn.ToString(),
                 "fnver=0",
-                "fnval=16",
-                "fourk=1",
-                "from_client=BROWSER",
-                "drm_tech_type=2"
+                "fnval=12240",
+                "fourk=1"
             };
+
             if (episodeId > 0)
                 parameters.Add("ep_id=" + episodeId.ToString());
+            else if (cid > 0)
+                parameters.Add("cid=" + cid.ToString());
+            else
+                throw new InvalidOperationException("番剧分集 ep_id/cid 无效。");
 
-            string url = Api._apiBase + "/pgc/player/web/playurl?" + string.Join("&", parameters);
+            string url = Api._apiBase + "/pgc/player/web/v2/playurl?" + string.Join("&", parameters);
             string response = await BiliTool.GetTextFromWebAsync(
                 url,
                 total: true,
@@ -251,7 +253,7 @@ namespace BiliBili_Lib.Service
 
             var root = JObject.Parse(response);
             int code = root["code"] == null ? int.MinValue : root["code"].Value<int>();
-            JToken result = root["result"];
+            JToken result = root["result"] ?? root["data"];
             if (code != 0 || result == null)
             {
                 string message = root["message"]?.Value<string>() ?? "未知接口错误";
@@ -333,7 +335,7 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="aid">视频ID</param>
         /// <returns></returns>
-        public async Task AddVideoHistoryAsync(int aid,int cid, int epid, int seconds = 0,int sid=0)
+        public async Task AddVideoHistoryAsync(long aid, long cid, int epid, int seconds = 0, int sid = 0)
         {
             var param = new Dictionary<string, string>();
             param.Add("aid", aid.ToString());
