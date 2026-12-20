@@ -72,7 +72,7 @@ namespace BiliBili_UWP.Components.Controls
             }
         }
 
-        public async Task Init(int startId, List<VideoDetail> playList)
+        public async Task Init(long startId, List<VideoDetail> playList)
         {
             PlayListContainer.Visibility = Visibility.Visible;
             playList.ForEach(p => PlayBackupCollection.Add(p));
