@@ -103,6 +103,6 @@
             <Frame x:Name="ReplyFrame" Grid.Row="1"/>
         </Grid>
         <Button Style="{StaticResource DefaultCircleButtonStyle}" x:Name="CloseButton" Margin="20,20,0,0" Content="&#xEA15;" VerticalAlignment="Top"
-                        Click="CloseButton_Click" HorizontalAlignment="Left"/>
+                        Click="CloseButton_Click" HorizontalAlignment="Left" FontFamily="{StaticResource Icon}"/>
     </Grid>
 </UserControl>
