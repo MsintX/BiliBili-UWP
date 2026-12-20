@@ -592,7 +592,7 @@ namespace BiliBili_Lib.Service
             return tags.Where(p => p != null && !string.IsNullOrWhiteSpace(p.tag_name)).ToList();
         }
 
-        private async Task<int> GetUserRelationAttributeAsync(int userId)
+        private async Task<int> GetUserRelationAttributeAsync(long userId)
         {
             if (userId <= 0)
                 return 0;
