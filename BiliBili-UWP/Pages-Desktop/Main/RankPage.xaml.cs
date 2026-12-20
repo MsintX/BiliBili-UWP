@@ -185,7 +185,7 @@ namespace BiliBili_UWP.Pages.Main
                 catch (Exception ex)
                 {
                     BiliTool._logger.Error("加载分区排行榜失败", ex);
-                    if (!await LoadErrorDialog.ShowAsync("排行榜", ex))
+                    if (!await ShowRankErrorDialogAsync(ex))
                         return;
                 }
             }
