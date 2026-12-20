@@ -27,19 +27,14 @@
                         <Grid.Resources>
                             <!-- New AppBar button style 48x48 pixels in size -->
                             <Style x:Key="AppBarButtonStyle" TargetType="AppBarButton" BasedOn="{StaticResource DefaultAppBarButtonStyle}">
-        <Setter Property="Width" Value="{ThemeResource MTCMediaButtonWidth}" />
-        <Setter Property="Height" Value="{ThemeResource MTCMediaButtonHeight}" />
         <Setter Property="IsTabStop" Value="False" />
     </Style>
                             <!-- New AppBarToggle button style 48x48 pixels in size -->
                             <Style x:Key="AppBarToggleButtonStyle" TargetType="AppBarToggleButton" BasedOn="{StaticResource DefaultAppBarToggleButtonStyle}">
-        <Setter Property="Width" Value="{ThemeResource MTCMediaButtonWidth}" />
-        <Setter Property="Height" Value="{ThemeResource MTCMediaButtonHeight}" />
         <Setter Property="IsTabStop" Value="False" />
     </Style>
                             <!-- New CommandBar Style -->
                             <Style x:Key="CommandBarStyle" TargetType="CommandBar" BasedOn="{StaticResource DefaultCommandBarStyle}">
-        <Setter Property="Height" Value="40" />
     </Style>
                             <!-- Style for Error Message text -->
                             <Style x:Key="MediaTextBlockStyle" TargetType="TextBlock">
@@ -55,13 +50,11 @@
         <Setter Property="ManipulationMode" Value="None" />
         <Setter Property="IsFocusEngagementEnabled" Value="True" />
         <Setter Property="IsTabStop" Value="False" />
-        <Setter Property="Height" Value="{ThemeResource SliderTrackThemeHeight}" />
         <Setter Property="Minimum" Value="0" />
         <Setter Property="Maximum" Value="100" />
     </Style>
                             <!-- Style for Volume Flyout used in Media Transport Controls -->
                             <Style x:Key="FlyoutStyle" TargetType="FlyoutPresenter" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}">
-        <Setter Property="Padding" Value="0" />
     </Style>
                         </Grid.Resources>
 
