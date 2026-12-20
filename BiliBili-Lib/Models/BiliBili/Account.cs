@@ -87,7 +87,7 @@ namespace BiliBili_Lib.Models.BiliBili
     }
     public class SlimUserInfo
     {
-        public int uid { get; set; }
+        public long uid { get; set; }
         public string uname { get; set; }
         public string face { get; set; }
     }
