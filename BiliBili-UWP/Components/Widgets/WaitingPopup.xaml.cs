@@ -70,7 +70,8 @@ namespace BiliBili_UWP.Components.Widgets
                         : exception.ToString());
                 var dialog = new Windows.UI.Xaml.Controls.ContentDialog
                 {
-                    Title = pageName + "加载失败",
+                    Style = (Style)Application.Current.Resources["DefaultContentDialogStyle"],
+                    Title = "加载失败",
                     Content = new Windows.UI.Xaml.Controls.ScrollViewer
                     {
                         MaxHeight = 320,
