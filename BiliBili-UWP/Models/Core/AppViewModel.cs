@@ -91,7 +91,7 @@ namespace BiliBili_UWP.Models.Core
                     if (!string.IsNullOrEmpty(videoBvId))
                         videoArgs.bvid = videoBvId;
                     if (!string.IsNullOrEmpty(videoCid))
-                        videoArgs.cid = Convert.ToInt32(videoCid);
+                        videoArgs.cid = Convert.ToInt64(videoCid);
                     PlayVideo(videoArgs);
                     break;
                 case "bangumi":
@@ -352,14 +352,14 @@ namespace BiliBili_UWP.Models.Core
         /// </summary>
         /// <param name="video">视频ID</param>
         /// <param name="cid">分片ID</param>
-        public async void PlayVideoSeparate(VideoDetail video, int cid, bool isCloseCurrentPage = true)
+        public async void PlayVideoSeparate(VideoDetail video, long cid, bool isCloseCurrentPage = true)
         {
             CoreApplicationView newView = CoreApplication.CreateNewView();
             int newViewId = 0;
             await newView.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
             {
                 Frame frame = new Frame();
-                frame.Navigate(typeof(MiniPlayerPage), new Tuple<VideoDetail, int>(video, cid));
+                frame.Navigate(typeof(MiniPlayerPage), new Tuple<VideoDetail, long>(video, cid));
                 Window.Current.Content = frame;
                 // You have to activate the window in order to show it later.
                 Window.Current.Activate();
