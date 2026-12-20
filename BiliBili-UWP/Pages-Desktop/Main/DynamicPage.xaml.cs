@@ -267,7 +267,22 @@ namespace BiliBili_UWP.Pages.Main
                 }
                 //判断过滤后的动态是否能让滚动条显示，不能则再请求一次
                 if (DynamicCollection.Count < 10)
-                    await LoadDynamic();
+                {
+                    while (true)
+                    {
+                        try
+                        {
+                            await LoadDynamic();
+                            break;
+                        }
+                        catch (Exception ex)
+                        {
+                            BiliTool._logger.Error("筛选动态后加载更多内容失败", ex);
+                            if (!await LoadErrorDialog.ShowAsync("动态", ex))
+                                break;
+                        }
+                    }
+                }
             }
             else
             {
