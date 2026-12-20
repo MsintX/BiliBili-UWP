@@ -169,8 +169,9 @@ namespace BiliBili_UWP.Pages.Main
                 if (!DynamicCollection.Contains(item))
                 {
                     if (item == null || item.desc == null)
-                    continue;
-                var temp = DynamicCollection.Where(p => p != null && p.desc != null && p.desc.timestamp < item.desc.timestamp).FirstOrDefault();
+                        continue;
+
+                    var temp = DynamicCollection.Where(p => p != null && p.desc != null && p.desc.timestamp < item.desc.timestamp).FirstOrDefault();
                     int index = 0;
                     if (temp != null)
                         index = DynamicCollection.IndexOf(temp);
