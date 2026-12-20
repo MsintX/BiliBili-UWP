@@ -282,7 +282,8 @@ namespace BiliBili_Lib.Service
                     ["origin"] = originCard ?? new JObject().ToString(Formatting.None),
                     ["origin_user"] = originUser
                 }.ToString(Formatting.None);
-            }            else
+            }
+            else
             {
                 card = new JObject
                 {
