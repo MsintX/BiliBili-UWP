@@ -93,39 +93,39 @@ namespace BiliBili_UWP
 
         private async Task<bool> ShowInitializationErrorAsync(string error)
         {
-            while (true)
+            var dialog = new Microsoft.UI.Xaml.Controls.ContentDialog
             {
-                var dialog = new ContentDialog
+                Title = "初始化失败",
+                Content = new Microsoft.UI.Xaml.Controls.ScrollViewer
                 {
-                    Title = "初始化失败",
-                    Content = new ScrollViewer
+                    MaxHeight = 320,
+                    Content = new Microsoft.UI.Xaml.Controls.TextBlock
                     {
-                        MaxHeight = 320,
-                        Content = new TextBlock
-                        {
-                            Text = error,
-                            TextWrapping = TextWrapping.Wrap
-                        }
-                    },
-                    PrimaryButtonText = "重试",
-                    SecondaryButtonText = "复制错误信息",
-                    DefaultButton = ContentDialogButton.Primary
-                };
+                        Text = error,
+                        TextWrapping = Microsoft.UI.Xaml.TextWrapping.Wrap
+                    }
+                },
+                PrimaryButtonText = "重试",
+                SecondaryButtonText = "复制错误信息",
+                CloseButtonText = "关闭",
+                DefaultButton = Microsoft.UI.Xaml.Controls.ContentDialogButton.Primary
+            };
 
-                var result = await dialog.ShowAsync();
-                if (result == ContentDialogResult.Primary)
-                    return true;
-
-                if (result == ContentDialogResult.Secondary)
+            dialog.SecondaryButtonClick += (sender, args) =>
+            {
+                args.Cancel = true;
+                try
                 {
                     var package = new DataPackage();
                     package.SetText(error);
                     Clipboard.SetContent(package);
-                    continue;
                 }
+                catch
+                {
+                }
+            };
 
-                return false;
-            }
+            return await dialog.ShowAsync() == Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary;
         }
 
         private void SidePanel_SideMenuItemClick(object sender, Models.UI.AppMenuItem e)
