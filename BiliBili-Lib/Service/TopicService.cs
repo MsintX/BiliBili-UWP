@@ -125,7 +125,7 @@ namespace BiliBili_Lib.Service
 
         private Topic ConvertWebDynamicToTopic(JToken item)
         {
-            if (item == null)
+            if (!(item is JObject))
                 return null;
 
             var modules = item["modules"];
@@ -134,8 +134,7 @@ namespace BiliBili_Lib.Service
             if (author == null || dynamic == null)
                 return null;
 
-            long uidValue = ReadInt64(author["mid"]);
-            int uid = uidValue > int.MaxValue ? int.MaxValue : uidValue < 0 ? 0 : (int)uidValue;
+            long uid = ReadInt64(author["mid"]);
             string name = author["name"]?.Value<string>() ?? "";
             string face = author["face"]?.Value<string>() ?? "";
             long timestampValue = ReadInt64(author["pub_ts"]);
@@ -256,7 +255,7 @@ namespace BiliBili_Lib.Service
                     }.ToString(Formatting.None);
                 }
 
-                int originUid = ReadInt32(originAuthor?["mid"]);
+                long originUid = ReadInt64(originAuthor?["mid"]);
                 var originUser = new JObject
                 {
                     ["info"] = new JObject
