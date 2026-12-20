@@ -146,8 +146,8 @@ namespace BiliBili_Lib.Service
             string dynamicId = item["id_str"]?.Value<string>() ?? item["id"]?.ToString() ?? "";
             string description = dynamic["desc"]?["text"]?.Value<string>() ?? "";
             string dynamicType = item["type"]?.Value<string>() ?? "";
-            var major = dynamic["major"];
-            var stats = modules?["module_stat"];
+            var major = dynamic["major"] as JObject;
+            var stats = modules["module_stat"] as JObject;
             int like = ReadInt32(stats?["like"]?["count"]);
             int reply = ReadInt32(stats?["comment"]?["count"]);
             int repost = ReadInt32(stats?["forward"]?["count"]);
