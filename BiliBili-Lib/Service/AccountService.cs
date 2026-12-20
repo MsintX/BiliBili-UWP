@@ -338,7 +338,7 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="uid">用户ID</param>
         /// <returns></returns>
-        public async Task<bool> FollowUser(int uid)
+        public async Task<bool> FollowUser(long uid)
         {
             var param = new Dictionary<string, string>();
             param.Add("uid", Me.mid.ToString());
@@ -357,7 +357,7 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="uid">用户ID</param>
         /// <returns></returns>
-        public async Task<bool> UnfollowUser(int uid)
+        public async Task<bool> UnfollowUser(long uid)
         {
             var param = new Dictionary<string, string>();
             param.Add("uid", Me.mid.ToString());
@@ -696,7 +696,7 @@ namespace BiliBili_Lib.Service
         /// </summary>
         /// <param name="uid">用户ID</param>
         /// <returns></returns>
-        public async Task<UserResponse> GetUserSpaceAsync(int uid)
+        public async Task<UserResponse> GetUserSpaceAsync(long uid)
         {
             var param = new Dictionary<string, string>();
             param.Add("vmid", uid.ToString());
@@ -711,7 +711,7 @@ namespace BiliBili_Lib.Service
         /// <param name="uid">用户ID</param>
         /// <param name="page">页码</param>
         /// <returns></returns>
-        public async Task<ArchiveResponse> GetUserArchiveAsync(int uid, int page)
+        public async Task<ArchiveResponse> GetUserArchiveAsync(long uid, int page)
         {
             var param = new Dictionary<string, string>();
             param.Add("vmid", uid.ToString());
