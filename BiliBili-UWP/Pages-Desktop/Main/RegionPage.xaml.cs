@@ -153,7 +153,7 @@ namespace BiliBili_UWP.Pages.Main
             var video = e.ClickedItem as WebVideo;
             var view = sender as ListView;
             var ele = view.ContainerFromItem(video);
-            App.AppViewModel.PlayVideo(video.aid, ele);
+            App.AppViewModel.PlayVideo(Convert.ToInt64(video.aid), ele);
         }
         private void ScrollViewerChanged()
         {
