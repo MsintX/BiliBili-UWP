@@ -308,11 +308,7 @@ namespace BiliBili_UWP.Pages_Share.Sub.Account
         private async void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new ConfirmDialog("退出提醒", "是否退出当前登录的账户？");
-            var cancelButtonStyle = new Style(typeof(Button));
-            cancelButtonStyle.Setters.Add(new Setter(Control.BackgroundProperty, Application.Current.Resources["SystemControlBackgroundAccentBrush"]));
-            cancelButtonStyle.Setters.Add(new Setter(Control.ForegroundProperty, new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Colors.White)));
-            cancelButtonStyle.Setters.Add(new Setter(Control.BorderBrushProperty, Application.Current.Resources["SystemControlBackgroundAccentBrush"]));
-            dialog.CloseButtonStyle = cancelButtonStyle;
+            dialog.CloseButtonStyle = (Style)Application.Current.Resources["PrimaryButtonStyle"];
             var result = await dialog.ShowAsync();
             if (result == ContentDialogResult.Primary)
             {
