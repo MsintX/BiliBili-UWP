@@ -163,14 +163,21 @@ namespace BiliBili_UWP.Pages.Main
 
         private async Task<bool> InitDetail()
         {
-            TitleBlock.Text = _detail.title;
-            PlayCountBlock.Text = _detail.stat.play;
-            DanmukuCountBlock.Text = AppTool.GetNumberAbbreviation(_detail.stat.danmakus);
-            RepostButton.Text = AppTool.GetNumberAbbreviation(_detail.stat.share);
-            CommentButton.Text = AppTool.GetNumberAbbreviation(_detail.stat.reply);
+            if (_detail == null)
+                throw new InvalidOperationException("番剧详情数据为空。");
 
-            DescriptionBlock.Text = _detail.evaluate;
-            ToolTipService.SetToolTip(DescriptionBlock, _detail.evaluate);
+            var stat = _detail.stat;
+            var publish = _detail.publish;
+            var episodes = _detail.episodes ?? new List<Episode>();
+
+            TitleBlock.Text = _detail.title ?? "--";
+            PlayCountBlock.Text = stat?.play ?? "-";
+            DanmukuCountBlock.Text = AppTool.GetNumberAbbreviation(stat?.danmakus ?? 0);
+            RepostButton.Text = AppTool.GetNumberAbbreviation(stat?.share ?? 0);
+            CommentButton.Text = AppTool.GetNumberAbbreviation(stat?.reply ?? 0);
+
+            DescriptionBlock.Text = _detail.evaluate ?? "";
+            ToolTipService.SetToolTip(DescriptionBlock, _detail.evaluate ?? "");
 
             if (_detail.rating != null)
             {
@@ -180,18 +187,19 @@ namespace BiliBili_UWP.Pages.Main
             else
                 RatingContainer.Visibility = Visibility.Collapsed;
 
-            BasicInfoBlock.Text = $"{_detail.type_desc}\n{_detail.publish.release_date_show}\n{_detail.publish.time_length_show}";
+            BasicInfoBlock.Text = $"{_detail.type_desc ?? ""}\n{publish?.release_date_show ?? ""}\n{publish?.time_length_show ?? ""}";
 
-            CoinButton.Text = AppTool.GetNumberAbbreviation(_detail.stat.coins);
+            CoinButton.Text = AppTool.GetNumberAbbreviation(stat?.coins ?? 0);
 
-            CoverImage.Source = new BitmapImage(new Uri(_detail.cover + "@200w.jpg"));
+            CoverImage.Source = !string.IsNullOrWhiteSpace(_detail.cover)
+                ? new BitmapImage(new Uri(_detail.cover + "@200w.jpg"))
+                : null;
 
-            Section1Title.Text = _detail.actor.title;
-            Section1Content.Text = _detail.actor.info;
-            if (string.IsNullOrEmpty(_detail.actor.info))
-            {
+            Section1Title.Text = _detail.actor?.title ?? "演职人员";
+            Section1Content.Text = _detail.actor?.info ?? "";
+            if (string.IsNullOrWhiteSpace(Section1Content.Text))
                 Section1Container.Visibility = Visibility.Collapsed;
-            }
+
             var staffObject = _detail.staff as JObject;
             if (staffObject != null)
             {
@@ -209,17 +217,20 @@ namespace BiliBili_UWP.Pages.Main
                 Section2Content.Text = "";
             }
             if (string.IsNullOrWhiteSpace(Section2Content.Text))
-            {
                 Section2Container.Visibility = Visibility.Collapsed;
+
+            foreach (var episode in episodes)
+            {
+                if (episode != null)
+                    BangumiPartCollection.Add(episode);
             }
 
-            _detail.episodes.ForEach(p => BangumiPartCollection.Add(p));
             if (isEp)
             {
-                for (int i = 0; i < _detail.episodes.Count; i++)
+                for (int i = 0; i < episodes.Count; i++)
                 {
-                    var part = _detail.episodes[i];
-                    if (part.id == bangumiId)
+                    var part = episodes[i];
+                    if (part != null && part.id == bangumiId)
                     {
                         _currentPart = part;
                         PartListView.SelectedIndex = PartGridView.SelectedIndex = i;
@@ -232,25 +243,31 @@ namespace BiliBili_UWP.Pages.Main
             }
             else if (_detail.user_status?.progress != null)
             {
-                _currentPart = _detail.episodes.Where(p => p.id == _detail.user_status.progress.last_ep_id).FirstOrDefault();
+                _currentPart = episodes.FirstOrDefault(p => p != null && p.id == _detail.user_status.progress.last_ep_id);
                 if (_currentPart != null)
                 {
-                    int lastIndex = _detail.episodes.IndexOf(_currentPart);
-                    PartListView.SelectedIndex = PartGridView.SelectedIndex = lastIndex - 1 < -1 ? -1 : lastIndex;
+                    int lastIndex = episodes.IndexOf(_currentPart);
+                    PartListView.SelectedIndex = PartGridView.SelectedIndex = lastIndex;
                     PartListView.ScrollIntoView(_currentPart, ScrollIntoViewAlignment.Leading);
                     PartGridView.ScrollIntoView(_currentPart, ScrollIntoViewAlignment.Leading);
                 }
             }
 
-            if (_currentPart == null && _detail.episodes.Count > 0)
+            if (_currentPart == null && episodes.Count > 0)
             {
-                _currentPart = _detail.episodes.First();
-                PartListView.SelectedIndex = PartGridView.SelectedIndex = 0;
+                _currentPart = episodes.FirstOrDefault(p => p != null);
+                if (_currentPart != null)
+                    PartListView.SelectedIndex = PartGridView.SelectedIndex = episodes.IndexOf(_currentPart);
             }
-            if (_detail.styles != null && _detail.styles.Count > 0)
+
+            if (_detail.styles != null && _detail.styles.Any(p => p != null))
             {
                 TagListView.Visibility = Visibility.Visible;
-                _detail.styles.ForEach(p => TagCollection.Add(p));
+                foreach (var style in _detail.styles)
+                {
+                    if (style != null)
+                        TagCollection.Add(style);
+                }
             }
             else
             {
@@ -261,7 +278,7 @@ namespace BiliBili_UWP.Pages.Main
 
             if (_detail.limit != null)
             {
-                await new ConfirmDialog(_detail.limit.content).ShowAsync();
+                await new ConfirmDialog(_detail.limit.content ?? "").ShowAsync();
                 return false;
             }
             return true;
