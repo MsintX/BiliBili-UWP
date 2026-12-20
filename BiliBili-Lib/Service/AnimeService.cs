@@ -312,7 +312,7 @@ namespace BiliBili_Lib.Service
             {
                 "qn=" + qn.ToString(),
                 "fnver=0",
-                "fnval=12240",
+                "fnval=16",
                 "fourk=1"
             };
 
@@ -323,7 +323,7 @@ namespace BiliBili_Lib.Service
             else
                 throw new InvalidOperationException("番剧分集 ep_id/cid 无效。");
 
-            string url = Api._apiBase + "/pgc/player/web/v2/playurl?" + string.Join("&", parameters);
+            string url = Api._apiBase + "/pgc/player/web/playurl?" + string.Join("&", parameters);
             string response = await BiliTool.GetTextFromWebAsync(
                 url,
                 total: true,
