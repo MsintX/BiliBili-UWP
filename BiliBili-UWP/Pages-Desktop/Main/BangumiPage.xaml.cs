@@ -215,7 +215,7 @@ namespace BiliBili_UWP.Pages.Main
                 }
                 bangumiId = _detail.season_id;
             }
-            else if (_detail.user_status.progress != null)
+            else if (_detail.user_status?.progress != null)
             {
                 _currentPart = _detail.episodes.Where(p => p.id == _detail.user_status.progress.last_ep_id).FirstOrDefault();
                 if (_currentPart != null)
