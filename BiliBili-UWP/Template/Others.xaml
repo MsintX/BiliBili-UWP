@@ -632,16 +632,7 @@
                    Text="{Binding}"
                    />
     </DataTemplate>
-    <Style TargetType="ContentDialog" x:Key="BasicDialogStyle">
-        <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="CornerRadius" Value="5" />
-        <Setter Property="Background" Value="{ThemeResource PageBackground}"/>
-        <Setter Property="TitleTemplate" Value="{StaticResource DialogTitle}"/>
-        <Setter Property="PrimaryButtonStyle" Value="{StaticResource PrimaryDialogButton}"/>
-        <Setter Property="SecondaryButtonStyle" Value="{StaticResource DefaultDialogButton}"/>
-        <Setter Property="CloseButtonStyle" Value="{StaticResource DefaultDialogButton}"/>
-    </Style>
+le>
     <Style x:Key="BasicCheckBoxStyle" TargetType="CheckBox">
         <Setter Property="Background" Value="{ThemeResource CheckBoxBackgroundUnchecked}"/>
         <Setter Property="Foreground" Value="{ThemeResource NormalTextColor}"/>
