@@ -20,7 +20,7 @@ namespace BiliBili_Lib.Models.BiliBili.Favorites
         public int duration { get; set; }
         public int elec_open { get; set; }
         public int fav_state { get; set; }
-        public int id { get; set; }
+        public long id { get; set; }
         public string intro { get; set; }
         public int like_state { get; set; }
         public string link { get; set; }
