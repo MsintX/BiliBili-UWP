@@ -418,7 +418,7 @@ namespace BiliBili_Lib.Service
                 long aid = history["oid"]?.Value<long>() ?? 0;
                 long cid = history["cid"]?.Value<long>() ?? 0;
                 long episodeId = history["epid"]?.Value<long>() ?? 0;
-                if (aid <= 0 || cid <= 0)
+                if (cid <= 0 || (business == "archive" && aid <= 0) || (business == "pgc" && episodeId <= 0))
                     continue;
 
                 var owner = new VideoOwner
