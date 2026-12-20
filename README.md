@@ -31,11 +31,11 @@
 
 **桌面模式**
 
-![桌面模式]([https://i.loli.net/2020/08/30/Y4vV6LjIxwidhBk.png](https://raw.githubusercontent.com/MsintX/BiliBili-UWP/refs/heads/master/BiliBili-UWP/Assets/ReadMe/desktop.png))
+![桌面模式]([https://i.loli.net/2020/08/30/Y4vV6LjIxwidhBk.png](https://raw.githubusercontent.com/MsintX/BiliBili-UWP/refs/heads/master/BiliBili-UWP/Assets/ReadMe/desktop.png)
 
 **平板模式**
 
-![平板模式]([https://i.loli.net/2020/08/30/ywEBWn3Vr94k16x.png](https://raw.githubusercontent.com/MsintX/BiliBili-UWP/refs/heads/master/BiliBili-UWP/Assets/ReadMe/mobile.png))
+![平板模式]([https://i.loli.net/2020/08/30/ywEBWn3Vr94k16x.png](https://raw.githubusercontent.com/MsintX/BiliBili-UWP/refs/heads/master/BiliBili-UWP/Assets/ReadMe/mobile.png)
 
 桌面模式采用较高的信息密度，适合键鼠操作和较大的显示器；平板模式更偏向触摸操作，并采用横向滚动的内容布局。
 
