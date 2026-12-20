@@ -106,7 +106,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource TitleTextStyle}" Text="评论详情" Foreground="{ThemeResource NormalTextColor}" VerticalAlignment="Center"/>
                     <Button Style="{StaticResource DefaultCircleButtonStyle}" x:Name="CloseButton" Margin="10,0,0,0" Content="&#xEA15;" Grid.Column="1" VerticalAlignment="Center"
-                        Click="CloseButton_Click" Width="30" Height="30"/>
+                        Click="CloseButton_Click" FontFamily="{StaticResource Icon}"/>
                 </Grid>
                 <ScrollViewer Style="{StaticResource BasicScrollViewer}" Padding="25,0,25,10" Grid.Row="1"
                           ViewChanged="ScrollViewer_ViewChanged" x:Name="ScrollViewer">
