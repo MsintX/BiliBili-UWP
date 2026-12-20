@@ -234,7 +234,7 @@ namespace BiliBili_UWP.Pages.Main
             {
                 string friendlyMessage = ex is VideoDetailLoadException loadException
                     ? loadException.FriendlyMessage
-                    : (string.IsNullOrWhiteSpace(ex.Message) ? "发生未知错误，请稍后重试。" : ex.Message);
+                    : "获取视频信息时发生意外错误，请重试或复制错误信息查看详情。";
 
                 _lastLoadErrorDetails =
                     $"获取视频信息失败{Environment.NewLine}" +
