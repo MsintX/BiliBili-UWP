@@ -42,6 +42,55 @@ namespace BiliBili_Lib.Service
             _expiry = Convert.ToInt32(p.Expiry);
         }
         /// <summary>
+        /// 申请 TV 端扫码登录二维码
+        /// </summary>
+        public async Task<TVQRCodeInfo> CreateTVQRCodeAsync()
+        {
+            string param = $"appkey={BiliTool.AndroidKey.Appkey}&local_id=0&ts={AppTool.GetNowSeconds()}";
+            param += "&sign=" + BiliTool.GetSign(param);
+            string response = await BiliTool.PostContentToWebAsync(Api.PASSPORT_TV_QRCODE_AUTH_CODE, param);
+            if (string.IsNullOrEmpty(response))
+                throw new Exception("申请登录二维码失败：服务器没有返回数据");
+
+            var obj = JObject.Parse(response);
+            if (Convert.ToInt32(obj["code"]) != 0)
+                throw new Exception("申请登录二维码失败：" + (string)obj["message"]);
+
+            return new TVQRCodeInfo
+            {
+                Url = (string)obj["data"]?["url"],
+                AuthCode = (string)obj["data"]?["auth_code"]
+            };
+        }
+
+        /// <summary>
+        /// 轮询 TV 端扫码登录状态
+        /// </summary>
+        public async Task<TVQRCodePollResult> PollTVQRCodeAsync(string authCode)
+        {
+            string param = $"appkey={BiliTool.AndroidKey.Appkey}&auth_code={Uri.EscapeDataString(authCode)}&local_id=0&ts={AppTool.GetNowSeconds()}";
+            param += "&sign=" + BiliTool.GetSign(param);
+            string response = await BiliTool.PostContentToWebAsync(Api.PASSPORT_TV_QRCODE_POLL, param);
+            if (string.IsNullOrEmpty(response))
+                throw new Exception("查询扫码状态失败：服务器没有返回数据");
+
+            var obj = JObject.Parse(response);
+            var result = new TVQRCodePollResult
+            {
+                Code = Convert.ToInt32(obj["code"]),
+                Message = (string)obj["message"]
+            };
+
+            if (result.Code == 0 && obj["data"] != null)
+            {
+                result.AccessToken = (string)obj["data"]["access_token"];
+                result.RefreshToken = (string)obj["data"]["refresh_token"];
+                result.ExpiresIn = Convert.ToInt32(obj["data"]["expires_in"]);
+            }
+            return result;
+        }
+
+        /// <summary>
         /// 获取验证码
         /// </summary>
         /// <returns></returns>
@@ -681,5 +730,20 @@ namespace BiliBili_Lib.Service
             var response = await BiliTool.ConvertEntityFromWebAsync<FeedLikeResponse>(url);
             return response;
         }
+    }
+
+    public class TVQRCodeInfo
+    {
+        public string Url { get; set; }
+        public string AuthCode { get; set; }
+    }
+
+    public class TVQRCodePollResult
+    {
+        public int Code { get; set; }
+        public string Message { get; set; }
+        public string AccessToken { get; set; }
+        public string RefreshToken { get; set; }
+        public int ExpiresIn { get; set; }
     }
 }
