@@ -142,11 +142,8 @@ namespace BiliBili_UWP.Pages.Main
             _isCurrently = true;
         }
 
-        private async void ConnectAnimation_Completed(ConnectedAnimation sender, object args)
+        private void ConnectAnimation_Completed(ConnectedAnimation sender, object args)
         {
-            sender = null;
-            if (!App.AppViewModel.IsVideoPageInit)
-                await Refresh();
             App.AppViewModel.IsVideoPageInit = true;
             UpdateLayout();
         }
@@ -732,32 +729,33 @@ namespace BiliBili_UWP.Pages.Main
 
         private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            if (App.AppViewModel.IsVideoPageInit)
+            // 连接动画只负责封面过渡，不能决定视频详情是否开始加载。
+            // 即使动画无法完成，页面也必须正常请求详情并显示成功/失败状态。
+            if (!string.IsNullOrEmpty(App.AppViewModel.ConnectAnimationName))
             {
-                if (_detail == null && !_loadAttemptedForCurrentVideo)
-                    await Refresh();
-            }
-            else if (!string.IsNullOrEmpty(App.AppViewModel.ConnectAnimationName))
-            {
-                var anim = ConnectedAnimationService.GetForCurrentView().GetAnimation(App.AppViewModel.ConnectAnimationName);
-                if (anim != null)
-                {
-                    anim.Completed -= ConnectAnimation_Completed;
-                    anim.Completed += ConnectAnimation_Completed;
-                }
-
-                if (anim == null || !anim.TryStart(VideoHolder))
-                {
-                    await Refresh();
-                    App.AppViewModel.IsVideoPageInit = true;
-                }
+                string animationName = App.AppViewModel.ConnectAnimationName;
                 App.AppViewModel.ConnectAnimationName = "";
+
+                try
+                {
+                    var anim = ConnectedAnimationService.GetForCurrentView().GetAnimation(animationName);
+                    if (anim != null)
+                    {
+                        anim.Completed -= ConnectAnimation_Completed;
+                        anim.Completed += ConnectAnimation_Completed;
+                        anim.TryStart(VideoHolder);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    BiliTool._logger.Error("启动视频封面连接动画失败", ex);
+                }
             }
-            else
-            {
+
+            if (_detail == null && !_loadAttemptedForCurrentVideo)
                 await Refresh();
-                App.AppViewModel.IsVideoPageInit = true;
-            }
+
+            App.AppViewModel.IsVideoPageInit = true;
         }
 
         private void AutoLoopSwitch_Toggled(object sender, RoutedEventArgs e)
