@@ -99,10 +99,8 @@
                 <StackPanel Grid.Row="4" Orientation="Horizontal"
                             HorizontalAlignment="Center" Margin="0,25,0,0" Spacing="12">
                     <Button x:Name="RefreshQRCodeButton" Content="刷新二维码"
-                            Style="{StaticResource PrimaryButtonStyle}"
-                            Padding="18,10" Click="RefreshQRCodeButton_Click"/>
-                    <Button Content="关闭" Style="{StaticResource PrimaryButtonStyle}"
-                            Padding="18,10" Click="CloseButton_Click"/>
+                            Style="{StaticResource PrimaryButtonStyle}" Click="RefreshQRCodeButton_Click"/>
+                    <Button Content="关闭" Style="{StaticResource PrimaryButtonStyle}" Click="CloseButton_Click"/>
                 </StackPanel>
             </Grid>
         </Viewbox>
