@@ -8,7 +8,7 @@ namespace BiliBili_Lib.Models.BiliBili.Video
 {
     public class VideoSlim
     {
-        public int aid { get; set; }
+        public long aid { get; set; }
         public string bvid { get; set; }
         public int view { get; set; }
         public int danmaku { get; set; }
