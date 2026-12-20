@@ -62,13 +62,13 @@
     <Style x:Key="BasicPersonPictureStyle" TargetType="PersonPicture">
         <Setter Property="IsTabStop" Value="False"/>
     </Style>
-    <Style x:Key="BasicProgressRingStyle" TargetType="ProgressRing" BasedOn="{StaticResource DefaultProgressRingStyle}">
+    <Style x:Key="BasicProgressRingStyle" TargetType="ProgressRing">
         <Setter Property="Width" Value="45"/>
         <Setter Property="Height" Value="45"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
-    <Style x:Key="MuxcProgressRingStyle" TargetType="muxc:ProgressRing" BasedOn="{StaticResource DefaultProgressRingStyle}">
+    <Style x:Key="MuxcProgressRingStyle" TargetType="muxc:ProgressRing">
         <Setter Property="Width" Value="45"/>
         <Setter Property="Height" Value="45"/>
         <Setter Property="IsActive" Value="False" />
